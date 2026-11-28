@@ -21,6 +21,17 @@ tidak diserahkan ke guru. Ketiga lapis berjalan langsung di aplikasi web tanpa s
 
 Kelas demo berisi data sintetis.
 
+## Isi folder Drive ini
+
+| Berkas | Isi |
+| --- | --- |
+| `00_MULAI_DI_SINI.docx` | dokumen ini |
+| `01_FORMULIR_SUBMISI_teks.md` | teks yang kami isikan ke formulir submisi |
+| `02_kode_remediaide-cac-penyisihan-v1.1.2.zip` | kode pada tag rilis, tanpa data Eedi dan tanpa bobot turunannya |
+| `06_PitchDeck_RemediAide.pdf` | pitch deck |
+| `_screenshots_deck/` | 6 tangkapan layar aplikasi produksi (1920×1080) |
+| Video demo | [ISI: URL video] |
+
 ## Bukti per kriteria penilaian
 
 | Kriteria | Bukti |

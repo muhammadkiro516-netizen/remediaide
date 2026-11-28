@@ -1,0 +1,78 @@
+# Tanya jawab final: 15 pertanyaan tersulit
+
+Setiap jawaban 2–3 kalimat dengan berkas sumbernya. Angka test berasal dari data uji yang dibuka satu kali
+(`ml/reports/TEST_OPENED.json`); angka berlabel CV dihitung setelah segel.
+
+**1. Di data uji, model kalian malah lebih jarang menangkap miskonsepsi dibanding aturan lama. Kenapa tetap lebih baik?**
+Benar, recall Miskonsepsi 36,8% vs 40,0% (`E1_recall_per_class_test.csv`). Penurunan salah kelompok dari 45,1% ke 34,7%
+datang terutama dari kelas Paham dan Tidak paham, dan di validasi silang urutannya terbalik (44,5% vs 42,3%). Guru yang
+ingin mengutamakan miskonsepsi bisa menyalakan opsi prioritas: di CV recall-nya 61,2%, dengan salah kelompok 36,2%.
+
+**2. Labelnya "kondisi tiga soal berikutnya". Bagaimana kalian tahu itu sama dengan miskonsepsi menurut guru?**
+Kami belum tahu, dan itu kami tulis di README. Bukti tidak langsung: siswa yang diprediksi Miskonsepsi lebih sering
+memilih distraktor terpopuler di jawaban salah berikutnya, 48,6% vs 44,9% (`D31_proxy_validity_cv.csv`). Validasi dengan
+label guru adalah langkah pilot berikutnya; instrumen dan formulir persetujuannya sudah siap (`docs/cac/pilot/`).
+
+**3. Data Eedi dari Inggris. Apa relevansinya untuk siswa Indonesia?**
+Lapis 1 memang dilatih pada siswa Inggris, jadi kami tidak mengklaim akurasinya sama di Indonesia sebelum pilot. Lapis 2
+kami latih juga pada 36.696 alasan yang diterjemahkan ke Bahasa Indonesia: MAP@3 untuk alasan Indonesia 0,913 di CV
+(`L2_tfidf_bilingual_cv.csv`). Terjemahan itu buatan mesin; 20 dari 100 sampel punya kesalahan berat.
+
+**4. Apa bedanya dengan menambahkan beberapa aturan if-else ke CRI?**
+Kami menguji pembanding sederhana: regresi logistik dengan kesulitan soal dan riwayat konsep mendapat 40,1%, sedangkan
+model kami 34,7%, selisih 5,3 poin [4,8–5,9] (`headline.json`). Aturan tetap tidak bisa membaca alasan siswa, dan tidak
+punya ukuran ragu untuk menyerahkan kasus ke guru.
+
+**5. Apakah model ini adil untuk siswa yang lemah?**
+Salah kelompok di kuartil kemampuan terbawah turun dari 56,5% ke 45,7%, di kuartil teratas dari 30,0% ke 20,1%
+(`E6_fairness_vs_b0_cv.csv`). Penurunannya sama besar, jadi kesenjangan tidak melebar, tapi juga belum menyempit. Cakupan
+himpunan ragu di kuartil terbawah 0,863, di bawah target 0,90; kalibrasi per kuartil belum cukup memperbaikinya.
+
+**6. Kenapa test hanya dibuka sekali, dan bagaimana kami bisa memercayainya?**
+Split, metrik, dan ambang dikunci di `docs/cac/DECISIONS.md` sebelum training, dan git mencatat tanggalnya. Test dibuka
+pada 19 November dengan skrip yang di-commit sebelumnya (`TEST_OPENED.json`). Semua analisis sesudahnya memakai validasi
+silang dan diberi label "pasca-segel".
+
+**7. Model yang berjalan di web sama dengan yang dievaluasi?**
+Bobot CO-KT-nya sama; versi ONNX berbeda dari PyTorch kurang dari 0,0001 dalam peluang (`onnx_parity_cokt.csv`). Lapis 2 di
+web memakai TF-IDF dwibahasa, bukan mDeBERTa, dan Lapis 3 di TypeScript diuji identik dengan Python
+(`src/lib/ml/__tests__/edge.parity.test.ts`). Satu perbedaan nyata: ID soal di web tidak dikenal model, sehingga salah
+kelompok di jendela kalibrasi naik dari 0,369 ke 0,416.
+
+**8. Kenapa penjelasan SHAP diambil dari LightGBM, bukan dari model utama?**
+Karena SHAP untuk transformer di CPU terlalu lambat untuk dasbor, kami memakai LightGBM sebagai penjelas terpisah dan
+menyatakannya di kartu model (D-18). Di jalur edge alasan SHAP tidak ditampilkan sama sekali. Ini keterbatasan yang kami
+akui, bukan penjelasan langsung atas keputusan CO-KT.
+
+**9. Kalian bilang biaya server ML Rp0. Apa yang dibayar?**
+Tidak ada server ML atau GPU terpisah; ketiga lapis berjalan di fungsi aplikasi web yang sama, dan pembuatan kelompok di
+produksi selesai dalam 0,51 detik (`E7_edge_latency_vercel.json`). Yang tetap ada adalah hosting aplikasi web dan
+database, yang juga dibutuhkan aplikasi tanpa ML. Panggilan pertama setelah lama tidak dipakai butuh sekitar 3 detik.
+
+**10. Bagaimana dengan privasi siswa?**
+Siswa tidak membuat akun; ID-nya di-hash sebelum masuk pipeline ML dan teks alasan tidak disimpan di hasil ML. Ekspor
+data riset hanya terbuka setelah guru mencatat persetujuan orang tua (UU PDP Pasal 25). Data pilot tidak pernah masuk repo.
+
+**11. Lisensi Eedi melarang berbagi turunan. Bagaimana kalian membagikan model?**
+Bobot turunan Eedi tidak dipublikasikan: di produksi disimpan terenkripsi di penyimpanan privat, tidak ada di repo
+maupun zip. Bobot tersedia untuk verifikasi panitia atas permintaan. Dataset yang kami buka hanya MAP-ID (MIT).
+
+**12. Antrean "Perlu dicek guru" menambah beban guru?**
+Di simulasi pada data uji, sekitar 20,6% kasus diserahkan ke guru, yaitu sekitar 99 dari 480 jawaban satu kelas 32 siswa
+× 15 soal (`headline.json`). Sebagai gantinya salah kelompok pada sisanya turun ke 28,3%. Target awal kami (turun 25%)
+tidak tercapai; hasilnya 18,5%.
+
+**13. Bagaimana kalau siswa asal menulis alasan atau menyalin teman?**
+Alasan kosong atau tidak cocok dengan soal biasanya dibaca sebagai "bukan miskonsepsi", sehingga keputusan kembali ke
+Lapis 1. Aturan waktu baca minimum dari v1 tetap menandai jawaban yang terlalu cepat sebagai tidak valid. Deteksi tebakan
+cepat yang lebih canggih baru diuji dengan simulasi dan menunggu data pilot.
+
+**14. Kalau internet sekolah lemah, apakah aplikasi tetap jalan?**
+Siswa hanya mengirim jawaban singkat; perhitungan dilakukan di server saat guru membuat kelompok. Jawaban siswa disimpan
+lokal di HP lalu dikirim ulang saat koneksi kembali (service worker). Kalau model gagal dimuat, aplikasi kembali ke aturan
+v1, jadi guru selalu mendapat hasil.
+
+**15. Apa yang akan kalian kerjakan berikutnya?**
+Pilot dengan dua guru di SMA mitra untuk mendapatkan label guru, lalu menguji kesepakatan model–guru (E9). Setelah itu
+melatih ulang pembaca alasan pada tulisan asli siswa Indonesia. Kode, data MAP-ID, dan notebook sudah terbuka untuk
+dicoba siapa saja.
