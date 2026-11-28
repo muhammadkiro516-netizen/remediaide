@@ -1,0 +1,18 @@
+{
+  "label": "D-33; 100 sampel QA manual",
+  "n_rows": 36696,
+  "n_qa": 100,
+  "threshold_p10": 0.948199987411499,
+  "share_low_quality_all": 0.0999018966644866,
+  "auc_score_vs_major": 0.6453125,
+  "spearman_score_vs_tingkat": -0.24080755872975243,
+  "spearman_p": 0.015803223281173003,
+  "low_quality_precision_major": 0.5,
+  "low_quality_recall_major": 0.15,
+  "n_low_quality_in_qa": 6,
+  "mean_score_by_tingkat": {
+    "major": 0.9707000255584717,
+    "minor": 0.978600025177002,
+    "ok": 0.9828000068664551
+  }
+}

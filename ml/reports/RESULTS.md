@@ -296,6 +296,12 @@ di KC yang sama, porsi yang memilih distraktor terpopuler: prediksi CO-KT Miskon
 deskriptif): recall Miskonsepsi 61,2% vs 44,3%, salah kelompok 36,2% vs 35,1%. Aturan pemilihan D-26 sendiri memilih
 w_M = 1,0. Default mati; belum diuji di test.
 
+**Skor kualitas terjemahan per baris (D-33)** (`tables/E1_map_id_backtranslation_qa.json`). Terjemahan balik ID→EN +
+kosinus embedding. Pada 100 sampel QA manual: AUC untuk mengenali kesalahan berat 0,645, Spearman dengan tingkat
+kesalahan −0,241 (p = 0,016); flag `low_quality` (persentil ke-10) menangkap 15% kesalahan berat dengan presisi 50%.
+Sinyalnya lemah: berguna sebagai penyaring kasar, tidak menggantikan QA manual. Kolom ini ada di MAP-ID versi 2 (HF tag
+`v2`, Kaggle versi baru).
+
 ### Pembingkaian Lapis 2: kenapa TF-IDF menang di bahasa Inggris (CV MAP)
 `scripts/story_evidence.py --only l2gap`; sumber `tables/L2_split_gap_cv.csv`, `tables/L2_overlap_cv.csv`.
 

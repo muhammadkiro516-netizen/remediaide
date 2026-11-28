@@ -119,6 +119,8 @@ Bagian ini kami tulis karena juri berhak tahu sebelum menemukannya sendiri.
 - **Labelnya bukan label guru.** "Kondisi tiga soal berikutnya" adalah pendekatan. Pilot dengan dua guru di
   SMA Advent Tanjung Barat sudah disiapkan ([panduan sesi](docs/cac/pilot/PANDUAN_SESI.md)), tetapi belum dijalankan.
 - **Alasan berbahasa Indonesia masih hasil terjemahan mesin.** Dari 100 sampel yang kami periksa, 20 punya kesalahan besar.
+  Skor terjemahan balik per baris yang kami tambahkan ke dataset (versi 2) hanya sinyal lemah untuk menemukan kesalahan
+  itu (AUC 0,645 pada 100 sampel tersebut), jadi pemeriksaan manusia tetap perlu.
 - **Menyerahkan 20% kasus ke guru menurunkan salah kelompok 18,5%**, di bawah target 25% yang kami tetapkan sebelum
   melihat hasil.
 

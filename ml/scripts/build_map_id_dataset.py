@@ -23,7 +23,7 @@ FLAGS = ["digits_ok", "unchanged", "n_retry", "hallucination"]
 def bt_section(bt: dict | None) -> str:
     if not bt:
         return ""
-    f = lambda x: f"{x:.3f}".replace(".", ",")  # noqa: E731
+    f = lambda x: f"{x:.3f}".replace(".", ",").replace("-", "−")  # noqa: E731
     return f"""
 ## Versi 2 (28 Nov 2026): skor kualitas per baris (D-33)
 Kolom baru, kolom lama tidak diubah:

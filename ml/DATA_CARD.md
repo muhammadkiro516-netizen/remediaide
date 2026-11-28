@@ -63,3 +63,8 @@ Checksum file mentah: `data/manifest.json`.
   - butuh persetujuan orang tua (UU PDP Pasal 25);
   - tidak pernah di-commit;
   - tidak pernah dikirim ke layanan pihak ketiga.
+
+## Pembaruan 28 Nov 2026: skor kualitas terjemahan per baris (D-33)
+MAP-ID versi 2 menambah `StudentExplanation_backtranslated_en`, `qa_backtranslation_score`, dan `low_quality`
+(skor di bawah persentil ke-10). Pada 100 sampel QA manual skor ini lemah: AUC 0,645 untuk kesalahan berat, flag
+menangkap 15% kesalahan berat (`reports/tables/E1_map_id_backtranslation_qa.json`). Kolom lama tidak diubah.
