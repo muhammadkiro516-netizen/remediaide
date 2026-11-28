@@ -17,6 +17,24 @@ reviewer tidak berubah. File ini sendiri ditambahkan pada commit sesudahnya; isi
 | [docs/cac/SECURITY_NOTES.md](https://github.com/muhammadkiro516-netizen/remediaide/blob/9933006f98070ab41cc38c470d7d66118103561d/docs/cac/SECURITY_NOTES.md) | pemindaian rahasia + tindakan keamanan |
 | [docs/cac/MANUAL_ACTIONS.md](https://github.com/muhammadkiro516-netizen/remediaide/blob/9933006f98070ab41cc38c470d7d66118103561d/docs/cac/MANUAL_ACTIONS.md) | tindakan manual pemilik repo (M16 keamanan, M17 HF Space) |
 
+## Perubahan versi 6 (28 Nov 2026, tag `v1.1-cac-penyisihan`)
+Tautan di bagian ini memakai tag rilis v1.1 (isi tidak berubah setelah tag dibuat).
+
+| Bagian | Tautan |
+| --- | --- |
+| LAPORAN_REVIEW §0e (ringkasan v6) | [docs/cac/LAPORAN_REVIEW.md](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/docs/cac/LAPORAN_REVIEW.md) |
+| Analisis rubrik sebelum/sesudah | [docs/cac/ANALISIS_RUBRIK.md](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/docs/cac/ANALISIS_RUBRIK.md) |
+| DECISIONS D-29 s.d. D-33 | [docs/cac/DECISIONS.md](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/docs/cac/DECISIONS.md) |
+| Jalur edge (kode) | [src/lib/ml/edge.ts](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/src/lib/ml/edge.ts), [l2_tfidf.ts](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/src/lib/ml/l2_tfidf.ts), [l3.ts](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/src/lib/ml/l3.ts), [cokt.ts](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/src/lib/ml/cokt.ts) |
+| Paritas TS vs Python | [src/lib/ml/__tests__/edge.parity.test.ts](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/src/lib/ml/__tests__/edge.parity.test.ts), [onnx_parity_cokt.csv](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/ml/reports/tables/onnx_parity_cokt.csv) |
+| L2 dwibahasa | [L2_tfidf_bilingual_cv.csv](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/ml/reports/tables/L2_tfidf_bilingual_cv.csv), [L2_tfidf_bilingual_pq_cv.csv](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/ml/reports/tables/L2_tfidf_bilingual_pq_cv.csv) |
+| Fairness vs aturan v1, Mondrian | [E6_fairness_vs_b0_cv.csv](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/ml/reports/tables/E6_fairness_vs_b0_cv.csv), [E5_mondrian_cv.csv](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/ml/reports/tables/E5_mondrian_cv.csv) |
+| Validitas proxy | [D31_proxy_validity_cv.csv](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/ml/reports/tables/D31_proxy_validity_cv.csv) |
+| Latensi edge | [E7_edge_latency_local.json](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/ml/reports/tables/E7_edge_latency_local.json) |
+| Tes e2e jalur edge | [tests/e2e/edge-ml.spec.ts](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/tests/e2e/edge-ml.spec.ts) |
+| Keamanan bobot | [docs/cac/SECURITY_NOTES.md](https://github.com/muhammadkiro516-netizen/remediaide/blob/v1.1-cac-penyisihan/docs/cac/SECURITY_NOTES.md) §5 |
+| GitHub Release | https://github.com/muhammadkiro516-netizen/remediaide/releases/tag/v1.1-cac-penyisihan |
+
 ## Perubahan versi 5 (putaran final)
 | Bagian | Tautan |
 | --- | --- |

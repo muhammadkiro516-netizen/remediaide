@@ -21,13 +21,14 @@ dengan formulir. **Jangan menempel password di dokumen ini.**
 
 **Repositori (source code):** https://github.com/muhammadkiro516-netizen/remediaide
 
-**Rilis penyisihan (zip kode):** https://github.com/muhammadkiro516-netizen/remediaide/releases/tag/v1.0-cac-penyisihan
+**Rilis penyisihan (zip kode):** https://github.com/muhammadkiro516-netizen/remediaide/releases/tag/v1.1-cac-penyisihan
+(versi sebelumnya v1.0-cac-penyisihan tetap ada)
 
 **Dataset:**
 - Eedi NeurIPS 2020 (CC BY-NC-ND 4.0): tidak dibagikan ulang sesuai lisensi; skrip unduh + sha256 di `ml/data/`.
 - MAP (MIT) + terjemahan Indonesia kami (MAP-ID): https://huggingface.co/datasets/avlfarizii/remediaide-map-id (cermin: https://www.kaggle.com/datasets/avlsalmoon/remediaide-map-id)
 
-**Aplikasi web:** https://remediaide.vercel.app
+**Aplikasi web:** https://remediaide.vercel.app (sejak 28 Nov, sesi baru didiagnosis tiga lapis langsung oleh aplikasi, tanpa server GPU; kelas demo juri memakai hasil model server penuh yang disimpan)
 
 **Akun juri (hanya-baca, data demo sintetis):** email `juri@remediaide.id` · password: lihat
 `~/Desktop/RAHASIA_password_juri.txt` (salin ke formulir, jangan ke dokumen lain) · PIN kelas demo siswa: `826730`
