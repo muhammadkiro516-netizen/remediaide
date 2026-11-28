@@ -55,6 +55,9 @@ pada confidence yang banyak kosong — porsi baris yang bisa dievaluasi bisa kec
 - **12:35 status:** A selesai: CI hijau (`09d4d18`), ML 95 lulus, web 600 lulus, build OK, `check_numbers` 0; produksi
   `/`, `/metodologi`, `/login`, `/student/join` OK, PIN `826730` OK (32 siswa). Akun guru tes `gurutes@remediaide.id`
   dibuat (password hanya di `~/Desktop/RAHASIA_password_gurutes.txt`). Login juri tidak bisa dicek: berkas password juri hilang.
+- **12:52 status:** C1 selesai (CO-KT ONNX, paritas lolos; produksi fp32, D-29d), C2 selesai (L2 dwibahasa, ID MAP@3
+  0,913 vs 0,774, `L2_tfidf_bilingual_cv.csv`), C3 selesai (L3 TS, paritas 100%), D2/D3 selesai (`E6_fairness_vs_b0_cv.csv`,
+  `E5_mondrian_cv.csv`, `D31_proxy_validity_cv.csv`). C4: e2e lokal lulus; branch `feat/edge-ml` sedang dibangun di preview.
 - B selesai: `docs/cac/ANALISIS_RUBRIK.md` (skor awal 75,4; serangan a–i). Berikutnya C (P0, jalur edge tiga lapis).
 
 ### 2026-11-20 — Putaran final sebelum submisi (butir 0–8) — selesai kecuali video
