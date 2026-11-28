@@ -102,6 +102,7 @@ function StudentCard({ s }: { s: MlStudentView }) {
               <td className="py-1 pr-2 text-gray-500">Soal {q.questionOrder ?? ''}</td>
               <td className="py-1 pr-2"><ProbBar probs={q.quadrantProbs} /></td>
               <td className="py-1 pr-2">{QLABEL[q.quadrant] ?? q.quadrant}</td>
+              <td className="py-1 pr-2 text-gray-400" data-testid="rule-per-question">{q.ruleStatus ? `v1: ${QLABEL[q.ruleStatus] ?? q.ruleStatus}` : ''}</td>
               <td className="py-1 pr-2 text-gray-700">{q.misconceptionLabel ?? ''}</td>
               <td className="py-1 text-gray-400">{q.predictionSet.length > 1 ? `ragu: ${q.predictionSet.map((x) => QLABEL[x] ?? x).join(' / ')}` : ''}</td>
             </tr>
