@@ -9,6 +9,7 @@ No Eedi data is included. The output folder is git-ignored (submission/).
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 from pathlib import Path
 
@@ -19,7 +20,24 @@ from remediaide_ml.paths import ML_ROOT, PROCESSED, REPO_ROOT, TABLES
 FLAGS = ["digits_ok", "unchanged", "n_retry", "hallucination"]
 
 
-def card(n_rows: int, n_q: int, qa: pd.Series, repo: str) -> str:
+def bt_section(bt: dict | None) -> str:
+    if not bt:
+        return ""
+    f = lambda x: f"{x:.3f}".replace(".", ",")  # noqa: E731
+    return f"""
+## Versi 2 (28 Nov 2026): skor kualitas per baris (D-33)
+Kolom baru, kolom lama tidak diubah:
+- `StudentExplanation_backtranslated_en`: `StudentExplanation_id` diterjemahkan balik ke Inggris (Helsinki-NLP/opus-mt-id-en).
+- `qa_backtranslation_score`: kosinus embedding multilingual-e5-base antara alasan Inggris asli dan terjemahan baliknya.
+- `low_quality`: skor di bawah persentil ke-10 seluruh baris ({f(bt['threshold_p10'])}), ditentukan tanpa melihat label QA.
+
+Validasi pada 100 sampel QA manual: AUC skor untuk mengenali kesalahan berat {f(bt['auc_score_vs_major'])}, Spearman
+dengan tingkat kesalahan {f(bt['spearman_score_vs_tingkat'])}; `low_quality` menangkap {bt['low_quality_recall_major'] * 100:.0f}%
+kesalahan berat. Skor ini penyaring kasar, bukan pengganti pemeriksaan manusia.
+"""
+
+
+def card(n_rows: int, n_q: int, qa: pd.Series, repo: str, bt: dict | None = None) -> str:
     return f"""---
 license: mit
 language:
@@ -61,7 +79,7 @@ Terjemahan Bahasa Indonesia dari dataset **MAP — Charting Student Math Misunde
 | `train_id.csv` | kolom asli MAP **tanpa perubahan** (`row_id, QuestionId, QuestionText, MC_Answer, StudentExplanation, Category, Misconception`) + `QuestionText_id`, `MC_Answer_id`, `StudentExplanation_id` + penanda kualitas otomatis per kolom (`*_digits_ok`: semua angka terjaga; `*_unchanged`: teks tidak berubah; `*_n_retry`: jumlah ulang segmen; `*_hallucination`: penjaga halusinasi aktif) |
 | `misconception_dictionary.csv` | 39 pasangan (label, soal) dengan topik dan deskripsi miskonsepsi EN/ID, beserta sumbernya |
 | `translation_qa.csv` | QA manual 100 sampel: tingkat (ok/minor/major = baik/kecil/berat), jenis kesalahan, catatan |
-
+{bt_section(bt)}
 ## Metode terjemahan
 opus-mt-en-id dengan empat pengaman: placeholder untuk ekspresi matematika (LaTeX, pecahan, angka), pemecahan per
 kalimat, pengulangan segmen yang placeholder-nya hilang, dan penjaga halusinasi. Kode:
@@ -87,6 +105,10 @@ def main():
     keep = ["row_id"] + [f"{c}_{s}" for c in ("QuestionText", "MC_Answer", "StudentExplanation") for s in ["id", *FLAGS]]
     d = raw.merge(tr[keep], on="row_id", how="left", validate="one_to_one")
     assert d.StudentExplanation_id.notna().all(), "missing translations"
+    bt, btp = None, PROCESSED / "map_id_backtranslation.parquet"
+    if btp.exists():  # D-33 version 2 columns
+        d = d.merge(pd.read_parquet(btp), on="row_id", how="left", validate="one_to_one")
+        bt = json.loads((TABLES / "E1_map_id_backtranslation_qa.json").read_text())
     assert len(d) == len(raw)
     if a.out.exists():
         shutil.rmtree(a.out)
@@ -96,7 +118,7 @@ def main():
     qa = pd.read_csv(TABLES / "translation_qa.csv")
     qa.to_csv(a.out / "translation_qa.csv", index=False)
     counts = qa.tingkat.value_counts().to_dict()
-    (a.out / "README.md").write_text(card(len(d), d.QuestionId.nunique(), pd.Series(counts), a.repo))
+    (a.out / "README.md").write_text(card(len(d), d.QuestionId.nunique(), pd.Series(counts), a.repo, bt))
     print({"out": str(a.out), "rows": len(d), "questions": int(d.QuestionId.nunique()), "qa": counts,
            "dictionary_rows": int(len(pd.read_csv(a.out / "misconception_dictionary.csv"))),
            "MB": round(sum(f.stat().st_size for f in a.out.iterdir()) / 1e6, 1)})

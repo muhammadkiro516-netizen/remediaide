@@ -1,4 +1,4 @@
-"""Create (or update) the GitHub Release v1.0-cac-penyisihan with the release zip (butir 7).
+"""Create (or update) a GitHub Release (default v1.0-cac-penyisihan; --tag v1.1-cac-penyisihan for 28 Nov) with the zip.
 
   ml/.venv/bin/python scripts/github_release.py --check          # auth + repo access only
   ml/.venv/bin/python scripts/github_release.py --zip submission/remediaide-cac-penyisihan.zip
@@ -40,7 +40,7 @@ def call(method, url, tok, body=None, data=None, ctype="application/json"):
         return e.code, json.loads(e.read() or b"{}")
 
 
-def notes(sha: str, ci_url: str) -> str:
+def notes(sha: str, ci_url: str, extra: str = "") -> str:
     h = json.loads((ROOT / "ml/reports/tables/headline.json").read_text())
     f = lambda x: f"{100 * x:.1f}".replace(".", ",")  # noqa: E731
     lo, hi = h["abs_diff_points_ci"]
@@ -62,7 +62,7 @@ def notes(sha: str, ci_url: str) -> str:
 
 **Lampiran** `remediaide-cac-penyisihan.zip`: kode pada commit ini (git archive) tanpa `node_modules`, `.venv`, data mentah/olahan,
 `.env`, data pilot, dan bobot model turunan Eedi (lisensi CC BY-NC-ND).
-"""
+{extra}"""
 
 
 def main():
@@ -70,6 +70,9 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--zip", type=Path)
     ap.add_argument("--ci-url", default=f"https://github.com/{REPO}/actions")
+    ap.add_argument("--tag", default=TAG)
+    ap.add_argument("--name", default="v1.0 — submisi penyisihan CAC MLSC 2026")
+    ap.add_argument("--extra-notes", type=Path, default=None, help="markdown appended to the release notes")
     a = ap.parse_args()
     tok = token()
     st, repo = call("GET", API, tok)
@@ -78,9 +81,10 @@ def main():
         return
     sha = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "origin/main"], capture_output=True, text=True,
                          check=True).stdout.strip()
-    st, rel = call("GET", f"{API}/releases/tags/{TAG}", tok)
-    body = {"tag_name": TAG, "target_commitish": sha, "name": "v1.0 — submisi penyisihan CAC MLSC 2026",
-            "body": notes(sha, a.ci_url), "draft": False, "prerelease": False}
+    st, rel = call("GET", f"{API}/releases/tags/{a.tag}", tok)
+    extra = a.extra_notes.read_text() if a.extra_notes else ""
+    body = {"tag_name": a.tag, "target_commitish": sha, "name": a.name,
+            "body": notes(sha, a.ci_url, extra), "draft": False, "prerelease": False}
     if st == 200:
         st, rel = call("PATCH", f"{API}/releases/{rel['id']}", tok, {k: v for k, v in body.items() if k != "tag_name"})
     else:

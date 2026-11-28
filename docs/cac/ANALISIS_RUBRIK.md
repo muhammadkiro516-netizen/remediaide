@@ -51,3 +51,17 @@ Perhitungan total: 0,15·80 + 0,20·75 + 0,25·72 + 0,20·82 + 0,20·70 = 75,4.
 | i | (tambahan) Pertanyaan orisinalitas: aplikasi v1 pernah ikut lomba lain | Tidak (urusan panitia) | Sudah ditulis terbuka di README "Riwayat" dan `CEK_RULEBOOK.md` #9 |
 
 Yang hanya bisa dijawab dengan narasi jujur: c (validasi guru), e (data Indonesia asli), f (penjelas terpisah), i.
+
+## D. Sesudah putaran 28 Nov (diisi setelah C–E)
+
+| Kriteria (bobot) | Sebelum | Sesudah | Apa yang berubah (bukti) |
+| --- | --- | --- | --- |
+| Perumusan masalah (15%) | 80 | 81 | Narasi biaya dan konektivitas sekolah Indonesia didukung angka terukur jalur edge (`E7_edge_latency_local.json`) |
+| Data (20%) | 75 | 79 | Skor kualitas terjemahan per baris + flag `low_quality` di MAP-ID (D-33, `E1_map_id_backtranslation_qa.json`), L2 dilatih pada data Indonesia (D-29b) |
+| Implementasi ML (25%) | 72 | 84 | Tiga lapis live di produksi tanpa server berbayar (D-29): CO-KT ONNX (paritas |Δp| < 1e-4), L2 dwibahasa di TypeScript (top-3 identik 500/500 kalimat), L3 TS (himpunan & defer identik 100%), e2e preview lulus; bobot Eedi di penyimpanan privat terenkripsi |
+| Evaluasi (20%) | 82 | 86 | Fairness relatif aturan v1 dengan CI (D-30), Mondrian conformal per kuartil (hasil negatif dilaporkan), validitas proxy (D-31), L2 dwibahasa dievaluasi di lipatan yang tidak dipakai memilih |
+| Inovasi dan dampak (20%) | 70 | 78 | Juri bisa mencoba tiga lapis sendiri; opsi guru "Utamakan menangkap miskonsepsi" (D-32); Colab 1 menit untuk alasan berbahasa Indonesia |
+| **Total tertimbang** | **75,4** | **81,8** | 0,15·81 + 0,20·79 + 0,25·84 + 0,20·86 + 0,20·78 |
+
+Serangan yang masih terbuka: c (label guru, menunggu pilot), e (data siswa Indonesia asli), f (SHAP menjelaskan
+LightGBM; di jalur edge tidak ada alasan SHAP sama sekali), dan kesenjangan antar-kuartil yang tidak menyempit (D-30).

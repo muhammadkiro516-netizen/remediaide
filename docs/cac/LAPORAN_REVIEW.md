@@ -1,6 +1,6 @@
 # LAPORAN REVIEW — RemediAide 2.0 (CAC MLSC 2026)
 
-Disusun 19 Nov 2026 oleh Claude Code untuk ditinjau pihak luar (juri ML yang skeptis); **versi 5, 20 Nov 2026** (perubahan v3 di §0b, v4 di §0c, v5 di §0d). Laporan ini **tidak mengubah kode
+Disusun 19 Nov 2026 oleh Claude Code untuk ditinjau pihak luar (juri ML yang skeptis); **versi 6, 28 Nov 2026** (perubahan v3 di §0b, v4 di §0c, v5 di §0d, v6 di §0e). Laporan ini **tidak mengubah kode
 atau hasil apa pun** (versi 2: ditambah §7 "Pelengkap audit D-24" — empat butir spesifikasi yang terlewat, dihitung dari OOF CV saja dengan skrip baru `ml/scripts/gap_fill.py`, tanpa mengubah model/angka lama); semua angka disalin dari file di `ml/reports/` (path disebut di setiap tabel). Angka di tabel
 ditampilkan 4 desimal (nilai < 1e-4 dalam notasi ilmiah); nilai presisi penuh ada di file sumber dan sebagian disalin
 mentah di Lampiran D. Istilah: **CV** = validasi silang pada 80% siswa Eedi; **test** = 20% siswa Eedi yang dikunci
@@ -214,6 +214,34 @@ default password demo masih ada di `prisma/seed.ts` dan spec e2e untuk pengemban
 **Risiko yang tersisa (v5):** token/password lama yang pernah ditempel di chat masih aktif (diterima pemilik); bobot
 LightGBM turunan Eedi (`public/models/*.onnx`) sudah publik sejak T68 untuk mode offline; syarat orisinalitas belum
 dikonfirmasi panitia; video demo belum direkam.
+
+
+## 0e. Perubahan versi 6 (28 Nov 2026): tiga lapis live tanpa server berbayar, analisis pasca-segel (CV)
+Test Eedi **tidak** dibuka lagi. Semua keputusan baru dikunci di `docs/cac/DECISIONS.md` sebelum dihitung (D-29 s.d. D-33).
+
+| Butir | Hasil | Bukti |
+| --- | --- | --- |
+| A Cek kondisi | CI hijau, ML 95 lulus, web 600 lulus, build OK, `check_numbers` 0; produksi + PIN OK; jalur siswa baru = aturan v1 + L1 browser saja | `docs/cac/ANALISIS_RUBRIK.md` §A |
+| B Rubrik | skor perkiraan 75,4 → 81,8; serangan a–i dan statusnya | `docs/cac/ANALISIS_RUBRIK.md` |
+| C1 CO-KT → ONNX | fp32: \|Δp\| maks 2,98e-07 vs PyTorch, salah kelompok identik (1.540 jendela = semua jendela siswa kalibrasi). int8 lolos di onnxruntime Python tetapi di onnxruntime-web argmax hanya 118/120 → produksi fp32 (D-29d); di onnxruntime-web fp32 \|Δp\| maks 9,5e-08, argmax 120/120 | `ml/reports/tables/onnx_parity_cokt.csv`, `src/lib/ml/__tests__/edge.parity.test.ts` |
+| C2 L2 dwibahasa | MAP@3 input Indonesia 0,913 vs 0,774 (EN-saja), fold 1–4 yang tidak dipakai memilih; per soal 0,434 vs 0,352 (ID) dan 0,422 vs 0,444 (EN, lebih buruk); TS vs Python top-3 identik 500/500; artefak 1,11 MB | `L2_tfidf_bilingual_cv.csv`, `L2_tfidf_bilingual_pq_cv.csv`, `L2_tfidf_bilingual_grid_dev.csv` |
+| C3 L3 di TypeScript | temperature, fusi, LAC, defer: himpunan dan keputusan defer identik 100% dengan Python (120 baris fixture) | `src/lib/ml/l3.ts`, `edge.parity.test.ts` |
+| C4 Integrasi | jalur layanan → edge → aturan v1; label `rmd2-edge-cokt5onnx+l2-tfidf-bi`; bobot Eedi terenkripsi di Vercel Blob privat (bukan di repo, D-29e); `public/models/*.onnx` dihapus dari `public/`; e2e lokal + preview lulus | `src/lib/ml/edge*.ts`, `tests/e2e/edge-ml.spec.ts`, `docs/cac/SECURITY_NOTES.md` §5 |
+| C5 Narasi | kelas 32 × 15 dalam 61 ms (p95 65 ms) di CPU laptop, model 8,91 + 1,11 MB, tanpa GPU | `ml/reports/tables/E7_edge_latency_local.json`, README "Cara kerjanya", REPORT §5 |
+| D1 Toggle prioritas | "Utamakan menangkap miskonsepsi" (w_M = 1,5), default mati; **koreksi D-32b**: 1,5 adalah titik kurva trade-off, aturan D-26 memilih 1,0 | `src/lib/ml/view.ts`, `MlModePanel.tsx`, D-32/D-32b |
+| D2 Fairness vs v1 | ML menurunkan salah kelompok ±10 poin di setiap kelompok; selisih-dari-selisih kuartil 1 vs 4 −0,9 poin [−2,1; +0,3] (kesenjangan tetap); Mondrian per akurasi berjalan belum mencapai 0,90 di kuartil 1 (0,877) → tidak dipakai | `E6_fairness_vs_b0_cv.csv`, `E5_mondrian_cv.csv`, `figures/E6_vs_b0.png` |
+| D3 Validitas proxy | distraktor terpopuler 48,6% (prediksi M) vs 44,9% (prediksi T), selisih +3,7 poin [+2,3; +5,1]; efek kecil | `D31_proxy_validity_cv.csv` |
+| E2 Colab | bagian 1 menit: L2 dwibahasa + L3 pada satu alasan Indonesia | `ml/notebooks/00_demo_cepat.ipynb` |
+
+**Bug yang ditemukan dan diperbaiki:** (1) `buildMlPayload` hanya membaca opsi berformat array, sehingga untuk soal pilot
+dan kelas demo teks jawaban yang dikirim ke L2 berupa huruf opsi; kini kedua format terbaca (kelas demo lama tidak dihitung
+ulang). (2) Temperature L2 dwibahasa sempat menabrak batas karena baris dev dengan label di luar kandidat; diperbaiki
+sebelum ekspor. (3) Penghapusan `public/models` sempat membuat CI notebook merah; notebook kini mengambil berkas L1 dari
+riwayat git yang dipatok (keputusan pemilik untuk membiarkan riwayat).
+
+**Risiko yang tersisa (v6):** bobot LightGBM lama tetap ada di riwayat git dan dipakai notebook Colab; penanda "benar tapi
+nalar keliru" dan alasan SHAP tidak ada di jalur edge; ID soal web tidak dikenali CO-KT (salah kelompok 0,416 vs 0,369 di
+jendela kalibrasi); password juri harus dirotasi pemilik (berkas password hilang dari laptop).
 
 
 ## 1. Ringkasan

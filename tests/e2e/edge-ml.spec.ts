@@ -65,7 +65,7 @@ test('students answer the pilot items with Indonesian reasons', async ({ browser
     await page.locator('form button[type=submit]').first().click();
     const radios = page.locator('input[name=studentId]');
     await radios.first().waitFor({ timeout: 20_000 });
-    await radios.nth(s).check({ force: true });
+    await radios.nth(s).locator('xpath=..').click();
     await page.locator('form button[type=submit]').first().click();
     await page.waitForURL('**/student/quiz/**', { timeout: 30_000 });
     await answerAll(page, s);
