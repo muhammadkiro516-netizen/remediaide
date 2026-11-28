@@ -8,7 +8,7 @@ alasan satu kalimat yang menamai miskonsepsi dalam Bahasa Indonesia, dan lapis k
 guru. Ketiganya berjalan langsung di aplikasi web, tanpa server GPU, jadi biaya server ML-nya Rp0.
 
 **Buktinya.** Salah kelompok turun dari 45,1% ke **34,7%** [33,0–36,6] pada data uji yang dibuka satu kali, dan ke 28,3%
-pada kasus yang tidak diserahkan ke guru. Terhadap pembanding sederhana terkuat (40,1%), model kami 5,3 poin lebih baik.
+pada kasus yang tersisa setelah 20,6% kasus paling ragu diserahkan ke guru. Terhadap pembanding sederhana terkuat (40,1%), model kami 5,3 poin lebih baik.
 
 **Coba dalam 2 menit.** Buka https://remediaide.vercel.app → "Coba sebagai juri" (`juri@remediaide.id`, password ada di
 formulir) → Sesi → hasil kelas demo → **Mode AI**. Tanpa login: PIN siswa `826730`, atau
@@ -29,8 +29,9 @@ Tim: Muhammad Salman Al Farisi (ketua), Lubna Maryam, Muhammad Farel Rizky · Un
 | Opsi guru | "Utamakan menangkap miskonsepsi" di Mode AI, mati secara bawaan ([D-32](docs/cac/DECISIONS.md)) |
 | Fairness dibanding aturan v1 | salah kelompok turun sekitar 10 poin di setiap kuartil kemampuan ([bagian di bawah](#analisis-tambahan-setelah-test-disegel-validasi-silang-28-november)) |
 | Notebook 5 menit di Colab | [buka di Colab](https://colab.research.google.com/github/muhammadkiro516-netizen/remediaide/blob/main/ml/notebooks/00_demo_cepat.ipynb), tanpa GPU dan tanpa login |
-| Video demo 2 menit | [ISI: URL video] |
 | Dataset terjemahan Indonesia | [Hugging Face: remediaide-map-id](https://huggingface.co/datasets/avlfarizii/remediaide-map-id) (publik, MIT; cermin [Kaggle](https://www.kaggle.com/datasets/avlsalmoon/remediaide-map-id)) |
+
+**Isi:** [Masalahnya](#masalahnya) · [Yang kami temukan](#yang-kami-temukan) · [Cara kerjanya](#cara-kerjanya) · [Hasil per lapis](#hasil-per-lapis) · [Yang belum berhasil](#yang-belum-berhasil) · [Analisis tambahan (CV)](#analisis-tambahan-setelah-test-disegel-validasi-silang-28-november) · [Kenapa angkanya bisa dipercaya](#kenapa-angkanya-bisa-dipercaya) · [Menjalankan sendiri](#menjalankan-sendiri) · [Data](#data) · [Privasi siswa](#privasi-siswa) · [Riwayat](#riwayat)
 
 ![Aturan v1 dibandingkan ML pada siswa test yang sama](ml/reports/figures/E8_v1_vs_ml.png)
 
