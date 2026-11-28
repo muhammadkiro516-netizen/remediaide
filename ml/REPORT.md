@@ -554,7 +554,8 @@ Pada 20% interaksi terakhir tiap siswa test, semua model memburuk (salah kelompo
      Bila layanan ML tidak tersedia, aplikasi kembali ke aturan v1.
      Di produksi tidak ada server ML terpisah (D-28). Sejak 28 Nov sesi baru didiagnosis tiga lapis oleh jalur edge
      di dalam aplikasi (D-29): kelas 32 siswa × 15 soal selesai dalam 61 ms (p95 65 ms) di CPU laptop, model 8,91 MB +
-     1,11 MB, tanpa GPU (`reports/tables/E7_edge_latency_local.json`). Ini relevan untuk sekolah Indonesia dengan
+     1,11 MB, tanpa GPU (`reports/tables/E7_edge_latency_local.json`). Di Vercel, seluruh alur pembuatan kelompok (aturan v1 + tiga lapis + tulis DB, 3 siswa × 15 soal) p50 718 ms, p95
+     797 ms, dan 3.228 ms pada panggilan dingin (`reports/tables/E7_edge_latency_vercel.json`). Ini relevan untuk sekolah Indonesia dengan
      anggaran dan internet terbatas: tidak ada biaya server ML di atas hosting aplikasi web. Kelas demo juri tetap
      menampilkan keluaran model server penuh yang dihitung sekali lalu disimpan.
    - `POST /v1/diagnose`: latensi satu kelas 40 siswa × 15 soal di CPU laptop 0,59 detik tanpa L2, 0,47 detik dengan
