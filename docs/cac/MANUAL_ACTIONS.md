@@ -85,3 +85,15 @@ Claude Code mengerjakan semua hal lainnya. Kerjakan item ini, centang, lalu keti
 - [ ] **M20. Rekam video demo 2 menit** mengikuti `docs/cac/NASKAH_VIDEO.md`, unggah (YouTube Unlisted / Drive), lalu kirim
   tautannya ke Claude Code untuk mengisi `[ISI: URL video]` di README dan `FORMULIR_SUBMISI.md`.
 - [ ] **M15.** Kirim link repo/berkas lewat formulir panitia (Claude Code menyiapkan isinya), lalu simpan bukti kirim.
+
+## 28 Nov 2026 (hari batas submisi) — urut dari yang paling mendesak
+- [ ] **M21 Rotasi password juri** (berkas `~/Desktop/RAHASIA_password_juri.txt` hilang; pengaman otomatis melarang Claude
+      mengubah akun juri): `cd ~/Downloads/remediaide-main && npx tsx --env-file=.env scripts/rotate-judge-password.ts`.
+      Password baru masuk ke `~/Desktop/RAHASIA_password_juri.txt` (tidak dicetak); salin ke formulir. Lalu coba login juri
+      di https://remediaide.vercel.app/login.
+- [ ] **M15 Kirim formulir** dengan teks `docs/cac/FORMULIR_SUBMISI.md` (tautan rilis v1.1).
+- [ ] M20 Video demo 2 menit (opsional; naskah `docs/cac/NASKAH_VIDEO.md`) → isi `[ISI: URL video]` di README.
+- [ ] Opsional: buat token **baca** HF khusus repo `avlfarizii/remediaide-edge-models` sebagai cadangan sumber bobot
+      (`HF_MODEL_REPO` + `HF_MODEL_TOKEN` di Vercel). Produksi sudah jalan tanpa ini (Vercel Blob privat, D-29e).
+- [ ] Opsional: akun guru tes `gurutes@remediaide.id` (password `~/Desktop/RAHASIA_password_gurutes.txt`) boleh dihapus
+      setelah submisi.
