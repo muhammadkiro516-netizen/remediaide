@@ -1,17 +1,20 @@
 /** T68: ONNX in onnxruntime-web (WASM, run in Node) reproduces LightGBM probabilities from the Python fixture. */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as ort from 'onnxruntime-web';
 import { offlineDiagnose } from '../offline';
 
 const root = join(__dirname, '../../../..');
+// D-29: Eedi-derived ONNX files are no longer in public/ (private store). Local copy: ml/models/l1_onnx_v1 or EDGE_MODEL_DIR.
+const dir = process.env.EDGE_MODEL_DIR ?? join(root, 'ml/models/l1_onnx_v1');
+const have = existsSync(join(dir, 'l1_b4.onnx')) && existsSync(join(dir, 'l1_bbin.onnx'));
 const fx = JSON.parse(readFileSync(join(__dirname, 'fixtures/l1_features.json'), 'utf8'));
 
 describe('offlineDiagnose', () => {
-  it('matches LightGBM (Python) probabilities within 0.01', async () => {
+  it.skipIf(!have)('matches LightGBM (Python) probabilities within 0.01', async () => {
     ort.env.wasm.numThreads = 1;
-    const load = (f: string) => ort.InferenceSession.create(new Uint8Array(readFileSync(join(root, 'public/models', f))));
+    const load = (f: string) => ort.InferenceSession.create(new Uint8Array(readFileSync(join(dir, f))));
     const models = { ort, b4: await load('l1_b4.onnx'), bbin: await load('l1_bbin.onnx') };
     const items = new Map(fx.payload.items.map((it: { question_id: string; kc_id: string }) => [it.question_id, it.kc_id]));
     const out = await offlineDiagnose(fx.payload.responses.map((r: Record<string, unknown>) => ({
