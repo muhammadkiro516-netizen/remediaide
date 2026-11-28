@@ -44,7 +44,6 @@ const nextConfig = {
         "./node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs",
         "./node_modules/onnxruntime-web/dist/ort.node.min.*",
       ],
-      "/api/ml/models/[file]": ["./models-edge/*.enc"],
     },
   },
 };

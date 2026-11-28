@@ -67,12 +67,15 @@ diubah (tanpa mencetak password).
   lagi salinan yang bisa dipakai di repo publik**: `public/models/l1_*.onnx` dihapus dari `public/` (riwayat git lama
   dibiarkan, sesuai keputusan pemilik), `*.onnx` di-ignore.
 - Salinan utama: repo model **privat** Hugging Face `avlfarizii/remediaide-edge-models` (akses anonim → HTTP 401, dicek 28 Nov).
-- Produksi: `models-edge/*.onnx.enc` = gzip + AES-256-GCM. Kunci acak 256-bit dibuat lokal, hanya disimpan di env Vercel
-  `EDGE_MODEL_KEY` (Production, Preview; ditandai sensitive) dan di `~/.config/remediaide/edge_model_key` (laptop tim,
-  di luar repo). Tanpa kunci, berkas `.enc` tidak bisa dipakai. Berkas `.enc` tidak ikut zip rilis.
+- Produksi: berkas terenkripsi (gzip + AES-256-GCM) di **Vercel Blob privat** `remediaide-edge-models` (akses anonim →
+  HTTP 403, dicek 28 Nov). Server membacanya dengan `BLOB_READ_WRITE_TOKEN` (dibuat Vercel saat store dihubungkan, hanya
+  Production/Preview) lalu mendekripsi dengan `EDGE_MODEL_KEY`. Kunci acak 256-bit dibuat lokal, hanya ada di env Vercel
+  (sensitive) dan di `~/.config/remediaide/edge_model_key` (laptop tim, di luar repo). `models-edge/*.enc` di-ignore git
+  dan dikecualikan dari zip rilis (D-29e).
 - Ke browser, bobot LightGBM hanya lewat `GET /api/ml/models/:file` yang mewajibkan login guru (akun juri termasuk).
 - Kenapa bukan token HF di Vercel: token HF yang ada di laptop berizin write untuk semua repo pemilik; menaruhnya di Vercel
   ditolak (pengaman otomatis) dan memang berisiko. Bila pemilik membuat token **baca** khusus repo di atas, isi
   `HF_MODEL_REPO` + `HF_MODEL_TOKEN` di Vercel; kode sudah mendukungnya (urutan sumber di `src/lib/ml/edge-models.ts`).
 - Ganti kunci: `openssl rand -hex 32 > ~/.config/remediaide/edge_model_key`, jalankan ulang
-  `node scripts/encrypt-edge-model.mjs` untuk tiap berkas, perbarui `EDGE_MODEL_KEY` di Vercel, commit berkas `.enc` baru.
+  `node scripts/encrypt-edge-model.mjs` untuk tiap berkas, unggah ulang ke Blob (`vercel blob put <f> --access private
+  --pathname edge/<f> --force`), lalu perbarui `EDGE_MODEL_KEY` di Vercel.

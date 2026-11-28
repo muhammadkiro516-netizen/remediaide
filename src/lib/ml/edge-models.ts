@@ -1,9 +1,10 @@
 /**
  * RemediAide 2.0 — load the edge models (D-29). Server-only.
  * - L2 bilingual TF-IDF (MAP + MAP-ID, MIT): committed file models-edge/l2_tfidf_bi_v1.json.gz.
- * - L1 CO-KT ONNX: Eedi-derived weights (CC BY-NC-ND) are never in the public repo in usable form. Sources, in order:
- *   EDGE_MODEL_DIR (local dev, plain files) → models-edge/<file>.enc decrypted with EDGE_MODEL_KEY (AES-256-GCM; the key
- *   exists only in the Vercel env) → a PRIVATE Hugging Face model repo (HF_MODEL_REPO + read token HF_MODEL_TOKEN).
+ * - L1 CO-KT ONNX + browser LightGBM ONNX: Eedi-derived weights (CC BY-NC-ND) are never in the public repo. Sources, in
+ *   order: EDGE_MODEL_DIR (local dev, plain files) → a local models-edge/<file>.enc (git-ignored) → the PRIVATE Vercel
+ *   Blob store (EDGE_MODEL_BLOB_URL, read with BLOB_READ_WRITE_TOKEN); .enc files are gzip + AES-256-GCM and decrypted
+ *   with EDGE_MODEL_KEY (Vercel env only) → a PRIVATE Hugging Face model repo (HF_MODEL_REPO + HF_MODEL_TOKEN).
  *   Bytes are cached in memory and /tmp; keys/tokens never leave the server.
  */
 import { createDecipheriv } from 'node:crypto';
@@ -19,7 +20,8 @@ const EDGE_DIR = () => path.join(process.cwd(), 'models-edge');
 
 export function edgeConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
   if (env.ML_EDGE === 'off') return false;
-  return Boolean(env.EDGE_MODEL_DIR || env.EDGE_MODEL_KEY || (env.HF_MODEL_REPO && env.HF_MODEL_TOKEN));
+  return Boolean(env.EDGE_MODEL_DIR || (env.EDGE_MODEL_KEY && (env.EDGE_MODEL_BLOB_URL || existsSync(path.join(EDGE_DIR(), `${L1_FILE}.enc`))))
+                 || (env.HF_MODEL_REPO && env.HF_MODEL_TOKEN));
 }
 
 const MAGIC = Buffer.from('RMD2ENC1');
@@ -43,6 +45,14 @@ export async function privateModelBytes(file: string, env: NodeJS.ProcessEnv = p
   if (env.EDGE_MODEL_KEY && existsSync(enc)) return decryptModel(readFileSync(enc), env.EDGE_MODEL_KEY);
   const tmp = path.join('/tmp', `rmd2-${file}`);
   if (existsSync(tmp)) return new Uint8Array(readFileSync(tmp));
+  if (env.EDGE_MODEL_KEY && env.EDGE_MODEL_BLOB_URL && env.BLOB_READ_WRITE_TOKEN) {
+    const res = await fetchImpl(`${env.EDGE_MODEL_BLOB_URL.replace(/\/$/, '')}/${file}.enc`,
+                                { headers: { Authorization: `Bearer ${env.BLOB_READ_WRITE_TOKEN}` }, cache: 'no-store' });
+    if (!res.ok) throw new Error(`model download failed: HTTP ${res.status}`);
+    const bytes = decryptModel(Buffer.from(await res.arrayBuffer()), env.EDGE_MODEL_KEY);
+    try { writeFileSync(tmp, bytes); } catch { /* read-only FS: memory cache only */ }
+    return bytes;
+  }
   if (!env.HF_MODEL_REPO || !env.HF_MODEL_TOKEN) throw new Error('edge models not configured');
   const url = `https://huggingface.co/${env.HF_MODEL_REPO}/resolve/main/${file}`;
   const res = await fetchImpl(url, { headers: { Authorization: `Bearer ${env.HF_MODEL_TOKEN}` }, cache: 'no-store' });

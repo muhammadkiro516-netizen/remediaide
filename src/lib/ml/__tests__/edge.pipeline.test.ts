@@ -86,3 +86,29 @@ describe('runMlDiagnosis on the edge path', () => {
     expect(edge).not.toHaveBeenCalled();
   });
 });
+
+describe('private model store (D-29c)', () => {
+  it('downloads the encrypted model from the private Blob store and decrypts it; a wrong key fails', async () => {
+    const { createCipheriv, randomBytes } = await import('node:crypto');
+    const { gzipSync } = await import('node:zlib');
+    const { privateModelBytes } = await import('../edge-models');
+    const { rmSync } = await import('node:fs');
+    for (const n of ['unit_test_model', 'unit_test_model2']) rmSync(`/tmp/rmd2-${n}.onnx`, { force: true });
+    const key = randomBytes(32);
+    const plain = Buffer.from('onnx-bytes-for-test');
+    const iv = randomBytes(12);
+    const c = createCipheriv('aes-256-gcm', key, iv);
+    const ct = Buffer.concat([c.update(gzipSync(plain)), c.final()]);
+    const blob = Buffer.concat([Buffer.from('RMD2ENC1'), iv, c.getAuthTag(), ct]);
+    const f = vi.fn().mockResolvedValue({ ok: true, status: 200, arrayBuffer: async () => blob });
+    const env = { EDGE_MODEL_KEY: key.toString('hex'), EDGE_MODEL_BLOB_URL: 'https://x.private.blob.vercel-storage.com/edge',
+                  BLOB_READ_WRITE_TOKEN: 'tok' } as unknown as NodeJS.ProcessEnv;
+    const out = await privateModelBytes('unit_test_model.onnx', env, f as unknown as typeof fetch);
+    expect(Buffer.from(out).toString()).toBe('onnx-bytes-for-test');
+    expect(f.mock.calls[0][0]).toBe('https://x.private.blob.vercel-storage.com/edge/unit_test_model.onnx.enc');
+    expect((f.mock.calls[0][1] as RequestInit).headers).toEqual({ Authorization: 'Bearer tok' });
+    const bad = { ...env, EDGE_MODEL_KEY: randomBytes(32).toString('hex') } as unknown as NodeJS.ProcessEnv;
+    await expect(privateModelBytes('unit_test_model2.onnx', bad, f as unknown as typeof fetch)).rejects.toThrow();
+    for (const n of ['unit_test_model', 'unit_test_model2']) rmSync(`/tmp/rmd2-${n}.onnx`, { force: true });
+  });
+});
