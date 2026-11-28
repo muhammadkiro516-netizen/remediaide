@@ -37,7 +37,8 @@ else
   cp $W/vo.wav $W/mix.wav
 fi
 
-$FF -v error -y -i $PIC -i $W/mix.wav -filter_complex "[1:a]apad[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart \
+VDUR=$($PY -c "import static_ffmpeg,shutil,subprocess; static_ffmpeg.add_paths(); print(subprocess.run([shutil.which('ffprobe'),'-v','error','-show_entries','format=duration','-of','csv=p=0','$PIC'],capture_output=True,text=True).stdout.strip())")
+$FF -v error -y -i $PIC -i $W/mix.wav -filter_complex "[1:a]apad=whole_dur=${VDUR}[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t $VDUR -movflags +faststart \
   $V/RemediAide_CAC2026_FINAL_clean.mp4
 
 $PY - "$W/vo.wav" "$V/RemediAide_CAC2026_FINAL.srt" <<'PYEOF'
