@@ -43,4 +43,4 @@ Zip kode: https://github.com/muhammadkiro516-netizen/remediaide/releases/tag/v1.
 ## Data dan lisensi
 
 Eedi NeurIPS 2020 (CC BY-NC-ND 4.0) tidak dibagikan ulang, termasuk bobot model turunannya; repo berisi skrip unduh dan
-sha256. MAP dan terjemahan Indonesia kami berlisensi MIT. Kode berlisensi MIT.
+sha256. MAP dan terjemahan Indonesia kami berlisensi MIT. Kode berlisensi MIT. Bobot model turunan data Eedi (CC BY-NC-ND) tidak dipublikasikan, tetapi tersedia untuk verifikasi panitia atas permintaan (hubungi ketua tim).

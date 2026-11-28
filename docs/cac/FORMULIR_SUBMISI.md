@@ -27,6 +27,7 @@ dengan formulir. **Jangan menempel password di dokumen ini.**
 
 **Dataset:**
 - Eedi NeurIPS 2020 (CC BY-NC-ND 4.0): tidak dibagikan ulang sesuai lisensi; skrip unduh + sha256 di `ml/data/`.
+- Bobot model turunan data Eedi (CC BY-NC-ND) tidak dipublikasikan, tetapi tersedia untuk verifikasi panitia atas permintaan (hubungi ketua tim).
 - MAP (MIT) + terjemahan Indonesia kami (MAP-ID): https://huggingface.co/datasets/avlfarizii/remediaide-map-id (cermin: https://www.kaggle.com/datasets/avlsalmoon/remediaide-map-id)
 
 **Aplikasi web:** https://remediaide.vercel.app (sejak 28 Nov, sesi baru didiagnosis tiga lapis langsung oleh aplikasi, tanpa server GPU; kelas demo juri memakai hasil model server penuh yang disimpan)

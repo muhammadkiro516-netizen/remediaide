@@ -193,6 +193,8 @@ Aplikasi web (Node.js 20, PostgreSQL 15): lihat [`docs/DEVELOPER.md`](docs/DEVEL
 | MAP, Charting Student Math Misunderstandings | 36.696 alasan siswa, 15 soal, 35 label miskonsepsi | MIT | Terjemahan Indonesia: [Hugging Face](https://huggingface.co/datasets/avlfarizii/remediaide-map-id) · [Kaggle](https://www.kaggle.com/datasets/avlsalmoon/remediaide-map-id). Hasil QA 100 sampel: [`translation_qa.csv`](ml/reports/tables/translation_qa.csv) |
 | Kamus miskonsepsi Indonesia | 39 pasangan (soal, miskonsepsi) dari Tabel 1 Rittle-Johnson dkk., dengan deskripsi Bahasa Indonesia | MIT | [`map_misconception_dictionary.csv`](ml/reports/tables/map_misconception_dictionary.csv) |
 
+Bobot model turunan data Eedi (CC BY-NC-ND) tidak dipublikasikan, tetapi tersedia untuk verifikasi panitia atas permintaan (hubungi ketua tim).
+
 Kartu data: [`ml/DATA_CARD.md`](ml/DATA_CARD.md). Kartu model: [`ml/MODEL_CARD.md`](ml/MODEL_CARD.md).
 Laporan teknis lengkap, dengan bab yang mengikuti lima kriteria penilaian: [`ml/REPORT.md`](ml/REPORT.md).
 
