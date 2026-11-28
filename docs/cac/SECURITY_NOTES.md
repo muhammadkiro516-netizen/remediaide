@@ -60,3 +60,19 @@ diubah (tanpa mencetak password).
   `kernel-metadata.template.json` (username = `{USER}`). Log dan metrik kernel ada di `ml/kaggle/evidence/`
   (`scripts/export_kaggle_evidence.py`, username diganti `<KAGGLE_USERNAME>`; tanpa parquet, bobot model, atau ID siswa).
 - Jalankan ulang `cd ml && .venv/bin/python scripts/scan_secrets.py` sebelum setiap push (exit code 1 bila ada temuan asli).
+
+## 5. Bobot model turunan Eedi di jalur edge (D-29, D-29c) — 28 Nov 2026
+
+- Bobot CO-KT (ONNX) dan LightGBM perangkat (ONNX) diturunkan dari data Eedi (CC BY-NC-ND 4.0). Mulai 28 Nov **tidak ada
+  lagi salinan yang bisa dipakai di repo publik**: `public/models/l1_*.onnx` dihapus dari `public/` (riwayat git lama
+  dibiarkan, sesuai keputusan pemilik), `*.onnx` di-ignore.
+- Salinan utama: repo model **privat** Hugging Face `avlfarizii/remediaide-edge-models` (akses anonim → HTTP 401, dicek 28 Nov).
+- Produksi: `models-edge/*.onnx.enc` = gzip + AES-256-GCM. Kunci acak 256-bit dibuat lokal, hanya disimpan di env Vercel
+  `EDGE_MODEL_KEY` (Production, Preview; ditandai sensitive) dan di `~/.config/remediaide/edge_model_key` (laptop tim,
+  di luar repo). Tanpa kunci, berkas `.enc` tidak bisa dipakai. Berkas `.enc` tidak ikut zip rilis.
+- Ke browser, bobot LightGBM hanya lewat `GET /api/ml/models/:file` yang mewajibkan login guru (akun juri termasuk).
+- Kenapa bukan token HF di Vercel: token HF yang ada di laptop berizin write untuk semua repo pemilik; menaruhnya di Vercel
+  ditolak (pengaman otomatis) dan memang berisiko. Bila pemilik membuat token **baca** khusus repo di atas, isi
+  `HF_MODEL_REPO` + `HF_MODEL_TOKEN` di Vercel; kode sudah mendukungnya (urutan sumber di `src/lib/ml/edge-models.ts`).
+- Ganti kunci: `openssl rand -hex 32 > ~/.config/remediaide/edge_model_key`, jalankan ulang
+  `node scripts/encrypt-edge-model.mjs` untuk tiap berkas, perbarui `EDGE_MODEL_KEY` di Vercel, commit berkas `.enc` baru.

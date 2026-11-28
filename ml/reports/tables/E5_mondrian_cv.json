@@ -1,0 +1,32 @@
+{
+  "alpha": 0.1,
+  "qhat_global": 0.8334474665525089,
+  "defer_threshold_20pct": 0.5227245604865354,
+  "online_edges_acc_prev": [
+    0.5,
+    0.6275510191917419,
+    0.7371794581413269
+  ],
+  "qhat_mondrian_kuartil_kemampuan (analisis)": {
+    "0": 0.8644571263695673,
+    "1": 0.8491381902268238,
+    "2": 0.8238571703218656,
+    "3": 0.7889180770486592
+  },
+  "qhat_mondrian_akurasi_berjalan (bisa dipakai produk)": {
+    "0": 0.8504702828716084,
+    "1": 0.8350453289192667,
+    "2": 0.8220747263649508,
+    "3": 0.8201443891947627
+  },
+  "aturan_D30_mondrian_kuartil_kemampuan (analisis)": {
+    "cakupan_min_kuartil": 0.8905408227187305,
+    "kenaikan_ukuran_himpunan": -0.002500673028027922,
+    "lolos": false
+  },
+  "aturan_D30_mondrian_akurasi_berjalan (bisa dipakai produk)": {
+    "cakupan_min_kuartil": 0.8766087454649608,
+    "kenaikan_ukuran_himpunan": 0.0010947922586819203,
+    "lolos": false
+  }
+}

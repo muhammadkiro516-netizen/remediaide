@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDE = [  # Eedi-derived weights (CC BY-NC-ND data): not redistributed in the package
-    "public/models/*.onnx", "ml/models/*.joblib", "ml/models/l1_cokt_v1/*.pt",
+    "public/models/*.onnx", "ml/models/*.joblib", "ml/models/l1_cokt_v1/*.pt", "*.onnx", "models-edge/*.enc",
 ]
 FORBIDDEN = ["*.env", ".env*", "*credentials*", "*kaggle.json", "ml/data/raw/*", "ml/data/processed/*", "ml/data/interim/*",
              "ml/data/pilot/*", "*.parquet", "node_modules/*", "*/.venv/*", "*.pem", "*.key"]
