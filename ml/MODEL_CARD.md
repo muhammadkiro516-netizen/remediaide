@@ -1,4 +1,4 @@
-# Kartu Model — RemediAide 2.0 (`rmd2-cokt5`)
+# Kartu Model: RemediAide 2.0 (`rmd2-cokt5`)
 
 ## Ringkasan
 | | |
@@ -98,4 +98,4 @@ dinyatakan adil.
 ## Etika dan privasi
 - Layanan tidak menyimpan data siswa dan tidak me-log teks alasan.
 - Data pilot harus anonim dan disertai persetujuan orang tua (UU PDP Pasal 25).
-- Aturan v1 selalu dikembalikan untuk pembanding. Bila layanan ML mati, aplikasi memakai aturan v1.
+- Aturan v1 selalu dikembalikan untuk pembanding. Bila layanan ML tidak ada, web menjalankan jalur edge (D-29); bila model edge juga gagal dimuat, aplikasi memakai aturan v1.

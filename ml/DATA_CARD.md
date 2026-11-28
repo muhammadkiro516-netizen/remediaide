@@ -1,4 +1,4 @@
-# Kartu Data — RemediAide 2.0
+# Kartu Data: RemediAide 2.0
 
 Kartu rinci yang dihasilkan otomatis: `reports/tables/data_card_eedi.md` dan `reports/tables/data_card_map.md`.
 Checksum file mentah: `data/manifest.json`.

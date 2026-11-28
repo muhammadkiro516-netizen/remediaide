@@ -1,22 +1,36 @@
 # RemediAide 2.0
 
-**Guru tahu siswa mana yang salah. Yang sulit adalah tahu kenapa, dan itu yang dicoba dijawab RemediAide 2.0.**
+**Masalahnya.** Banyak guru memilih siswa remedial dengan aturan keyakinan 2×2 (CRI). Pada 773 siswa uji yang kami kunci,
+aturan itu salah mengelompokkan 45,1% kasus, dan 27,8% siswa yang ia nyatakan "Paham" ternyata belum tuntas.
+
+**Yang kami buat.** Tiga lapis machine learning: transformer kecil yang membaca riwayat jawaban dan keyakinan, pembaca
+alasan satu kalimat yang menamai miskonsepsi dalam Bahasa Indonesia, dan lapis keputusan yang menyerahkan kasus ragu ke
+guru. Ketiganya berjalan langsung di aplikasi web, tanpa server GPU, jadi biaya server ML-nya Rp0.
+
+**Buktinya.** Salah kelompok turun dari 45,1% ke **34,7%** [33,0–36,6] pada data uji yang dibuka satu kali, dan ke 28,3%
+pada kasus yang tidak diserahkan ke guru. Terhadap pembanding sederhana terkuat (40,1%), model kami 5,3 poin lebih baik.
+
+**Coba dalam 2 menit.** Buka https://remediaide.vercel.app → "Coba sebagai juri" (`juri@remediaide.id`, password ada di
+formulir) → Sesi → hasil kelas demo → **Mode AI**. Tanpa login: PIN siswa `826730`, atau
+[notebook Colab](https://colab.research.google.com/github/muhammadkiro516-netizen/remediaide/blob/main/ml/notebooks/00_demo_cepat.ipynb)
+yang selesai kurang dari satu menit.
+
+![Demo: guru membuka kelas demo (data sintetis), panel "Perlu dicek guru", nama miskonsepsi, dan opsi prioritas miskonsepsi](docs/media/demo.gif)
 
 [![CI](https://github.com/muhammadkiro516-netizen/remediaide/actions/workflows/ci.yml/badge.svg)](https://github.com/muhammadkiro516-netizen/remediaide/actions/workflows/ci.yml) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/muhammadkiro516-netizen/remediaide/blob/main/ml/notebooks/00_demo_cepat.ipynb)
-
-Submisi CAC Machine Learning Solution Challenge 2026 · SDG 4.1 (hasil belajar) dan SDG 10.2 (akses yang setara)
+Submisi CAC Machine Learning Solution Challenge 2026 · SDG 4.1 (hasil belajar) dan SDG 10.2 (akses yang setara) ·
 Tim: Muhammad Salman Al Farisi (ketua), Lubna Maryam, Muhammad Farel Rizky · Universitas Pancasila
 
 | Coba sendiri | |
 | --- | --- |
 | Web (akun juri, hanya-baca) | https://remediaide.vercel.app · email `juri@remediaide.id` · password ada di formulir submisi |
 | Kelas demo sebagai siswa | buka https://remediaide.vercel.app/student/join, PIN `826730` |
-| Tiga lapis pada sesi baru | sesi baru kini didiagnosis langsung oleh aplikasi (CO-KT + pembaca alasan dwibahasa + antrean guru), tanpa server GPU; lihat "Cara kerjanya" |
+| Tiga lapis pada sesi baru | sesi baru didiagnosis langsung oleh aplikasi (CO-KT + pembaca alasan dwibahasa + antrean guru), tanpa server GPU ([D-29](docs/cac/DECISIONS.md)); kelas demo juri memakai hasil model server penuh yang disimpan |
+| Opsi guru | "Utamakan menangkap miskonsepsi" di Mode AI, mati secara bawaan ([D-32](docs/cac/DECISIONS.md)) |
+| Fairness dibanding aturan v1 | salah kelompok turun sekitar 10 poin di setiap kuartil kemampuan ([bagian di bawah](#analisis-tambahan-setelah-test-disegel-validasi-silang-28-november)) |
 | Notebook 5 menit di Colab | [buka di Colab](https://colab.research.google.com/github/muhammadkiro516-netizen/remediaide/blob/main/ml/notebooks/00_demo_cepat.ipynb), tanpa GPU dan tanpa login |
 | Video demo 2 menit | [ISI: URL video] |
 | Dataset terjemahan Indonesia | [Hugging Face: remediaide-map-id](https://huggingface.co/datasets/avlfarizii/remediaide-map-id) (publik, MIT; cermin [Kaggle](https://www.kaggle.com/datasets/avlsalmoon/remediaide-map-id)) |
-
-![Demo: guru membuka kelas demo, melihat panel "Perlu dicek guru" dan alasan SHAP (data demo sintetis)](docs/media/demo.gif)
 
 ![Aturan v1 dibandingkan ML pada siswa test yang sama](ml/reports/figures/E8_v1_vs_ml.png)
 

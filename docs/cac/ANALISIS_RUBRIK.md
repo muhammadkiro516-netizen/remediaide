@@ -65,3 +65,17 @@ Yang hanya bisa dijawab dengan narasi jujur: c (validasi guru), e (data Indonesi
 
 Serangan yang masih terbuka: c (label guru, menunggu pilot), e (data siswa Indonesia asli), f (SHAP menjelaskan
 LightGBM; di jalur edge tidak ada alasan SHAP sama sekali), dan kesenjangan antar-kuartil yang tidak menyempit (D-30).
+
+## E. Bukti yang bisa diklik per kriteria (28 Nov malam, v1.1.2)
+
+| Kriteria | Bukti di README (bagian) | Berkas |
+| --- | --- | --- |
+| Perumusan masalah | "Masalahnya" di layar pertama, "Yang kami temukan" | [`headline.json`](../../ml/reports/tables/headline.json), [REPORT §1](../../ml/REPORT.md) |
+| Data | tabel "Data", dataset MAP-ID v2 | [DATA_CARD](../../ml/DATA_CARD.md), [`E1_map_id_backtranslation_qa.json`](../../ml/reports/tables/E1_map_id_backtranslation_qa.json), [Hugging Face](https://huggingface.co/datasets/avlfarizii/remediaide-map-id) |
+| Implementasi ML | "Cara kerjanya" (jalur edge), "Coba dalam 2 menit" | [`src/lib/ml/edge.ts`](../../src/lib/ml/edge.ts), [`edge.parity.test.ts`](../../src/lib/ml/__tests__/edge.parity.test.ts), [MODEL_CARD](../../ml/MODEL_CARD.md) |
+| Evaluasi | "Yang kami temukan", "Yang belum berhasil", "Analisis tambahan setelah test disegel" | [RESULTS](../../ml/reports/RESULTS.md), [`E6_fairness_vs_b0_cv.csv`](../../ml/reports/tables/E6_fairness_vs_b0_cv.csv), [`TEST_OPENED.json`](../../ml/reports/TEST_OPENED.json) |
+| Inovasi dan dampak | "Cara kerjanya" (Rp0 server ML, 0,51 detik), opsi guru | [`E7_edge_latency_vercel.json`](../../ml/reports/tables/E7_edge_latency_vercel.json), [REPORT §5](../../ml/REPORT.md) |
+
+Perubahan v1.1.2 tidak mengubah skor perkiraan (81,8); yang berubah adalah kemudahan juri menemukan bukti: README kini
+menjawab masalah, solusi, bukti, dan cara mencoba di layar pertama, dan landing page memuat 45,1% → 34,7% serta tombol
+"Coba sebagai juri".

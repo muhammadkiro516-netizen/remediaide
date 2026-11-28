@@ -1,4 +1,4 @@
-# RemediAide 2.0 — diagnosis miskonsepsi matematika yang menandai kasus ragu untuk guru
+# RemediAide 2.0: diagnosis miskonsepsi matematika yang menandai kasus ragu untuk guru
 
 > **Angka utama (test, 20% siswa Eedi yang dikunci sejak awal; 58.963 kasus, 773 siswa).** Aturan CRI v1 salah
 > mengelompokkan **45,1%** kasus [CI 95% 43,1–46,9]. RemediAide 2.0 salah mengelompokkan **34,7%** [33,0–36,6]:
@@ -27,9 +27,9 @@ Bukti kernel GPU Kaggle (log + metrik): [`kaggle/evidence/`](kaggle/evidence/).
 - Guru butuh tahu *siapa* yang perlu remediasi dan *miskonsepsi apa*. Alat yang umum dipakai, **CRI 2×2**
   (benar/salah × yakin/tidak; [Hasan dkk. 1999](https://iopscience.iop.org/article/10.1088/0031-9120/34/5/304)),
   adalah aturan tetap dengan tiga titik buta:
-  1. **Jebakan jawaban benar** — siswa yang benar dengan nalar keliru otomatis "Paham".
-  2. **Miskonsepsi tanpa nama** — aturan tidak menyebut miskonsepsi yang mana.
-  3. **Tanpa ukuran ketidakpastian** — aturan tidak membedakan kasus jelas dari kasus ragu, sehingga tidak bisa menyerahkan kasus sulit ke guru.
+  1. **Jebakan jawaban benar:** siswa yang benar dengan nalar keliru otomatis "Paham".
+  2. **Miskonsepsi tanpa nama:** aturan tidak menyebut miskonsepsi yang mana.
+  3. **Tanpa ukuran ketidakpastian:** aturan tidak membedakan kasus jelas dari kasus ragu, sehingga tidak bisa menyerahkan kasus sulit ke guru.
 - Kami mengukur titik buta itu: di test Eedi, 27,8% siswa yang dinyatakan "Paham" oleh aturan v1 ternyata belum tuntas
   pada tiga soal berikutnya di konsep yang sama ([`E1_b0_test.csv`](reports/tables/E1_b0_test.csv)).
 - **SDG 4.1** (hasil belajar matematika, utama), **SDG 10.2** (analisis fairness), **SDG 4.c** (waktu guru).
@@ -59,7 +59,7 @@ Indonesia (sejauh ini dengan terjemahan mesin; tulisan asli siswa menunggu pilot
 - **Anti-leakage:** fitur hanya dari masa lalu siswa; encoding target out-of-fold; split per siswa (Eedi: 20% siswa
   test terkunci + GroupKFold 5) dan per soal (MAP); setiap pipeline fitur punya unit test leakage.
 - **Label E1:** kuadran *masa depan* = 3 percobaan berikutnya di konsep yang sama (tuntas jika ≥ 2/3 benar, yakin jika
-  rata-rata keyakinan ≥ 3) — bisa diuji tanpa label guru.
+  rata-rata keyakinan ≥ 3), jadi bisa diuji tanpa label guru.
 - Detail: [`DATA_CARD.md`](DATA_CARD.md), [`data/README.md`](data/README.md), notebook `01_eda` dan `02_preprocessing_features`.
 
 ## 4. Hasil utama
@@ -90,7 +90,7 @@ make check-repro      # bandingkan tabel hasil dengan versi di repo (toleransi �
 - Bagian GPU (CO-KT 37,1 menit untuk CV penuh + 5,5 menit model produksi; mDeBERTa 166,5 + 166,3 menit;
   [`compute_summary.csv`](reports/tables/compute_summary.csv)) dijalankan di GPU Kaggle dengan `kaggle/kernels/*/train.py`; kodenya sama dengan `scripts/train_cokt*.py` dan `src/remediaide_ml/l2/encoder.py`.
 - Layanan: `uvicorn service.app:app` → `GET /health`, `POST /v1/diagnose` (kontrak di `REPORT.md` §5).
-- Hugging Face Spaces (Docker): `service/hf_space/` (README Space + Dockerfile); langkah deploy di `docs/cac/MANUAL_ACTIONS.md` M17.
+- Hugging Face Spaces (Docker): `service/hf_space/` (README Space + Dockerfile), teruji lokal tetapi tidak dihosting (D-28). Produksi memakai jalur edge di aplikasi web (D-29): `src/lib/ml/edge.ts`.
 
 ## 6. Struktur repo
 ```
@@ -109,14 +109,14 @@ data/                README + skrip unduh + manifest sha256 (data mentah tidak d
 - Label kuadran masa depan adalah proxy, bukan label guru; validasi guru (kappa) direncanakan di pilot.
 - Alasan berbahasa Indonesia dievaluasi dengan **terjemahan mesin**, bukan tulisan asli siswa Indonesia.
 - Model lebih sering salah untuk kelompok rentan (E6); kasus ragu, yang lebih banyak di kelompok ini, selalu ke guru.
-- Model **tidak boleh** dipakai untuk menentukan nilai rapor atau kenaikan kelas — hanya untuk mengelompokkan remediasi.
+- Model **tidak boleh** dipakai untuk menentukan nilai rapor atau kenaikan kelas; hanya untuk mengelompokkan remediasi.
 - Data pilot siswa (bila ada) anonim, butuh persetujuan orang tua (UU PDP Pasal 25), tidak pernah keluar dari laptop tim.
 - Daftar lengkap: `REPORT.md` §6.
 
 ## 8. Riwayat, kontributor, lisensi
 - **Riwayat:** RemediAide v1 (aplikasi web Next.js dengan aturan CRI 2×2 tanpa ML) adalah versi awal yang kami buat sebelumnya.
   Seluruh komponen ML, dataset olahan, eksperimen, dan hasil di repo ini baru dibuat untuk CAC MLSC 2026. Aturan v1
-  dipakai apa adanya sebagai baseline B0 (`src/remediaide_ml/cri_rule.py`, setara dengan `engine.ts` — 27 tes kesetaraan).
+  dipakai apa adanya sebagai baseline B0 (`src/remediaide_ml/cri_rule.py`, setara dengan `engine.ts`, dibuktikan dengan 27 tes kesetaraan).
 - **Tim:** Muhammad Salman Al Farisi (ketua), Lubna Maryam (anggota), Muhammad Farel Rizky (anggota).
 - **Lisensi kode:** MIT (`LICENSE`). Data mengikuti lisensi masing-masing (lihat `DATA_CARD.md`).
 - **Sitasi dataset:** Wang dkk. (2020), *Diagnostic Questions: The NeurIPS 2020 Education Challenge*, arXiv:2007.12061;

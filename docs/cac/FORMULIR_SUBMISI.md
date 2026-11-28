@@ -17,7 +17,8 @@ dengan formulir. **Jangan menempel password di dokumen ini.**
 > jawaban dan keyakinan siswa, pembaca alasan satu kalimat yang menamai miskonsepsi (juga untuk alasan berbahasa
 > Indonesia), serta lapis keputusan dengan kalibrasi dan conformal prediction yang menyerahkan kasus paling meragukan ke
 > guru. Pada siswa uji yang dikunci, salah kelompok turun menjadi 34,7%; pada kasus yang tidak diserahkan menjadi 28,3%.
-> Model dipasang di aplikasi web, dengan aturan lama sebagai cadangan, dan seluruh eksperimen dapat direproduksi.
+> Ketiganya berjalan langsung di aplikasi web tanpa server GPU, aturan lama tetap menjadi cadangan, dan seluruh
+> eksperimen dapat direproduksi.
 
 **Repositori (source code):** https://github.com/muhammadkiro516-netizen/remediaide
 
