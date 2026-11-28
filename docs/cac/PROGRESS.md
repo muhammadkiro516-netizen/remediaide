@@ -51,6 +51,12 @@ pada confidence yang banyak kosong — porsi baris yang bisa dievaluasi bisa kec
 
 ## Log
 
+### 2026-11-28 — Putaran maksimalisasi terakhir (hari batas submisi)
+- **12:35 status:** A selesai: CI hijau (`09d4d18`), ML 95 lulus, web 600 lulus, build OK, `check_numbers` 0; produksi
+  `/`, `/metodologi`, `/login`, `/student/join` OK, PIN `826730` OK (32 siswa). Akun guru tes `gurutes@remediaide.id`
+  dibuat (password hanya di `~/Desktop/RAHASIA_password_gurutes.txt`). Login juri tidak bisa dicek: berkas password juri hilang.
+- B selesai: `docs/cac/ANALISIS_RUBRIK.md` (skor awal 75,4; serangan a–i). Berikutnya C (P0, jalur edge tiga lapis).
+
 ### 2026-11-20 — Putaran final sebelum submisi (butir 0–8) — selesai kecuali video
 - **0** CI hijau; patch "hapus sebutan LIDM" sudah ada di main; tiga branch sinkron.
 - **1** Token GitHub dan password Neon tidak diganti (keputusan pemilik, risiko diterima). Password lima akun seed produksi
