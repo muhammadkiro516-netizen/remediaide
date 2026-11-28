@@ -55,6 +55,9 @@ pada confidence yang banyak kosong — porsi baris yang bisa dievaluasi bisa kec
 - **12:35 status:** A selesai: CI hijau (`09d4d18`), ML 95 lulus, web 600 lulus, build OK, `check_numbers` 0; produksi
   `/`, `/metodologi`, `/login`, `/student/join` OK, PIN `826730` OK (32 siswa). Akun guru tes `gurutes@remediaide.id`
   dibuat (password hanya di `~/Desktop/RAHASIA_password_gurutes.txt`). Login juri tidak bisa dicek: berkas password juri hilang.
+- **19:10 status (audit akhir, v1.1.2):** tes ML 95, web 623, ruff, `check_numbers` 0, `scan_secrets` 0, build OK, CI hijau;
+  smoke produksi lulus (juri, kelas demo `rmd2-cokt5+l2-mdeberta`, antrean 10, toggle 8 → 10, PIN 32 siswa, sesi baru
+  jalur edge 5 nama miskonsepsi). Landing dan `/metodologi` ditulis ulang ringkas; README layar pertama; dokumen hub Drive.
 - **13:35 status:** produksi lulus uji ujung-ke-ujung oleh akun guru tes pada sesi baru (2 siswa, 5 nama miskonsepsi
   Indonesia, antrean guru, conformal; p50 511 ms, p95 570 ms, dingin 3,4 s; `E7_edge_latency_vercel.json`). F: ML 95,
   web 623, ruff, `check_numbers` 0, `scan_secrets` 0. Tersisa untuk pemilik: M21 rotasi password juri, M15 formulir.

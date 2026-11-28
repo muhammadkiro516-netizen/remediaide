@@ -22,8 +22,8 @@ dengan formulir. **Jangan menempel password di dokumen ini.**
 
 **Repositori (source code):** https://github.com/muhammadkiro516-netizen/remediaide
 
-**Rilis penyisihan (zip kode):** https://github.com/muhammadkiro516-netizen/remediaide/releases/tag/v1.1.1-cac-penyisihan
-(versi sebelumnya v1.0 dan v1.1 tetap ada)
+**Rilis penyisihan (zip kode):** https://github.com/muhammadkiro516-netizen/remediaide/releases/tag/v1.1.2-cac-penyisihan
+(versi sebelumnya v1.0, v1.1, dan v1.1.1 tetap ada)
 
 **Dataset:**
 - Eedi NeurIPS 2020 (CC BY-NC-ND 4.0): tidak dibagikan ulang sesuai lisensi; skrip unduh + sha256 di `ml/data/`.
@@ -37,7 +37,9 @@ dengan formulir. **Jangan menempel password di dokumen ini.**
 **Notebook 5 menit (Colab, tanpa GPU/login):**
 https://colab.research.google.com/github/muhammadkiro516-netizen/remediaide/blob/main/ml/notebooks/00_demo_cepat.ipynb
 
-**Video demo 2 menit:** [ISI: URL video]
+**Dokumen hub (Drive):** `00_MULAI_DI_SINI.docx` (sumber: `docs/cac/HUB_DRIVE.md`)
+
+**Video demo:** [ISI: URL video] (tidak wajib untuk penyisihan; tautan ditambahkan ke dokumen hub)
 
 **Catatan orisinalitas (disarankan dicantumkan bila formulir punya kolom catatan):**
 > Seluruh komponen machine learning, data olahan, eksperimen, dan laporan dibuat baru untuk CAC MLSC 2026 mulai
