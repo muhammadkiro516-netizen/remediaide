@@ -1,5 +1,7 @@
 # RemediAide 2.0
 
+![RemediAide 2.0: diagnosis miskonsepsi siswa yang tahu kapan harus bertanya ke guru](docs/assets/readme/banner.png)
+
 [![Web live](https://img.shields.io/badge/web-live-2ea44f)](https://remediaide.vercel.app) [![Dataset Hugging Face](https://img.shields.io/badge/dataset-Hugging%20Face-ffcc4d)](https://huggingface.co/datasets/avlfarizii/remediaide-map-id) [![Lisensi MIT](https://img.shields.io/badge/lisensi-MIT-blue)](LICENSE) [![Tes 95+623 lulus](https://img.shields.io/badge/tes-95%2B623%20lulus-2ea44f)](https://github.com/muhammadkiro516-netizen/remediaide/actions/workflows/ci.yml)
 
 | Salah kelompok: aturan v1 → RemediAide | Setelah kasus ragu ke guru | Kasus ke guru | MAP@3 alasan Indonesia (CV) |
@@ -42,7 +44,7 @@ Tim: Muhammad Salman Al Farisi (ketua), Lubna Maryam, Muhammad Farel Rizky · Un
 
 **Isi:** [Masalahnya](#masalahnya) · [Yang kami temukan](#yang-kami-temukan) · [Cara kerjanya](#cara-kerjanya) · [Hasil per lapis](#hasil-per-lapis) · [Yang belum berhasil](#yang-belum-berhasil) · [Analisis tambahan (CV)](#analisis-tambahan-setelah-test-disegel-validasi-silang-28-november) · [Kenapa angkanya bisa dipercaya](#kenapa-angkanya-bisa-dipercaya) · [Menjalankan sendiri](#menjalankan-sendiri) · [Data](#data) · [Privasi siswa](#privasi-siswa) · [Riwayat](#riwayat)
 
-![Aturan v1 dibandingkan ML pada siswa test yang sama](ml/reports/figures/E8_v1_vs_ml.png)
+![Salah kelompok pada 773 siswa uji: aturan v1, dua regresi logistik, dan RemediAide 2.0](docs/assets/readme/hasil_uji.png)
 
 ## Masalahnya
 
@@ -78,7 +80,7 @@ Sumber: [`ml/reports/tables/headline.json`](ml/reports/tables/headline.json), [`
 
 ## Cara kerjanya
 
-![Arsitektur tiga lapis](ml/reports/figures/arsitektur.png)
+![Tiga lapis ML, lalu guru](docs/assets/readme/arsitektur.png)
 
 Siswa menjawab soal pilihan ganda di HP, menggeser tingkat keyakinan 0–5, dan pada beberapa soal menulis alasan satu
 kalimat. Dari situ ada tiga lapis model:
