@@ -70,7 +70,7 @@ pada confidence yang banyak kosong — porsi baris yang bisa dievaluasi bisa kec
 - B selesai: `docs/cac/ANALISIS_RUBRIK.md` (skor awal 75,4; serangan a–i). Berikutnya C (P0, jalur edge tiga lapis).
 
 ### 2026-11-20 — Putaran final sebelum submisi (butir 0–8) — selesai kecuali video
-- **0** CI hijau; patch "hapus sebutan LIDM" sudah ada di main; tiga branch sinkron.
+- **0** CI hijau; patch "hapus sebutan lomba sebelumnya" sudah ada di main; tiga branch sinkron.
 - **1** Token GitHub dan password Neon tidak diganti (keputusan pemilik, risiko diterima). Password lima akun seed produksi
   diganti (`~/Desktop/RAHASIA_password_seed.txt`); login `demo123`/`remedi123` terbukti gagal.
 - **2** Akun juri `juri@remediaide.id` (hanya-baca, `JUDGE_EMAILS` di Vercel, password `~/Desktop/RAHASIA_password_juri.txt`),
@@ -343,7 +343,7 @@ pada confidence yang banyak kosong — porsi baris yang bisa dievaluasi bisa kec
 - `npm test` (vitest run) penuh: **38 file, 561 tes lulus, 0 gagal**. Ini baseline P6.
 
 ### 2026-11-18 — T00 Bootstrap repo — selesai
-- `git init -b main`; commit `v1: RemediAide LIDM 2026 (snapshot dari zip)` hanya berisi kode v1 (.gitignore asli).
+- `git init -b main`; commit `v1: RemediAide … (snapshot dari zip)` hanya berisi kode v1 (.gitignore asli).
 - Branch `cac/ml`; `.gitignore` root ditambah `__MACOSX/`, `._*`, `ml/.venv/`, `ml/data/{raw,interim,processed,pilot}/`.
 - git user lokal repo diset (Salman). Belum ada remote — perlu konfirmasi Salman (lihat Blocker).
 - Berikutnya: T01.

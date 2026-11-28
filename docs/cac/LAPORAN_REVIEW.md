@@ -67,7 +67,7 @@ c6cb921 6: GIF demo 19 detik (kelas demo → Mode AI → Perlu dicek guru → al
 3672b0c 4: skrip dataset publik MAP-ID (MAP asli + terjemahan Indonesia + flag kualitas, kamus 39, QA 100, dataset card)
 8904da2 5: cek syarat submisi (M6) dari slide Technical Meeting — temuan: syarat orisinalitas vs aplikasi v1
 5ecb3c6 5: lisensi kode web MIT (M18) — LICENSE di root, README, package.json, footer website
-12780db Fokus ke CAC MLSC 2026: hapus sebutan LIDM dari README, website, dan laporan
+12780db Fokus ke CAC MLSC 2026: hapus sebutan … dari README, website, dan laporan
 036388e v5: README juri, notebook Colab 5 menit, CI, CITATION.cff, akun juri hanya-baca
 119599c merge cac/ml (nama tim)
 32a0f77 5: nama lengkap tim — Muhammad Salman Al Farisi (ketua), Lubna Maryam, Muhammad Farel Rizky

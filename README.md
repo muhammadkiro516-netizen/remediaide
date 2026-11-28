@@ -85,8 +85,8 @@ terpisah. Sejak 28 November, ketiga lapis berjalan di dalam aplikasi web itu sen
 CO-KT diekspor ke ONNX dan hasilnya sama dengan PyTorch (selisih peluang maksimum di bawah 0,0001), Lapis 2 memakai TF-IDF
 yang dilatih pada alasan Inggris dan terjemahan Indonesianya, dan Lapis 3 ditulis ulang di TypeScript dengan keputusan
 yang identik dengan Python. Ukuran model 8,91 MB (CO-KT) dan 1,11 MB (Lapis 2). Satu kelas 32 siswa × 15 soal selesai
-dalam 61 ms di CPU laptop ([`E7_edge_latency_local.json`](ml/reports/tables/E7_edge_latency_local.json)). Di Vercel, tombol "Generate Kelompok Remedial" (aturan v1 + tiga lapis + simpan ke database) selesai dalam 0,72 detik
-(p95 0,80 detik), atau 3,2 detik pada panggilan pertama saat model dimuat ([`E7_edge_latency_vercel.json`](ml/reports/tables/E7_edge_latency_vercel.json)). Tidak perlu GPU
+dalam 61 ms di CPU laptop ([`E7_edge_latency_local.json`](ml/reports/tables/E7_edge_latency_local.json)). Di produksi (remediaide.vercel.app), tombol "Generate Kelompok Remedial" (aturan v1 + tiga lapis + simpan ke database) selesai dalam 0,51 detik
+(p50; p95 0,57 detik), atau 3,4 detik pada panggilan pertama saat model dimuat; di uji preview Vercel 0,72 detik (p95 0,80 detik) ([`E7_edge_latency_vercel.json`](ml/reports/tables/E7_edge_latency_vercel.json)). Tidak perlu GPU
 atau server tambahan, sehingga bisa dipakai sekolah dengan biaya dan internet terbatas. Kelas demo juri tetap memakai
 hasil model server penuh (CO-KT + mDeBERTa) yang dihitung sekali lalu disimpan; dasbor guru menyebut model mana yang dipakai.
 

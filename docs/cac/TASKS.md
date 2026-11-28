@@ -14,7 +14,7 @@ Semua path ML relatif terhadap `ml/`.
   - **Folder ini berasal dari zip dan belum menjadi repo git.** Jika `git rev-parse` gagal:
     1. `git init -b main`.
     2. Commit pertama **hanya berisi kode v1**, tanpa `CLAUDE.md`, `.claude/`, `docs/cac/`, `ml/`, dan
-       `MULAI_DI_SINI.md`. Pesannya: `v1: RemediAide LIDM 2026 (snapshot dari zip)`. Commit ini menjadi bukti
+       `MULAI_DI_SINI.md`. Pesannya: `v1: RemediAide … (snapshot dari zip)`. Commit ini menjadi bukti
        pemisah antara v1 dan pekerjaan baru.
     3. Buat branch `cac/ml`, lalu commit paket rencana: `T00: paket rencana RemediAide 2.0`.
   - Jika sudah repo git: buat branch `cac/ml` dari branch utama.
