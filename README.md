@@ -11,6 +11,7 @@ Tim: Muhammad Salman Al Farisi (ketua), Lubna Maryam, Muhammad Farel Rizky · Un
 | --- | --- |
 | Web (akun juri, hanya-baca) | https://remediaide.vercel.app · email `juri@remediaide.id` · password ada di formulir submisi |
 | Kelas demo sebagai siswa | buka https://remediaide.vercel.app/student/join, PIN `826730` |
+| Tiga lapis pada sesi baru | sesi baru kini didiagnosis langsung oleh aplikasi (CO-KT + pembaca alasan dwibahasa + antrean guru), tanpa server GPU; lihat "Cara kerjanya" |
 | Notebook 5 menit di Colab | [buka di Colab](https://colab.research.google.com/github/muhammadkiro516-netizen/remediaide/blob/main/ml/notebooks/00_demo_cepat.ipynb), tanpa GPU dan tanpa login |
 | Video demo 2 menit | [ISI: URL video] |
 | Dataset terjemahan Indonesia | [Hugging Face: remediaide-map-id](https://huggingface.co/datasets/avlfarizii/remediaide-map-id) (publik, MIT; cermin [Kaggle](https://www.kaggle.com/datasets/avlsalmoon/remediaide-map-id)) |
@@ -65,8 +66,14 @@ kalimat. Dari situ ada tiga lapis model:
 - **Lapis 3 memutuskan kapan model harus diam.** Kasus yang terlalu meragukan tidak ditebak; kasus itu masuk panel
   "Perlu dicek guru".
 
-Kalau layanan ML mati, aplikasi tetap jalan dengan aturan v1. Di https://remediaide.vercel.app layanan ML Python sengaja tidak dihosting (D-28): kelas demo
-juri memakai hasil model asli yang dihitung sekali lalu disimpan, sedangkan sesi baru memakai aturan v1 dan Lapis 1 di browser.
+Kalau model gagal dimuat, aplikasi tetap jalan dengan aturan v1. Di https://remediaide.vercel.app tidak ada server ML
+terpisah. Sejak 28 November, ketiga lapis berjalan di dalam aplikasi web itu sendiri (jalur edge, [D-29](docs/cac/DECISIONS.md)):
+CO-KT diekspor ke ONNX dan hasilnya sama dengan PyTorch (selisih peluang maksimum di bawah 0,0001), Lapis 2 memakai TF-IDF
+yang dilatih pada alasan Inggris dan terjemahan Indonesianya, dan Lapis 3 ditulis ulang di TypeScript dengan keputusan
+yang identik dengan Python. Ukuran model 8,91 MB (CO-KT) dan 1,11 MB (Lapis 2). Satu kelas 32 siswa × 15 soal selesai
+dalam 61 ms di CPU laptop ([`E7_edge_latency_local.json`](ml/reports/tables/E7_edge_latency_local.json)). Tidak perlu GPU
+atau server tambahan, sehingga bisa dipakai sekolah dengan biaya dan internet terbatas. Kelas demo juri tetap memakai
+hasil model server penuh (CO-KT + mDeBERTa) yang dihitung sekali lalu disimpan; dasbor guru menyebut model mana yang dipakai.
 
 ## Hasil per lapis
 
@@ -102,16 +109,39 @@ Bagian ini kami tulis karena juri berhak tahu sebelum menemukannya sendiri.
   773 siswa test. Setelah test disegel, kami cek dua penambal di validasi silang saja. Antrean guru menangkap
   24,8% kasus Miskonsepsi yang terlewat model, sehingga 58,1% kasus seperti itu tertangkap atau sampai ke guru
   (aturan v1: 42,0%). Kalau bobot kelas Miskonsepsi dinaikkan ke 1,5, recall-nya naik ke 61,2% sementara salah
-  kelompok hanya naik dari 35,1% ke 36,2%. Bobot itu belum kami pakai di produk karena belum pernah diuji di test;
-  keputusannya menunggu data pilot ([D-26](docs/cac/DECISIONS.md)).
+  kelompok hanya naik dari 35,1% ke 36,2%. Bobot itu belum pernah diuji di test, jadi di produk ia hanya tersedia
+  sebagai pilihan guru "Utamakan menangkap miskonsepsi" yang mati secara bawaan ([D-26](docs/cac/DECISIONS.md),
+  [D-32](docs/cac/DECISIONS.md)).
 - **Model lebih sering salah untuk siswa yang lemah.** Salah kelompok 50,9% pada kuartil kemampuan terbawah,
   dibanding 19,5% pada kuartil teratas. Aturan v1 juga timpang di kelompok yang sama; model kami lebih akurat di
-  setiap kelompok, tapi kesenjangannya belum hilang.
+  setiap kelompok, tapi kesenjangannya belum hilang. Di validasi silang, model menurunkan salah kelompok sekitar 10 poin
+  di setiap kuartil, jadi kesenjangan tidak melebar tetapi juga tidak menyempit (lihat bagian di bawah).
 - **Labelnya bukan label guru.** "Kondisi tiga soal berikutnya" adalah pendekatan. Pilot dengan dua guru di
   SMA Advent Tanjung Barat sudah disiapkan ([panduan sesi](docs/cac/pilot/PANDUAN_SESI.md)), tetapi belum dijalankan.
 - **Alasan berbahasa Indonesia masih hasil terjemahan mesin.** Dari 100 sampel yang kami periksa, 20 punya kesalahan besar.
 - **Menyerahkan 20% kasus ke guru menurunkan salah kelompok 18,5%**, di bawah target 25% yang kami tetapkan sebelum
   melihat hasil.
+
+## Analisis tambahan setelah test disegel (validasi silang, 28 November)
+
+Angka di bagian ini **bukan** angka test. Semuanya dihitung di validasi silang setelah test disegel, dengan aturan yang
+kami kunci dulu di [DECISIONS](docs/cac/DECISIONS.md) (D-29 s.d. D-32). Angka utama di atas tidak berubah.
+
+- **Alasan berbahasa Indonesia.** TF-IDF yang dilatih pada alasan Inggris dan terjemahan Indonesianya mendapat MAP@3
+  0,913 untuk alasan Indonesia, dibanding 0,774 kalau hanya dilatih dengan bahasa Inggris (selisih 0,139
+  [0,135–0,142]). Untuk soal yang belum pernah dilihat, keunggulannya lebih kecil (macro-F1 0,434 vs 0,352).
+  Sumber: [`L2_tfidf_bilingual_cv.csv`](ml/reports/tables/L2_tfidf_bilingual_cv.csv), [`L2_tfidf_bilingual_pq_cv.csv`](ml/reports/tables/L2_tfidf_bilingual_pq_cv.csv).
+- **Apakah ML membantu siswa yang lemah sama besarnya?** Salah kelompok di kuartil kemampuan terbawah turun dari 56,5%
+  (aturan v1) ke 45,7%, dan di kuartil teratas dari 30,0% ke 20,1%. Selisih penurunannya −0,9 poin [−2,1; +0,3]: siswa
+  terlemah mendapat perbaikan yang sama besar, tetapi jaraknya ke siswa terkuat tetap.
+  Sumber: [`E6_fairness_vs_b0_cv.csv`](ml/reports/tables/E6_fairness_vs_b0_cv.csv), [gambar](ml/reports/figures/E6_vs_b0.png).
+- **Cakupan "himpunan ragu" per kelompok.** Rata-rata cakupannya 0,899, tetapi di kuartil terbawah hanya 0,863.
+  Kalibrasi terpisah per kuartil akurasi berjalan menaikkannya ke 0,877, masih di bawah target 0,90, jadi belum kami pakai.
+  Sumber: [`E5_mondrian_cv.csv`](ml/reports/tables/E5_mondrian_cv.csv).
+- **Apakah "Miskonsepsi" benar-benar miskonsepsi?** Siswa yang diprediksi Miskonsepsi, saat salah lagi di konsep yang
+  sama, memilih distraktor terpopuler 48,6% kali, dibanding 44,9% untuk prediksi Tidak paham (selisih 3,7 poin
+  [2,3; 5,1]). Arahnya sesuai, tetapi bedanya kecil. Validasi sebenarnya tetap menunggu label guru dari pilot.
+  Sumber: [`D31_proxy_validity_cv.csv`](ml/reports/tables/D31_proxy_validity_cv.csv).
 
 ## Kenapa angkanya bisa dipercaya
 

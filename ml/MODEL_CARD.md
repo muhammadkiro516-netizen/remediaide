@@ -66,6 +66,15 @@ dinyatakan adil.
 - Lapis 2: separuh kesalahan TF-IDF adalah batas Correct ↔ Neither (50,9%); untuk soal baru, retrieval zero-shot gagal
   (T36), jadi soal baru butuh contoh berlabel dari guru.
 
+## Versi edge `rmd2-edge-cokt5onnx+l2-tfidf-bi` (28 Nov, D-29)
+- L1: CO-KT yang sama (5 seed), diekspor ke ONNX fp32; selisih peluang terhadap PyTorch di bawah 0,0001
+  (`reports/tables/onnx_parity_cokt.csv`). Di web, ID soal bukan ID Eedi, jadi model melihat soal sebagai "tidak dikenal";
+  di jendela kalibrasi ini menaikkan salah kelompok dari 0,369 ke 0,416 (berlaku juga untuk layanan server).
+- L2: TF-IDF dwibahasa (MAP + MAP-ID), bukan mDeBERTa; MAP@3 input Indonesia 0,913 (CV, `L2_tfidf_bilingual_cv.csv`).
+  Penanda "benar tapi nalar keliru" mati karena ambangnya belum divalidasi untuk model ini.
+- L3: parameter produksi yang sama, tanpa refit. Tidak ada alasan SHAP.
+- Opsi guru "Utamakan menangkap miskonsepsi" (D-32): w_M = 1,5, default mati, belum diuji di test.
+
 ## Batasan
 - **Label proxy:** kuadran masa depan dari tiga percobaan berikutnya, bukan label guru. Kesepakatan dengan guru belum diukur.
 - **Distribusi data:** data Inggris (Eedi, MAP). Soal aplikasi Indonesia tidak ada di kosakata model, sehingga CO-KT

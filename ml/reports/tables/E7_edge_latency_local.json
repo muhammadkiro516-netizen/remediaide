@@ -1,0 +1,13 @@
+{
+ "label": "D-29 jalur edge, CPU laptop (MacBook Air Apple Silicon), Node + onnxruntime-web WASM 1 thread, tanpa DB",
+ "kelas": "32 siswa x 15 soal, 5 alasan per siswa",
+ "n_ulang": 30,
+ "muat_model_ms": 209,
+ "latensi_p50_ms": 61,
+ "latensi_p95_ms": 65,
+ "ukuran_mb": {
+  "l1_cokt5_fp32_onnx": 8.91,
+  "l1_cokt5_fp32_onnx_gzip_terenkripsi": 8.13,
+  "l2_tfidf_bi_json_gz": 1.11
+ }
+}

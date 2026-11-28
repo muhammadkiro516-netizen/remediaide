@@ -202,6 +202,15 @@ dan 20% siswa CV tidak disentuh untuk mengkalibrasi Lapis 3.
 - **Layanan FastAPI** `service/app.py`: `GET /health`, `POST /v1/diagnose`. Tidak menyimpan data siswa dan tidak me-log
   teks alasan.
 
+- **Jalur edge (28 Nov, D-29):** bila tidak ada layanan ML, aplikasi web menjalankan ketiga lapis sendiri. L1 = CO-KT
+  5 seed diekspor ke ONNX (`scripts/export_cokt_onnx.py`) dan dijalankan dengan onnxruntime-web di rute Node; L2 = TF-IDF
+  dwibahasa (D-29b, `scripts/l2_tfidf_bilingual.py`) yang diport ke TypeScript (`src/lib/ml/l2_tfidf.ts`); L3 = port
+  TypeScript dari temperature, fusi, LAC, dan ambang defer produksi tanpa refit (`src/lib/ml/l3.ts`). Paritas: CO-KT
+  ONNX vs PyTorch, top-3 L2, serta himpunan conformal dan keputusan defer diuji terhadap Python
+  (`reports/tables/onnx_parity_cokt.csv`, `src/lib/ml/__tests__/edge.parity.test.ts`). Bobot turunan Eedi disimpan
+  terenkripsi di penyimpanan privat, tidak di repo (D-29e). Penanda `hidden_misconception` dan alasan SHAP tidak ada di
+  jalur ini.
+
 ### 3.5 Compute dan reproduksibilitas
 - **CPU lokal** (MacBook Air Apple Silicon, tanpa GPU NVIDIA): tabular, terjemahan, evaluasi.
 - **GPU Kaggle** (Tesla T4, kernel privat; D-14): mDeBERTa 166,5 + 166,3 menit; CO-KT CV penuh 37,1 menit; CO-KT
@@ -359,6 +368,12 @@ miskonsepsi memberi MAP@3 0,689 [0,615–0,771] di bahasa Inggris, tidak berbeda
 Artinya: untuk soal baru, sistem **belum bisa** menamai miskonsepsi tanpa contoh berlabel dari guru. Pendekatan ini
 tidak dipakai di produk.
 
+**Pasca-segel, CV (D-29b): L2 ringan dwibahasa.** TF-IDF yang dilatih pada MAP Inggris + MAP-ID mendapat MAP@3 0,913
+untuk input Indonesia pada fold 1–4 (tidak dipakai memilih), dibanding 0,774 untuk TF-IDF Inggris-saja; input Inggris
+0,917 vs 0,915. Pada soal baru (`category3`, lipatan soal) keunggulan ini mengecil: 0,434 vs 0,352 untuk input Indonesia,
+dan sedikit lebih buruk untuk input Inggris (0,422 vs 0,444). Model ini dipakai di jalur edge (`L2_tfidf_bilingual_cv.csv`,
+`L2_tfidf_bilingual_pq_cv.csv`).
+
 ### 4.6 E5 — ketidakpastian: apa yang terbukti dan apa yang tidak (test, parameter produksi tanpa refit)
 | Ukuran (test) | RemediAide 2.0 | Pembanding |
 | --- | --- | --- |
@@ -440,6 +455,18 @@ Sumber: `reports/tables/E6_fairness.csv`; versi CV `E6_fairness_final_cv.csv`; G
 - Kesenjangan Gender hanya terlihat di test; di CV CI-nya memuat 0. Kami melaporkannya sebagai temuan.
 - Mitigasi saat ini: kelompok rentan lebih sering masuk antrean guru (defer pupil premium 0,293 vs 0,177). Ini mitigasi,
   bukan perbaikan.
+
+**Pasca-segel, CV (D-30), apakah ML memperbaiki kelompok yang paling tertinggal?** Pada siswa evaluasi CV, salah
+kelompok kuartil 1 turun dari 0,565 (aturan v1) ke 0,457, kuartil 4 dari 0,300 ke 0,201; selisih-dari-selisih
+−0,009 [−0,021; +0,003]. Penurunan dalam poin sama besar di semua kuartil, jadi kesenjangan tidak melebar maupun menyempit
+(`E6_fairness_vs_b0_cv.csv`, `figures/E6_vs_b0.png`). LAC global kurang cakupan di kuartil 1 (0,863); Mondrian per
+akurasi berjalan menaikkannya ke 0,877, belum memenuhi syarat ≥ 0,90 di setiap kuartil, jadi tidak dipakai
+(`E5_mondrian_cv.csv`).
+
+**Pasca-segel, CV (D-31), validitas label proxy.** Pada jawaban salah berikutnya di KC yang sama, prediksi Miskonsepsi
+memilih distraktor terpopuler 0,486 vs 0,449 untuk prediksi Tidak paham (selisih +0,037 [+0,023; +0,051]); label masa
+depan sendiri +0,074. Arahnya sesuai dengan miskonsepsi yang konsisten, tetapi efeknya kecil
+(`D31_proxy_validity_cv.csv`).
 
 ### 4.9 Analisis error (CV saja)
 Semua angka di bagian ini berasal dari prediksi OOF CV, bukan test. Data Eedi hanya disajikan sebagai agregat (lisensi
@@ -525,8 +552,11 @@ Pada 20% interaksi terakhir tiap siswa test, semua model memburuk (salah kelompo
    - Aplikasi web https://remediaide.vercel.app (branch `feat/ml-integration`): Mode AI, antrean "Perlu dicek guru",
      LKPD per miskonsepsi, umpan balik guru, ekspor riset dengan persetujuan orang tua, dan Lapis 1 di browser (ONNX).
      Bila layanan ML tidak tersedia, aplikasi kembali ke aturan v1.
-     Di produksi layanan ML Python tidak dihosting (D-28); kelas demo juri menampilkan keluaran model asli yang
-     dihitung sekali lalu disimpan.
+     Di produksi tidak ada server ML terpisah (D-28). Sejak 28 Nov sesi baru didiagnosis tiga lapis oleh jalur edge
+     di dalam aplikasi (D-29): kelas 32 siswa × 15 soal selesai dalam 61 ms (p95 65 ms) di CPU laptop, model 8,91 MB +
+     1,11 MB, tanpa GPU (`reports/tables/E7_edge_latency_local.json`). Ini relevan untuk sekolah Indonesia dengan
+     anggaran dan internet terbatas: tidak ada biaya server ML di atas hosting aplikasi web. Kelas demo juri tetap
+     menampilkan keluaran model server penuh yang dihitung sekali lalu disimpan.
    - `POST /v1/diagnose`: latensi satu kelas 40 siswa × 15 soal di CPU laptop 0,59 detik tanpa L2, 0,47 detik dengan
      TF-IDF, dan 8,25 detik dengan mDeBERTa untuk 600 alasan (`reports/tables/E7_latency_service_cpu.json`).
    - **Offline (Tingkat A):** student MiniLM int8 118,3 MB dengan MAP@3 Indonesia 0,834 (TF-IDF: 0,766; teacher: 0,895)
