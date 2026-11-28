@@ -1,5 +1,13 @@
 # RemediAide 2.0
 
+[![Web live](https://img.shields.io/badge/web-live-2ea44f)](https://remediaide.vercel.app) [![Dataset Hugging Face](https://img.shields.io/badge/dataset-Hugging%20Face-ffcc4d)](https://huggingface.co/datasets/avlfarizii/remediaide-map-id) [![Lisensi MIT](https://img.shields.io/badge/lisensi-MIT-blue)](LICENSE) [![Tes 95+623 lulus](https://img.shields.io/badge/tes-95%2B623%20lulus-2ea44f)](https://github.com/muhammadkiro516-netizen/remediaide/actions/workflows/ci.yml)
+
+| Salah kelompok: aturan v1 → RemediAide | Setelah kasus ragu ke guru | Kasus ke guru | MAP@3 alasan Indonesia (CV) |
+| --- | --- | --- | --- |
+| **45,1% → 34,7%** | **28,3%** | **20,6%** ke guru | **0,913** |
+
+773 siswa uji, 20% siswa dikunci per siswa sejak awal, dibuka sekali.
+
 **Masalahnya.** Banyak guru memilih siswa remedial dengan aturan keyakinan 2×2 (CRI). Pada 773 siswa uji yang kami kunci,
 aturan itu salah mengelompokkan 45,1% kasus, dan 27,8% siswa yang ia nyatakan "Paham" ternyata belum tuntas.
 
@@ -29,6 +37,7 @@ Tim: Muhammad Salman Al Farisi (ketua), Lubna Maryam, Muhammad Farel Rizky · Un
 | Opsi guru | "Utamakan menangkap miskonsepsi" di Mode AI, mati secara bawaan ([D-32](docs/cac/DECISIONS.md)) |
 | Fairness dibanding aturan v1 | salah kelompok turun sekitar 10 poin di setiap kuartil kemampuan ([bagian di bawah](#analisis-tambahan-setelah-test-disegel-validasi-silang-28-november)) |
 | Notebook 5 menit di Colab | [buka di Colab](https://colab.research.google.com/github/muhammadkiro516-netizen/remediaide/blob/main/ml/notebooks/00_demo_cepat.ipynb), tanpa GPU dan tanpa login |
+| Video demo | [folder Google Drive](https://drive.google.com/drive/folders/1-Zug023ezGYF_8ur-35wXOp3bzCZxZdY?usp=drive_link) |
 | Dataset terjemahan Indonesia | [Hugging Face: remediaide-map-id](https://huggingface.co/datasets/avlfarizii/remediaide-map-id) (publik, MIT; cermin [Kaggle](https://www.kaggle.com/datasets/avlsalmoon/remediaide-map-id)) |
 
 **Isi:** [Masalahnya](#masalahnya) · [Yang kami temukan](#yang-kami-temukan) · [Cara kerjanya](#cara-kerjanya) · [Hasil per lapis](#hasil-per-lapis) · [Yang belum berhasil](#yang-belum-berhasil) · [Analisis tambahan (CV)](#analisis-tambahan-setelah-test-disegel-validasi-silang-28-november) · [Kenapa angkanya bisa dipercaya](#kenapa-angkanya-bisa-dipercaya) · [Menjalankan sendiri](#menjalankan-sendiri) · [Data](#data) · [Privasi siswa](#privasi-siswa) · [Riwayat](#riwayat)
