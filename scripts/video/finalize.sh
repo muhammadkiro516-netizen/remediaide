@@ -37,7 +37,7 @@ else
   cp $W/vo.wav $W/mix.wav
 fi
 
-$FF -v error -y -i $PIC -i $W/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart \
+$FF -v error -y -i $PIC -i $W/mix.wav -filter_complex "[1:a]apad[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart \
   $V/RemediAide_CAC2026_FINAL_clean.mp4
 
 $PY - "$W/vo.wav" "$V/RemediAide_CAC2026_FINAL.srt" <<'PYEOF'
@@ -77,6 +77,6 @@ PYEOF
 cp $V/RemediAide_CAC2026_FINAL.srt $V/RemediAide_CAC2026_FINAL_clean.srt
 SRT_ESC=$(echo "$V/RemediAide_CAC2026_FINAL.srt" | sed 's/:/\\:/g')
 $FF -v error -y -i $V/RemediAide_CAC2026_FINAL_clean.mp4 -vf \
-  "subtitles='$SRT_ESC':force_style='FontName=Arial,FontSize=20,PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BorderStyle=1,Outline=1.2,Shadow=1.5,Alignment=2,MarginV=46'" \
+  "subtitles='$SRT_ESC':force_style='FontName=Arial,FontSize=13,PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BorderStyle=1,Outline=1,Shadow=1,Alignment=2,MarginV=22'" \
   -c:v libx264 -crf 19 -preset medium -c:a copy -movflags +faststart $V/RemediAide_CAC2026_FINAL.mp4
 ls -la $V/RemediAide_CAC2026_FINAL*

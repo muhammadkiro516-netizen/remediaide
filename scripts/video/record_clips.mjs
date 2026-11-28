@@ -73,7 +73,8 @@ async function highlight(page, loc, text) {
     d.style.cssText = `position:absolute;left:${b.x + scrollX - 8}px;top:${b.y + scrollY - 6}px;width:${b.width + 16}px;height:${b.height + 12}px;` +
       'border:3px solid #f59e0b;border-radius:10px;z-index:2147483640;pointer-events:none;box-shadow:0 0 0 9999px rgba(15,23,42,.18)';
     if (text) { const t = document.createElement('div'); t.textContent = text;
-      t.style.cssText = 'position:absolute;left:0;top:-34px;background:#f59e0b;color:#111;font:700 16px Inter,system-ui,sans-serif;padding:4px 10px;border-radius:8px;white-space:nowrap';
+      const side = b.x + b.width / 2 > innerWidth / 2 ? 'right:0' : 'left:0';
+      t.style.cssText = 'position:absolute;' + side + ';top:-34px;background:#f59e0b;color:#111;font:700 16px Inter,system-ui,sans-serif;padding:4px 10px;border-radius:8px;white-space:nowrap';
       d.appendChild(t); }
     document.body.appendChild(d);
   }, { b, text });
