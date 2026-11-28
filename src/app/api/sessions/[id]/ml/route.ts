@@ -1,6 +1,7 @@
 /**
  * GET /api/sessions/:id/ml — RemediAide 2.0 "Mode AI" data for the results dashboard.
  * Returns { available:false } (not an error) when the session has no MlDiagnosis rows.
+ * ?priority=1 applies the teacher-controlled misconception priority (D-32; CV-validated, not tested on test).
  * Auth: TEACHER (school-scoped).
  */
 import { NextRequest, NextResponse } from 'next/server';
@@ -12,7 +13,7 @@ interface RouteContext {
   params: { id: string };
 }
 
-export async function GET(_request: NextRequest, context: RouteContext) {
+export async function GET(request: NextRequest, context: RouteContext) {
   let session;
   try {
     session = await requireTeacherSession();
@@ -35,6 +36,6 @@ export async function GET(_request: NextRequest, context: RouteContext) {
     misconceptionLabel: r.misconceptionLabel, misconceptionProb: r.misconceptionProb,
     hiddenMisconception: r.hiddenMisconception, predictionSet: (r.predictionSet ?? []) as string[], deferred: r.deferred,
     reasons: (r.reasons ?? []) as { text: string; impact: number }[], ruleStatus: r.ruleStatus, modelVersion: r.modelVersion,
-  }) satisfies MlRow));
+  }) satisfies MlRow), { priority: request.nextUrl.searchParams.get('priority') === '1' });
   return NextResponse.json({ success: true, data: view });
 }

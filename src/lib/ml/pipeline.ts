@@ -1,13 +1,32 @@
 /**
  * RemediAide 2.0 — run Layer 1–3 for a session after the v1 rule (B0) diagnosis (05_INTEGRATION_SPEC §5).
  * Called at the end of computeConceptDiagnosis. Never throws; on any failure B0 results stay as they are.
+ * Paths (D-29): ML service (ML_SERVICE_URL) → edge pipeline (CO-KT ONNX + bilingual TF-IDF + L3 in TypeScript) → none.
  * Writes MlDiagnosis rows (per student × question, plus one per-student summary with questionId = null).
  */
 import { prisma } from '@/lib/db/client';
 import type { Prisma } from '@prisma/client';
+import { randomBytes } from 'node:crypto';
 import { callMlService, studentKey, type MlPayload, type MlResult } from './client';
+import { edgeConfigured } from './edge-models';
 
-type Opts = { fetchImpl?: typeof fetch; url?: string; timeoutMs?: number; salt?: string };
+type Opts = { fetchImpl?: typeof fetch; url?: string; timeoutMs?: number; salt?: string;
+              edge?: (payload: MlPayload) => Promise<MlResult | null>; env?: NodeJS.ProcessEnv };
+
+export type MlPath = 'service' | 'edge' | 'none';
+
+/** Path selection (D-29): full ML service when ML_SERVICE_URL is set, else the edge pipeline when its models are
+ *  configured, else none (the v1 rule results stand). */
+export function selectMlPath(env: NodeJS.ProcessEnv = process.env, url?: string): MlPath {
+  if (url ?? env.ML_SERVICE_URL) return 'service';
+  if (edgeConfigured(env)) return 'edge';
+  return 'none';
+}
+
+async function runEdge(payload: MlPayload): Promise<MlResult | null> {
+  const [{ edgeDiagnose }, { loadEdgeModels }] = await Promise.all([import('./edge'), import('./edge-models')]);
+  return edgeDiagnose(payload, await loadEdgeModels());
+}
 
 export async function buildMlPayload(sessionId: string, salt: string): Promise<{ payload: MlPayload; keyToStudent: Map<string, string> } | null> {
   const responses = await prisma.response.findMany({
@@ -95,16 +114,23 @@ export function toMlDiagnosisRows(result: MlResult, sessionId: string, schoolId:
 /** Returns the number of MlDiagnosis rows written (0 when ML is off or failed). Never throws. */
 export async function runMlDiagnosis(sessionId: string, schoolId: string, opts: Opts = {}): Promise<number> {
   try {
-    const url = opts.url ?? process.env.ML_SERVICE_URL;
-    if (!url) return 0;
-    const salt = opts.salt ?? process.env.RESEARCH_EXPORT_SALT;
+    const env = opts.env ?? process.env;
+    const url = opts.url ?? env.ML_SERVICE_URL;
+    const mlPath = opts.edge && !url ? 'edge' : selectMlPath(env, url);
+    if (mlPath === 'none') return 0;
+    let salt = opts.salt ?? env.RESEARCH_EXPORT_SALT;
     if (!salt) {
-      console.warn('[ml] RESEARCH_EXPORT_SALT is not set; ML diagnosis skipped (student ids must be pseudonymised)');
-      return 0;
+      if (mlPath === 'service') {
+        console.warn('[ml] RESEARCH_EXPORT_SALT is not set; ML diagnosis skipped (student ids must be pseudonymised)');
+        return 0;
+      }
+      salt = randomBytes(16).toString('hex'); // edge runs in-process: keys never leave the server
     }
     const built = await buildMlPayload(sessionId, salt);
     if (!built) return 0;
-    const result = await callMlService(built.payload, { url, timeoutMs: opts.timeoutMs, fetchImpl: opts.fetchImpl });
+    const result = mlPath === 'service'
+      ? await callMlService(built.payload, { url, timeoutMs: opts.timeoutMs, fetchImpl: opts.fetchImpl })
+      : await (opts.edge ?? runEdge)(built.payload);
     if (!result) return 0;
     const rows = toMlDiagnosisRows(result, sessionId, schoolId, built.keyToStudent);
     await prisma.$transaction([

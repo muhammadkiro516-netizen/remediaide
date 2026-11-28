@@ -253,6 +253,49 @@ salah kelompok dengan jauh lebih banyak miskonsepsi tertangkap. Pilihan w_M untu
 baru dan diuji di data baru (misalnya pilot), bukan di test ini. Pelajaran jujurnya: aturan D-26 disusun untuk menutup
 kesenjangan yang terlihat di test, tetapi kesenjangan itu tidak ada di CV, sehingga aturan tersebut tidak mengubah apa pun.
 
+### Putaran 28 Nov — pasca-segel, CV (D-29 s.d. D-32; test tidak dibuka lagi)
+
+Semua angka di bagian ini dari OOF CV, siswa kalibrasi, atau CV MAP. Tidak ada yang menggantikan angka test di atas.
+
+**Jalur edge (D-29, D-29c).** CO-KT 5 seed diekspor ke ONNX; paritas pada 1.540 jendela siswa kalibrasi
+(`tables/onnx_parity_cokt.csv`): fp32 |Δp| maks 2,98e-07, salah kelompok identik; int8 |Δp| maks 0,0087, argmax sama
+99,74%, Δ salah kelompok −0,0002. Dengan ID soal tidak dikenal (seperti di web), salah kelompok di jendela yang sama
+0,416 vs 0,369 dengan ID soal Eedi: model edge (dan layanan server) kehilangan informasi identitas soal.
+
+**L2 dwibahasa (D-29b)** (`tables/L2_tfidf_bilingual_cv.csv`, `L2_tfidf_bilingual_grid_dev.csv`, `L2_tfidf_bilingual_pq_cv.csv`).
+
+| MAP@3, fold 1–4 (tidak dipakai memilih) | Dwibahasa (EN + MAP-ID) | TF-IDF EN-saja | Selisih [CI 95%] |
+| --- | --- | --- | --- |
+| Input Inggris | 0,917 | 0,915 | +0,002 [+0,001; +0,003] |
+| Input Indonesia (terjemahan mesin) | 0,913 | 0,774 | +0,139 [+0,135; +0,142] |
+
+Per soal (`category3`, 5 lipatan soal, diturunkan dari 65 kelas tanpa kandidat; tidak sebanding dengan angka 0,611 di
+L2_cv yang memakai pengklasifikasi 3 kelas): input Indonesia 0,434 vs 0,352; input Inggris 0,422 vs 0,444.
+
+**Fairness relatif terhadap aturan v1 (D-30a)** (`tables/E6_fairness_vs_b0_cv.csv`, `figures/E6_vs_b0.png`).
+
+| Kelompok (siswa evaluasi CV) | Aturan v1 | CO-KT | Selisih [CI 95%] |
+| --- | --- | --- | --- |
+| Kuartil kemampuan 1 | 56,5% | 45,7% | −10,8 [−11,8; −9,7] |
+| Kuartil kemampuan 4 | 30,0% | 20,1% | −9,9 [−10,5; −9,3] |
+| Pupil premium | 50,4% | 39,9% | −10,5 [−11,5; −9,5] |
+| Bukan pupil premium | 43,9% | 33,3% | −10,6 [−11,1; −10,0] |
+
+Selisih-dari-selisih kuartil 1 vs 4: −0,9 poin [−2,1; +0,3]. ML memperbaiki kelompok terlemah setidaknya sebesar
+kelompok terkuat dalam poin, tetapi kesenjangan antar-kuartil tidak menyempit secara bermakna.
+
+**Mondrian conformal (D-30b)** (`tables/E5_mondrian_cv.csv`, `E5_mondrian_cv.json`). LAC global: cakupan kuartil 1
+0,863, kuartil 4 0,925 (rata-rata 0,899). Mondrian per kuartil kemampuan (analisis): 0,89–0,90 di setiap kuartil. Mondrian per akurasi
+berjalan (bisa dipakai produk): kuartil 1 0,877, minimum di bawah 0,90 → menurut aturan D-30 tidak dipakai di jalur edge.
+
+**Validitas label proxy (D-31)** (`tables/D31_proxy_validity_cv.csv`). Pada jawaban salah di ≤ 3 percobaan berikutnya
+di KC yang sama, porsi yang memilih distraktor terpopuler: prediksi CO-KT Miskonsepsi 48,6% vs Tidak paham 44,9%
+(selisih +3,7 poin [+2,3; +5,1]); acak 33,3%; label masa depan itu sendiri +7,4 poin. Bukti mendukung tetapi lemah.
+
+**Toggle prioritas miskonsepsi (D-32, D-32b).** w_M = 1,5 adalah titik pada kurva trade-off D-26 (siswa evaluasi CV,
+deskriptif): recall Miskonsepsi 61,2% vs 44,3%, salah kelompok 36,2% vs 35,1%. Aturan pemilihan D-26 sendiri memilih
+w_M = 1,0. Default mati; belum diuji di test.
+
 ### Pembingkaian Lapis 2: kenapa TF-IDF menang di bahasa Inggris (CV MAP)
 `scripts/story_evidence.py --only l2gap`; sumber `tables/L2_split_gap_cv.csv`, `tables/L2_overlap_cv.csv`.
 

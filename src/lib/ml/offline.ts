@@ -19,7 +19,7 @@ export interface OfflineRow {
 
 let cached: { ort: Ort; b4: Session; bbin: Session } | null = null;
 
-export async function loadOfflineModels(baseUrl = '/models', ortImpl?: Ort): Promise<{ ort: Ort; b4: Session; bbin: Session }> {
+export async function loadOfflineModels(baseUrl = '/api/ml/models', ortImpl?: Ort): Promise<{ ort: Ort; b4: Session; bbin: Session }> {
   if (cached) return cached;
   const ort = ortImpl ?? (await import('onnxruntime-web'));
   if (typeof window !== 'undefined') {

@@ -71,3 +71,4 @@ __pycache__/
 
 # D-29: Eedi-derived ONNX weights live in a private Hugging Face model repo, never in git
 *.onnx
+models-edge/*.enc

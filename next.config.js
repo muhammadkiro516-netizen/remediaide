@@ -34,7 +34,18 @@ const nextConfig = {
   // NOTE: Next.js 14 uses experimental.serverComponentsExternalPackages,
   // NOT the top-level serverExternalPackages (that is Next.js 15+).
   experimental: {
-    serverComponentsExternalPackages: ["@prisma/client", "bcryptjs"],
+    // onnxruntime-web runs the edge CO-KT model inside Node routes (D-29); keep it external so its WASM loads from disk.
+    serverComponentsExternalPackages: ["@prisma/client", "bcryptjs", "onnxruntime-web"],
+    // Files the edge pipeline reads at runtime (not discoverable by static tracing).
+    outputFileTracingIncludes: {
+      "/api/sessions/[id]/groups": [
+        "./models-edge/**/*",
+        "./node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm",
+        "./node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs",
+        "./node_modules/onnxruntime-web/dist/ort.node.min.*",
+      ],
+      "/api/ml/models/[file]": ["./models-edge/*.enc"],
+    },
   },
 };
 

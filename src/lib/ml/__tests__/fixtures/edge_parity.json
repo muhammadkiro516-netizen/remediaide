@@ -1,0 +1,6874 @@
+{
+"source": "ml/scripts/edge_ts_fixture.py (D-29)",
+"payload": {
+"session_id": "fixture",
+"items": [
+{
+"question_id": "q01",
+"kc_id": "q01",
+"correct_option": "A",
+"map_question_id": 31772,
+"question_text": "Berapa bagian dari bangun segitiga di bawah ini yang TIDAK diarsir? Tuliskan dalam bentuk pecahan paling sederhana."
+},
+{
+"question_id": "q02",
+"kc_id": "q02",
+"correct_option": "A",
+"map_question_id": 31774,
+"question_text": "Hitunglah 1/2 ÷ 6."
+},
+{
+"question_id": "q03",
+"kc_id": "q03",
+"correct_option": "D",
+"map_question_id": 31777,
+"question_text": "Sebuah kotak berisi 120 keping. Setiap keping berwarna merah atau biru. Sebanyak 3/5 dari keping itu berwarna merah. Berapa banyak keping merah?"
+},
+{
+"question_id": "q04",
+"kc_id": "q04",
+"correct_option": "C",
+"map_question_id": 31778,
+"question_text": "A/10 = 9/15. Berapa nilai A?"
+},
+{
+"question_id": "q05",
+"kc_id": "q05",
+"correct_option": "B",
+"map_question_id": 32829,
+"question_text": "2y = 24. Berapa nilai y?"
+},
+{
+"question_id": "q06",
+"kc_id": "q06",
+"correct_option": "B",
+"map_question_id": 32833,
+"question_text": "Hitunglah 2/3 × 5."
+},
+{
+"question_id": "q07",
+"kc_id": "q07",
+"correct_option": "D",
+"map_question_id": 32835,
+"question_text": "Bilangan manakah yang paling besar?"
+},
+{
+"question_id": "q08",
+"kc_id": "q08",
+"correct_option": "D",
+"map_question_id": 33471,
+"question_text": "Sebuah kantong berisi 24 bola berwarna kuning dan hijau. Sebanyak 3/8 dari bola itu berwarna kuning. Berapa banyak bola hijau?"
+},
+{
+"question_id": "q09",
+"kc_id": "q09",
+"correct_option": "C",
+"map_question_id": 33472,
+"question_text": "1/3 + 2/5 = ..."
+},
+{
+"question_id": "q10",
+"kc_id": "q10",
+"correct_option": "A",
+"map_question_id": 33474,
+"question_text": "Sari punya 2/3 bagian dari sebuah kue utuh di kulkas. Rudi memakan 1/3 dari potongan kue itu. Berapa bagian dari kue utuh yang dimakan Rudi? Pilih kalimat matematika yang tepat untuk menyelesaikan soal ini."
+},
+{
+"question_id": "q11",
+"kc_id": "q11",
+"correct_option": "C",
+"map_question_id": 76870,
+"question_text": "Gambar di bawah ini adalah bagian dari sebuah segi banyak beraturan. Berapa banyak sisi segi banyak itu?"
+},
+{
+"question_id": "q12",
+"kc_id": "q12",
+"correct_option": "B",
+"map_question_id": 89443,
+"question_text": "Bilangan berapa yang tepat untuk mengisi kotak?  (−8) − (−5) = □"
+},
+{
+"question_id": "q13",
+"kc_id": "q13",
+"correct_option": "C",
+"map_question_id": 91695,
+"question_text": "Titik-titik disusun membentuk pola seperti gambar. Pola 1 terdiri atas 6 titik, Pola 2 terdiri atas 10 titik, Pola 3 terdiri atas 14 titik, dan Pola 4 terdiri atas 18 titik. Berapa banyak titik pada Pola 6?"
+},
+{
+"question_id": "q14",
+"kc_id": "q14",
+"correct_option": "A",
+"map_question_id": 104665,
+"question_text": "Tiga orang membutuhkan total 192 jam untuk membangun sebuah tembok. Berapa lama waktu yang dibutuhkan jika 12 orang membangun tembok yang sama?"
+},
+{
+"question_id": "q15",
+"kc_id": "q15",
+"correct_option": "A",
+"map_question_id": 109465,
+"question_text": "Peluang terjadinya suatu kejadian adalah 0,9. Pernyataan manakah yang paling tepat menggambarkan kemungkinan kejadian itu?"
+}
+],
+"responses": [
+{
+"student_key": "s00a",
+"question_id": "q01",
+"chosen_option": "B",
+"chosen_option_text": "3/6",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 49620,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:04:16Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q02",
+"chosen_option": "B",
+"chosen_option_text": "1/3",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 25729,
+"tau_min_ms": 6000,
+"explanation": "1 masuk ke 6 2 kali dan penyebut tetap ssme",
+"answered_at": "2026-11-28T03:04:40Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q03",
+"chosen_option": "B",
+"chosen_option_text": "48",
+"is_correct": false,
+"cri": 0,
+"response_time_ms": 89245,
+"tau_min_ms": 6000,
+"explanation": "Karena pecahannya setara dengan setengah dari 120 adalah 60",
+"answered_at": "2026-11-28T03:10:51Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q04",
+"chosen_option": "A",
+"chosen_option_text": "3",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 10755,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:16:02Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q05",
+"chosen_option": "D",
+"chosen_option_text": "48",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 63558,
+"tau_min_ms": 6000,
+"explanation": "aku percaya ini karena ada tanda = yang berarti apa pun yang ada di sisi othrr sama dengan apa yang ada di sisi pertama, jadi 4 akan menjadi 4.",
+"answered_at": "2026-11-28T03:19:35Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q06",
+"chosen_option": "A",
+"chosen_option_text": "2/15",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 56661,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:20:29Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q07",
+"chosen_option": "B",
+"chosen_option_text": "6,0001",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 62477,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:25:07Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q08",
+"chosen_option": "B",
+"chosen_option_text": "8",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 89622,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:25:46Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q09",
+"chosen_option": "A",
+"chosen_option_text": "3/15",
+"is_correct": false,
+"cri": 0,
+"response_time_ms": 39098,
+"tau_min_ms": 6000,
+"explanation": "karena 5 dan 3 keduanya masuk ke 15",
+"answered_at": "2026-11-28T03:29:10Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q10",
+"chosen_option": "C",
+"chosen_option_text": "2/3 ÷ 1/3",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 74181,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:32:41Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q11",
+"chosen_option": "A",
+"chosen_option_text": "5",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 34821,
+"tau_min_ms": 6000,
+"explanation": "Anda harus tahu jumlah bentuk",
+"answered_at": "2026-11-28T03:36:42Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q12",
+"chosen_option": "C",
+"chosen_option_text": "3",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 21050,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:43:09Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q13",
+"chosen_option": "C",
+"chosen_option_text": "26",
+"is_correct": true,
+"cri": 1,
+"response_time_ms": 43350,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:47:24Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q14",
+"chosen_option": "B",
+"chosen_option_text": "64 jam",
+"is_correct": false,
+"cri": 1,
+"response_time_ms": 6440,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:52:13Z"
+},
+{
+"student_key": "s00a",
+"question_id": "q15",
+"chosen_option": "D",
+"chosen_option_text": "Pasti terjadi",
+"is_correct": false,
+"cri": 0,
+"response_time_ms": 36816,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:55:35Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q01",
+"chosen_option": "D",
+"chosen_option_text": "3/9",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 15622,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:06:07Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q02",
+"chosen_option": "A",
+"chosen_option_text": "1/12",
+"is_correct": true,
+"cri": 0,
+"response_time_ms": 40095,
+"tau_min_ms": 6000,
+"explanation": "Anda mengalikan penyebut dengan angka",
+"answered_at": "2026-11-28T03:06:59Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q03",
+"chosen_option": "D",
+"chosen_option_text": "72",
+"is_correct": true,
+"cri": 3,
+"response_time_ms": 15171,
+"tau_min_ms": 6000,
+"explanation": "Saya pikir ini karena ketika Anda bekerja keluar waktu itu datang ke ini",
+"answered_at": "2026-11-28T03:13:02Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q04",
+"chosen_option": "C",
+"chosen_option_text": "6",
+"is_correct": true,
+"cri": 5,
+"response_time_ms": 51910,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:14:35Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q05",
+"chosen_option": "C",
+"chosen_option_text": "22",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 8066,
+"tau_min_ms": 6000,
+"explanation": "saya pikir ini adalah jawabannya",
+"answered_at": "2026-11-28T03:15:40Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q06",
+"chosen_option": "A",
+"chosen_option_text": "2/15",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 8433,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:20:50Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q07",
+"chosen_option": "D",
+"chosen_option_text": "6,2",
+"is_correct": true,
+"cri": 1,
+"response_time_ms": 32912,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:26:23Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q08",
+"chosen_option": "D",
+"chosen_option_text": "15",
+"is_correct": true,
+"cri": 2,
+"response_time_ms": 41675,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:29:09Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q09",
+"chosen_option": "C",
+"chosen_option_text": "11/15",
+"is_correct": true,
+"cri": 0,
+"response_time_ms": 3783,
+"tau_min_ms": 6000,
+"explanation": "i mengubahnya menjadi 5/15 dan 6/15",
+"answered_at": "2026-11-28T03:30:10Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q10",
+"chosen_option": "B",
+"chosen_option_text": "1/3 + 2/3",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 56514,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:32:57Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q11",
+"chosen_option": "B",
+"chosen_option_text": "6",
+"is_correct": false,
+"cri": 1,
+"response_time_ms": 82299,
+"tau_min_ms": 6000,
+"explanation": "c karena 144 dikalikan dengan 4 memberikan 720 yang berarti hss 6 sisi",
+"answered_at": "2026-11-28T03:34:32Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q12",
+"chosen_option": "A",
+"chosen_option_text": "−13",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 58662,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:40:17Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q13",
+"chosen_option": "D",
+"chosen_option_text": "36",
+"is_correct": false,
+"cri": 1,
+"response_time_ms": 61504,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:44:24Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q14",
+"chosen_option": "C",
+"chosen_option_text": "192 jam",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 88460,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:48:48Z"
+},
+{
+"student_key": "s01b",
+"question_id": "q15",
+"chosen_option": "B",
+"chosen_option_text": "Kemungkinan kecil terjadi",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 12250,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:54:47Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q01",
+"chosen_option": "B",
+"chosen_option_text": "3/6",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 6972,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:09:11Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q02",
+"chosen_option": "A",
+"chosen_option_text": "1/12",
+"is_correct": true,
+"cri": 4,
+"response_time_ms": 63989,
+"tau_min_ms": 6000,
+"explanation": "Saya pikir ini karena 1/2 x 6 = 6/12, dan 6/2 dibagi dengan 6 adalah 1/12",
+"answered_at": "2026-11-28T03:11:43Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q03",
+"chosen_option": "B",
+"chosen_option_text": "48",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 31642,
+"tau_min_ms": 6000,
+"explanation": "3/5 lebih besar dari setengah jadi aku pergi untuk nomor yang paling wajar",
+"answered_at": "2026-11-28T03:15:43Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q04",
+"chosen_option": "C",
+"chosen_option_text": "6",
+"is_correct": true,
+"cri": 1,
+"response_time_ms": 29476,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:16:22Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q05",
+"chosen_option": "B",
+"chosen_option_text": "12",
+"is_correct": true,
+"cri": 1,
+"response_time_ms": 3156,
+"tau_min_ms": 6000,
+"explanation": ". i think ini karena 24 dibagi dengan 2 = 12",
+"answered_at": "2026-11-28T03:22:37Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q06",
+"chosen_option": "A",
+"chosen_option_text": "2/15",
+"is_correct": false,
+"cri": 1,
+"response_time_ms": 27719,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:24:35Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q07",
+"chosen_option": "B",
+"chosen_option_text": "6,0001",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 42331,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:30:29Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q08",
+"chosen_option": "B",
+"chosen_option_text": "8",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 29533,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:30:46Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q09",
+"chosen_option": "D",
+"chosen_option_text": "11/30",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 30073,
+"tau_min_ms": 6000,
+"explanation": "Saya pikir yang satu ini karena tambahannya",
+"answered_at": "2026-11-28T03:32:57Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q10",
+"chosen_option": "D",
+"chosen_option_text": "2/3 − 1/3",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 7832,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:36:00Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q11",
+"chosen_option": "C",
+"chosen_option_text": "10",
+"is_correct": true,
+"cri": 2,
+"response_time_ms": 49696,
+"tau_min_ms": 6000,
+"explanation": "decagon jumlah sudut interior = 1440 1440/10 = 144 itu adalah decagon yang memiliki 10 sisi.",
+"answered_at": "2026-11-28T03:41:41Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q12",
+"chosen_option": "C",
+"chosen_option_text": "3",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 54576,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:45:12Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q13",
+"chosen_option": "C",
+"chosen_option_text": "26",
+"is_correct": true,
+"cri": 3,
+"response_time_ms": 14149,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:48:32Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q14",
+"chosen_option": "C",
+"chosen_option_text": "192 jam",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 23115,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:49:29Z"
+},
+{
+"student_key": "s02c",
+"question_id": "q15",
+"chosen_option": "D",
+"chosen_option_text": "Pasti terjadi",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 43524,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:51:17Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q01",
+"chosen_option": "D",
+"chosen_option_text": "3/9",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 57473,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:07:55Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q02",
+"chosen_option": "D",
+"chosen_option_text": "6/2",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 26883,
+"tau_min_ms": 6000,
+"explanation": "Saya pikir itu karena saya tidak mampu 6 dibagi 2",
+"answered_at": "2026-11-28T03:09:57Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q03",
+"chosen_option": "A",
+"chosen_option_text": "24",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 35025,
+"tau_min_ms": 6000,
+"explanation": "120 dibagi 5 adalah 24 tapi 24 hanya seperlima sehingga kita dikali 24 per tiga yang berarti 72 kemudian kita kurangi 72 dari 120 yang berarti 48 - jawabannya.",
+"answered_at": "2026-11-28T03:12:29Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q04",
+"chosen_option": "B",
+"chosen_option_text": "4",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 58928,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:15:44Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q05",
+"chosen_option": "C",
+"chosen_option_text": "22",
+"is_correct": false,
+"cri": 1,
+"response_time_ms": 53226,
+"tau_min_ms": 6000,
+"explanation": "24=24 karena itu nomor yang sama",
+"answered_at": "2026-11-28T03:21:58Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q06",
+"chosen_option": "D",
+"chosen_option_text": "10/15",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 46919,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:27:02Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q07",
+"chosen_option": "D",
+"chosen_option_text": "6,2",
+"is_correct": true,
+"cri": 2,
+"response_time_ms": 31014,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:30:30Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q08",
+"chosen_option": "C",
+"chosen_option_text": "9",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 71633,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:30:44Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q09",
+"chosen_option": "D",
+"chosen_option_text": "11/30",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 70891,
+"tau_min_ms": 6000,
+"explanation": "i think b karena 3 x 5 adalah 15 dan kemudian 2+1 adalah 3",
+"answered_at": "2026-11-28T03:33:28Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q10",
+"chosen_option": "C",
+"chosen_option_text": "2/3 ÷ 1/3",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 26241,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:34:05Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q11",
+"chosen_option": "C",
+"chosen_option_text": "10",
+"is_correct": true,
+"cri": 2,
+"response_time_ms": 2434,
+"tau_min_ms": 6000,
+"explanation": "i know it's a decagon as the interior sum of all views in a 10 sided poligon is 1440 degrees. jadi karena itu saya tahu bahwa jumlah satu sudut interior = 144 derajat",
+"answered_at": "2026-11-28T03:34:50Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q12",
+"chosen_option": "A",
+"chosen_option_text": "−13",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 45148,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:39:43Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q13",
+"chosen_option": "B",
+"chosen_option_text": "22",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 72863,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:42:48Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q14",
+"chosen_option": "B",
+"chosen_option_text": "64 jam",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 62627,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:44:47Z"
+},
+{
+"student_key": "s03d",
+"question_id": "q15",
+"chosen_option": "D",
+"chosen_option_text": "Pasti terjadi",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 65576,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:51:23Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q01",
+"chosen_option": "A",
+"chosen_option_text": "1/3",
+"is_correct": true,
+"cri": 2,
+"response_time_ms": 12398,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:02:52Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q02",
+"chosen_option": "D",
+"chosen_option_text": "6/2",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 23602,
+"tau_min_ms": 6000,
+"explanation": "Saya pikir ini karena 1times6=6 dan 2times1=2 dan sebagai fraksi yang akan 6/2",
+"answered_at": "2026-11-28T03:07:25Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q03",
+"chosen_option": "A",
+"chosen_option_text": "24",
+"is_correct": false,
+"cri": 0,
+"response_time_ms": 77477,
+"tau_min_ms": 6000,
+"explanation": "i dibagi 120 oleh 5, 24, kemudian dikalikan dengan 3, 60.",
+"answered_at": "2026-11-28T03:10:45Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q04",
+"chosen_option": "C",
+"chosen_option_text": "6",
+"is_correct": true,
+"cri": 1,
+"response_time_ms": 12360,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:15:11Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q05",
+"chosen_option": "D",
+"chosen_option_text": "48",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 70880,
+"tau_min_ms": 6000,
+"explanation": "Jika y adalah 4 maka nomor di sebelah kiri akan 24.",
+"answered_at": "2026-11-28T03:17:49Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q06",
+"chosen_option": "B",
+"chosen_option_text": "3 1/3",
+"is_correct": true,
+"cri": 1,
+"response_time_ms": 78560,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:20:46Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q07",
+"chosen_option": "D",
+"chosen_option_text": "6,2",
+"is_correct": true,
+"cri": 0,
+"response_time_ms": 3288,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:25:34Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q08",
+"chosen_option": "D",
+"chosen_option_text": "15",
+"is_correct": true,
+"cri": 0,
+"response_time_ms": 43218,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:27:25Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q09",
+"chosen_option": "D",
+"chosen_option_text": "11/30",
+"is_correct": false,
+"cri": 1,
+"response_time_ms": 79550,
+"tau_min_ms": 6000,
+"explanation": "i think ini karena Anda menambahkan atas yang akan 3 kemudian menemukan denominator umum antara 3 dan 5",
+"answered_at": "2026-11-28T03:31:24Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q10",
+"chosen_option": "B",
+"chosen_option_text": "1/3 + 2/3",
+"is_correct": false,
+"cri": 0,
+"response_time_ms": 76617,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:33:04Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q11",
+"chosen_option": "C",
+"chosen_option_text": "10",
+"is_correct": true,
+"cri": 5,
+"response_time_ms": 72213,
+"tau_min_ms": 6000,
+"explanation": "bentuknya dikenal sebagai decagon.",
+"answered_at": "2026-11-28T03:38:16Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q12",
+"chosen_option": "B",
+"chosen_option_text": "−3",
+"is_correct": true,
+"cri": 5,
+"response_time_ms": 29766,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:40:03Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q13",
+"chosen_option": "B",
+"chosen_option_text": "22",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 49950,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:40:16Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q14",
+"chosen_option": "B",
+"chosen_option_text": "64 jam",
+"is_correct": false,
+"cri": 1,
+"response_time_ms": 10081,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:43:59Z"
+},
+{
+"student_key": "s04e",
+"question_id": "q15",
+"chosen_option": "C",
+"chosen_option_text": "Mustahil terjadi",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 79011,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:48:45Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q01",
+"chosen_option": "A",
+"chosen_option_text": "1/3",
+"is_correct": true,
+"cri": 0,
+"response_time_ms": 72023,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:01:20Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q02",
+"chosen_option": "C",
+"chosen_option_text": "3",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 17650,
+"tau_min_ms": 6000,
+"explanation": "Karena pecahan adalah setengah dan saya setengah 6 dan saya punya 3",
+"answered_at": "2026-11-28T03:03:42Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q03",
+"chosen_option": "C",
+"chosen_option_text": "60",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 7884,
+"tau_min_ms": 6000,
+"explanation": "1/10 dari 120 = 12 1/5=1/10 dicetuskan oleh 2 1/12 = 6 x 4 = 24",
+"answered_at": "2026-11-28T03:04:31Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q04",
+"chosen_option": "D",
+"chosen_option_text": "9",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 79251,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:08:19Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q05",
+"chosen_option": "D",
+"chosen_option_text": "48",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 45366,
+"tau_min_ms": 6000,
+"explanation": "Untuk mendapatkan hasil yang sama Anda perlu untuk kalikan 2 kali 4, whavh adalah 4 karena ada nomor 2.",
+"answered_at": "2026-11-28T03:12:10Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q06",
+"chosen_option": "A",
+"chosen_option_text": "2/15",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 49749,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:13:25Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q07",
+"chosen_option": "D",
+"chosen_option_text": "6,2",
+"is_correct": true,
+"cri": 1,
+"response_time_ms": 29943,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:18:34Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q08",
+"chosen_option": "B",
+"chosen_option_text": "8",
+"is_correct": false,
+"cri": 1,
+"response_time_ms": 32105,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:19:57Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q09",
+"chosen_option": "A",
+"chosen_option_text": "3/15",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 29356,
+"tau_min_ms": 6000,
+"explanation": "i think ini karena 1+2=3 kemudian 3+5=8",
+"answered_at": "2026-11-28T03:21:57Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q10",
+"chosen_option": "D",
+"chosen_option_text": "2/3 − 1/3",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 38096,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:28:23Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q11",
+"chosen_option": "C",
+"chosen_option_text": "10",
+"is_correct": true,
+"cri": 5,
+"response_time_ms": 88952,
+"tau_min_ms": 6000,
+"explanation": "karena ketika Anda menerapkan aturan untuk menemukan sudut interior dari 10 sisi bentuk itu membuat 1440 derajat dan 1440/10 = 144",
+"answered_at": "2026-11-28T03:31:32Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q12",
+"chosen_option": "A",
+"chosen_option_text": "−13",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 78511,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:35:06Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q13",
+"chosen_option": "C",
+"chosen_option_text": "26",
+"is_correct": true,
+"cri": 3,
+"response_time_ms": 55410,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:35:31Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q14",
+"chosen_option": "B",
+"chosen_option_text": "64 jam",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 17826,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:36:10Z"
+},
+{
+"student_key": "s05f",
+"question_id": "q15",
+"chosen_option": "B",
+"chosen_option_text": "Kemungkinan kecil terjadi",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 26044,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:41:58Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q01",
+"chosen_option": "A",
+"chosen_option_text": "1/3",
+"is_correct": true,
+"cri": 1,
+"response_time_ms": 27167,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:05:35Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q02",
+"chosen_option": "A",
+"chosen_option_text": "1/12",
+"is_correct": true,
+"cri": 2,
+"response_time_ms": 27606,
+"tau_min_ms": 6000,
+"explanation": "Kali bawah dan kemudian kali 1 dengan 1",
+"answered_at": "2026-11-28T03:11:48Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q03",
+"chosen_option": "A",
+"chosen_option_text": "24",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 20678,
+"tau_min_ms": 6000,
+"explanation": "Saya pikir ini karena saya dan Ruby melakukan setengah 100 yang 50 dan kemudian 20 setengah maka yang 10 jadi kami menambahkan 10 dan 50 bersama-sama dan membuat 60",
+"answered_at": "2026-11-28T03:12:14Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q04",
+"chosen_option": "D",
+"chosen_option_text": "9",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 49752,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:13:06Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q05",
+"chosen_option": "B",
+"chosen_option_text": "12",
+"is_correct": true,
+"cri": 1,
+"response_time_ms": 51468,
+"tau_min_ms": 6000,
+"explanation": "karena jika Anda dikalikan 2 dengan 12 itu akan sama dengan 24",
+"answered_at": "2026-11-28T03:15:15Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q06",
+"chosen_option": "B",
+"chosen_option_text": "3 1/3",
+"is_correct": true,
+"cri": 4,
+"response_time_ms": 44224,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:19:27Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q07",
+"chosen_option": "A",
+"chosen_option_text": "6",
+"is_correct": false,
+"cri": 1,
+"response_time_ms": 89695,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:24:45Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q08",
+"chosen_option": "B",
+"chosen_option_text": "8",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 20329,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:26:56Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q09",
+"chosen_option": "C",
+"chosen_option_text": "11/15",
+"is_correct": true,
+"cri": 2,
+"response_time_ms": 14265,
+"tau_min_ms": 6000,
+"explanation": "common denominator adalah 15 sehingga 5/15 ditambah 6/15",
+"answered_at": "2026-11-28T03:30:47Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q10",
+"chosen_option": "D",
+"chosen_option_text": "2/3 − 1/3",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 81093,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:33:19Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q11",
+"chosen_option": "C",
+"chosen_option_text": "10",
+"is_correct": true,
+"cri": 1,
+"response_time_ms": 42537,
+"tau_min_ms": 6000,
+"explanation": "sudut luar adalah 36 dan ketika Anda kali bahwa dengan sepuluh 360 nya",
+"answered_at": "2026-11-28T03:39:52Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q12",
+"chosen_option": "D",
+"chosen_option_text": "13",
+"is_correct": false,
+"cri": 1,
+"response_time_ms": 71596,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:45:23Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q13",
+"chosen_option": "D",
+"chosen_option_text": "36",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 45710,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:48:58Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q14",
+"chosen_option": "D",
+"chosen_option_text": "768 jam",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 4559,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:55:08Z"
+},
+{
+"student_key": "s06a",
+"question_id": "q15",
+"chosen_option": "A",
+"chosen_option_text": "Kemungkinan besar terjadi",
+"is_correct": true,
+"cri": 1,
+"response_time_ms": 9284,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:57:44Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q01",
+"chosen_option": "D",
+"chosen_option_text": "3/9",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 21725,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:09:01Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q02",
+"chosen_option": "C",
+"chosen_option_text": "3",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 66968,
+"tau_min_ms": 6000,
+"explanation": "Pertama simpan pecahan saya lalu saya tambahkan satu ke 6 karena 6 per 1 sama dengan 6. Setelah itu saya mengubah pembagian menjadi perkalian, dan sekarang saya kalikan secara normal.",
+"answered_at": "2026-11-28T03:15:19Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q03",
+"chosen_option": "B",
+"chosen_option_text": "48",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 43071,
+"tau_min_ms": 6000,
+"explanation": "i memilih c karena 3/5 sama dengan 120 dan 60 ditambah 60 sama dengan 120.",
+"answered_at": "2026-11-28T03:16:21Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q04",
+"chosen_option": "C",
+"chosen_option_text": "6",
+"is_correct": true,
+"cri": 3,
+"response_time_ms": 45452,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:19:19Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q05",
+"chosen_option": "C",
+"chosen_option_text": "22",
+"is_correct": false,
+"cri": 2,
+"response_time_ms": 39094,
+"tau_min_ms": 6000,
+"explanation": "saya percaya itu 22 karena sudah ada nomor 2 dan untuk mencari tahu apa itu Anda akan melakukan 24-2 yang 12.",
+"answered_at": "2026-11-28T03:21:40Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q06",
+"chosen_option": "D",
+"chosen_option_text": "10/15",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 67575,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:25:15Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q07",
+"chosen_option": "D",
+"chosen_option_text": "6,2",
+"is_correct": true,
+"cri": 2,
+"response_time_ms": 14199,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:27:34Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q08",
+"chosen_option": "C",
+"chosen_option_text": "9",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 80043,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:28:58Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q09",
+"chosen_option": "C",
+"chosen_option_text": "11/15",
+"is_correct": true,
+"cri": 4,
+"response_time_ms": 57732,
+"tau_min_ms": 6000,
+"explanation": "Anda harus mengubahnya menjadi lima belas, yang membuat jempol 5/15 + 6/15 yang sama dengan 11/15",
+"answered_at": "2026-11-28T03:35:10Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q10",
+"chosen_option": "D",
+"chosen_option_text": "2/3 − 1/3",
+"is_correct": false,
+"cri": 3,
+"response_time_ms": 5334,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:39:46Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q11",
+"chosen_option": "C",
+"chosen_option_text": "10",
+"is_correct": true,
+"cri": 5,
+"response_time_ms": 10365,
+"tau_min_ms": 6000,
+"explanation": "Bentuk 10 sisi memiliki sudut interior 144 sejak 1440 menyelam oleh 10 sama dengan itu sehingga harus menjadi",
+"answered_at": "2026-11-28T03:42:40Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q12",
+"chosen_option": "A",
+"chosen_option_text": "−13",
+"is_correct": false,
+"cri": 4,
+"response_time_ms": 28457,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:45:34Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q13",
+"chosen_option": "A",
+"chosen_option_text": "20",
+"is_correct": false,
+"cri": 1,
+"response_time_ms": 80591,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:51:00Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q14",
+"chosen_option": "B",
+"chosen_option_text": "64 jam",
+"is_correct": false,
+"cri": 5,
+"response_time_ms": 72203,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T03:57:39Z"
+},
+{
+"student_key": "s07b",
+"question_id": "q15",
+"chosen_option": "C",
+"chosen_option_text": "Mustahil terjadi",
+"is_correct": false,
+"cri": 0,
+"response_time_ms": 77395,
+"tau_min_ms": 6000,
+"explanation": "",
+"answered_at": "2026-11-28T04:04:02Z"
+}
+]
+},
+"inputs": [
+{
+"student_key": "s00a",
+"corr": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+],
+"opt": [
+1,
+1,
+1,
+0,
+3,
+0,
+1,
+1,
+0,
+2,
+0,
+2,
+2,
+1,
+3
+],
+"cri": [
+3,
+3,
+0,
+4,
+2,
+3,
+4,
+3,
+0,
+5,
+4,
+3,
+1,
+1,
+0
+],
+"gap": [
+0,
+2,
+3,
+3,
+3,
+2,
+3,
+2,
+3,
+3,
+3,
+3,
+3,
+3,
+3
+]
+},
+{
+"student_key": "s01b",
+"corr": [
+0,
+1,
+1,
+1,
+0,
+0,
+1,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"opt": [
+3,
+0,
+3,
+2,
+2,
+0,
+3,
+3,
+2,
+1,
+1,
+0,
+3,
+2,
+1
+],
+"cri": [
+2,
+0,
+3,
+5,
+4,
+4,
+1,
+2,
+0,
+4,
+1,
+4,
+1,
+2,
+2
+],
+"gap": [
+0,
+2,
+3,
+2,
+2,
+3,
+3,
+2,
+2,
+2,
+2,
+3,
+3,
+3,
+3
+]
+},
+{
+"student_key": "s02c",
+"corr": [
+0,
+1,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0
+],
+"opt": [
+1,
+0,
+1,
+2,
+1,
+0,
+1,
+1,
+3,
+3,
+2,
+2,
+2,
+2,
+3
+],
+"cri": [
+5,
+4,
+3,
+1,
+1,
+1,
+5,
+3,
+2,
+2,
+2,
+4,
+3,
+4,
+2
+],
+"gap": [
+0,
+2,
+3,
+2,
+3,
+2,
+3,
+2,
+2,
+3,
+3,
+3,
+3,
+2,
+2
+]
+},
+{
+"student_key": "s03d",
+"corr": [
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+],
+"opt": [
+3,
+3,
+0,
+1,
+2,
+3,
+3,
+2,
+3,
+2,
+2,
+0,
+1,
+1,
+3
+],
+"cri": [
+5,
+3,
+2,
+3,
+1,
+2,
+2,
+5,
+2,
+5,
+2,
+5,
+2,
+4,
+3
+],
+"gap": [
+0,
+2,
+2,
+3,
+3,
+3,
+3,
+2,
+2,
+2,
+2,
+3,
+3,
+2,
+3
+]
+},
+{
+"student_key": "s04e",
+"corr": [
+1,
+0,
+0,
+1,
+0,
+1,
+1,
+1,
+0,
+0,
+1,
+1,
+0,
+0,
+0
+],
+"opt": [
+0,
+3,
+0,
+2,
+3,
+1,
+3,
+3,
+3,
+1,
+2,
+1,
+1,
+1,
+2
+],
+"cri": [
+2,
+5,
+0,
+1,
+3,
+1,
+0,
+0,
+1,
+0,
+5,
+5,
+5,
+1,
+5
+],
+"gap": [
+0,
+3,
+3,
+3,
+2,
+2,
+3,
+2,
+3,
+2,
+3,
+2,
+2,
+3,
+3
+]
+},
+{
+"student_key": "s05f",
+"corr": [
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0
+],
+"opt": [
+0,
+2,
+2,
+3,
+3,
+0,
+3,
+1,
+0,
+3,
+2,
+0,
+2,
+1,
+1
+],
+"cri": [
+0,
+3,
+4,
+5,
+2,
+3,
+1,
+1,
+3,
+2,
+5,
+3,
+3,
+2,
+5
+],
+"gap": [
+0,
+2,
+2,
+3,
+3,
+2,
+3,
+2,
+2,
+3,
+3,
+3,
+2,
+2,
+3
+]
+},
+{
+"student_key": "s06a",
+"corr": [
+1,
+1,
+0,
+0,
+1,
+1,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+1
+],
+"opt": [
+0,
+0,
+0,
+3,
+1,
+1,
+0,
+1,
+2,
+3,
+2,
+3,
+3,
+3,
+0
+],
+"cri": [
+1,
+2,
+5,
+4,
+1,
+4,
+1,
+5,
+2,
+5,
+1,
+1,
+5,
+2,
+1
+],
+"gap": [
+0,
+3,
+2,
+2,
+2,
+3,
+3,
+2,
+3,
+2,
+3,
+3,
+3,
+3,
+2
+]
+},
+{
+"student_key": "s07b",
+"corr": [
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+0
+],
+"opt": [
+3,
+2,
+1,
+2,
+2,
+3,
+3,
+2,
+2,
+3,
+2,
+0,
+0,
+1,
+2
+],
+"cri": [
+3,
+2,
+3,
+3,
+2,
+5,
+2,
+4,
+4,
+3,
+5,
+4,
+1,
+5,
+0
+],
+"gap": [
+0,
+3,
+2,
+2,
+2,
+3,
+2,
+2,
+3,
+3,
+2,
+2,
+3,
+3,
+3
+]
+}
+],
+"rows": [
+{
+"answer_index": 0,
+"student_key": "s00a",
+"question_id": "q01",
+"p1_torch_raw": [
+0.3895326256752014,
+0.12121295928955078,
+0.3167509436607361,
+0.1725034862756729
+],
+"p1_onnx_int8_raw": [
+0.39124196767807007,
+0.12079765647649765,
+0.3163203299045563,
+0.1716400682926178
+],
+"p1_calibrated": [
+0.38784728394157864,
+0.12245373070508671,
+0.31619289377624477,
+0.17350609157709004
+],
+"l2": null,
+"fused": [
+0.3878472839415785,
+0.12245373070508668,
+0.3161928937762447,
+0.17350609157709002
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": true
+},
+{
+"answer_index": 1,
+"student_key": "s00a",
+"question_id": "q02",
+"p1_torch_raw": [
+0.30327874422073364,
+0.12223313003778458,
+0.34640976786613464,
+0.22807832062244415
+],
+"p1_onnx_int8_raw": [
+0.3036552965641022,
+0.12221349775791168,
+0.34639450907707214,
+0.2277366816997528
+],
+"p1_calibrated": [
+0.30278619909689997,
+0.12342176392879482,
+0.34527563299825953,
+0.22851640397604575
+],
+"l2": {
+"cat3": [
+0.054812639460019526,
+0.012016353606871985,
+0.9331710069331086
+],
+"top_class": "False_Neither:NA",
+"prob": 0.9331710069331086
+},
+"fused": [
+0.029880913401001446,
+0.01218006319559801,
+0.576433588070437,
+0.38150543533296344
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 2,
+"student_key": "s00a",
+"question_id": "q03",
+"p1_torch_raw": [
+0.2331337034702301,
+0.20339170098304749,
+0.2395724356174469,
+0.3239022195339203
+],
+"p1_onnx_int8_raw": [
+0.23385882377624512,
+0.20382937788963318,
+0.23952694237232208,
+0.3227848410606384
+],
+"p1_calibrated": [
+0.23338053958078575,
+0.20395295566726118,
+0.2397448145669117,
+0.3229216901850413
+],
+"l2": {
+"cat3": [
+0.03342150685971711,
+0.0632575069220041,
+0.9033209862182788
+],
+"top_class": "False_Neither:NA",
+"prob": 0.9033209862182788
+},
+"fused": [
+0.014229082736936838,
+0.012434899181590535,
+0.4147257055386837,
+0.5586103125427888
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": false
+},
+{
+"answer_index": 3,
+"student_key": "s00a",
+"question_id": "q04",
+"p1_torch_raw": [
+0.2682494521141052,
+0.17375655472278595,
+0.27143850922584534,
+0.2865554690361023
+],
+"p1_onnx_int8_raw": [
+0.2695516049861908,
+0.17404648661613464,
+0.2710070013999939,
+0.28539490699768066
+],
+"p1_calibrated": [
+0.268070955835834,
+0.17458134595959265,
+0.2712179605369651,
+0.28612973766760824
+],
+"l2": null,
+"fused": [
+0.268070955835834,
+0.17458134595959265,
+0.2712179605369651,
+0.28612973766760824
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 4,
+"student_key": "s00a",
+"question_id": "q05",
+"p1_torch_raw": [
+0.21201643347740173,
+0.1593165397644043,
+0.2914614975452423,
+0.33720555901527405
+],
+"p1_onnx_int8_raw": [
+0.21302160620689392,
+0.1592113971710205,
+0.2913563847541809,
+0.33641064167022705
+],
+"p1_calibrated": [
+0.2125530707234684,
+0.16028852185757878,
+0.29104488613335905,
+0.3361135212855937
+],
+"l2": {
+"cat3": [
+0.12442535967919033,
+0.5416050732861566,
+0.333969567034653
+],
+"top_class": "False_Misconception:Not_variable",
+"prob": 0.4978684427166705
+},
+"fused": [
+0.04520037431296106,
+0.03408608100261078,
+0.42727477716026663,
+0.4934387675241614
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": false
+},
+{
+"answer_index": 5,
+"student_key": "s00a",
+"question_id": "q06",
+"p1_torch_raw": [
+0.20604471862316132,
+0.15249785780906677,
+0.3079577088356018,
+0.3334996998310089
+],
+"p1_onnx_int8_raw": [
+0.20630338788032532,
+0.15260814130306244,
+0.30814599990844727,
+0.3329424262046814
+],
+"p1_calibrated": [
+0.20665540673893915,
+0.15352343322362885,
+0.3073304445389809,
+0.33249071549845105
+],
+"l2": null,
+"fused": [
+0.20665540673893915,
+0.15352343322362885,
+0.3073304445389809,
+0.33249071549845105
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 6,
+"student_key": "s00a",
+"question_id": "q07",
+"p1_torch_raw": [
+0.2530688941478729,
+0.15045323967933655,
+0.30167144536972046,
+0.2948063910007477
+],
+"p1_onnx_int8_raw": [
+0.2540897727012634,
+0.15077495574951172,
+0.3010163903236389,
+0.29411882162094116
+],
+"p1_calibrated": [
+0.2531300140913408,
+0.1514660935788248,
+0.3010856913734506,
+0.29431820095638384
+],
+"l2": null,
+"fused": [
+0.2531300140913408,
+0.1514660935788248,
+0.3010856913734506,
+0.29431820095638384
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 7,
+"student_key": "s00a",
+"question_id": "q08",
+"p1_torch_raw": [
+0.18639759719371796,
+0.14424678683280945,
+0.35196036100387573,
+0.31739526987075806
+],
+"p1_onnx_int8_raw": [
+0.18682411313056946,
+0.14414630830287933,
+0.3517492115497589,
+0.31728047132492065
+],
+"p1_calibrated": [
+0.18722237534307448,
+0.1453477740651721,
+0.35073378496604596,
+0.31669606562570735
+],
+"l2": null,
+"fused": [
+0.18722237534307448,
+0.1453477740651721,
+0.35073378496604596,
+0.31669606562570735
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 8,
+"student_key": "s00a",
+"question_id": "q09",
+"p1_torch_raw": [
+0.1839146465063095,
+0.15961971879005432,
+0.2961660325527191,
+0.36029958724975586
+],
+"p1_onnx_int8_raw": [
+0.18455296754837036,
+0.15985162556171417,
+0.2971054017543793,
+0.358489990234375
+],
+"p1_calibrated": [
+0.1847403354013733,
+0.16061912435149608,
+0.2957379048322224,
+0.3589026354149083
+],
+"l2": {
+"cat3": [
+0.8711345891872491,
+0.052544917696691694,
+0.07632049311605942
+],
+"top_class": "False_Correct:NA",
+"prob": 0.8711345891872491
+},
+"fused": [
+0.4195177588075346,
+0.3647420847384012,
+0.09746194733649549,
+0.11827820911756871
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": true
+},
+{
+"answer_index": 9,
+"student_key": "s00a",
+"question_id": "q10",
+"p1_torch_raw": [
+0.1853453814983368,
+0.17558839917182922,
+0.3088667690753937,
+0.3301994502544403
+],
+"p1_onnx_int8_raw": [
+0.186294823884964,
+0.17635783553123474,
+0.3080998957157135,
+0.32924750447273254
+],
+"p1_calibrated": [
+0.18612727350770666,
+0.17644774779703665,
+0.3082057590880042,
+0.32921921960725253
+],
+"l2": null,
+"fused": [
+0.18612727350770666,
+0.17644774779703665,
+0.3082057590880042,
+0.32921921960725253
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 10,
+"student_key": "s00a",
+"question_id": "q11",
+"p1_torch_raw": [
+0.25449520349502563,
+0.13647519052028656,
+0.3384256362915039,
+0.2706039249897003
+],
+"p1_onnx_int8_raw": [
+0.25566884875297546,
+0.13664738833904266,
+0.3383423686027527,
+0.2693413496017456
+],
+"p1_calibrated": [
+0.2545823265302296,
+0.137584177601195,
+0.337343491739323,
+0.27049000412925234
+],
+"l2": {
+"cat3": [
+0.0029663635895641224,
+0.003915234161678023,
+0.9931184022487578
+],
+"top_class": "False_Neither:NA",
+"prob": 0.9931184022487578
+},
+"fused": [
+0.0012677128644510566,
+0.0006851113125845489,
+0.553909453001725,
+0.4441377228212393
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 11,
+"student_key": "s00a",
+"question_id": "q12",
+"p1_torch_raw": [
+0.22468093037605286,
+0.15955676138401031,
+0.3071788549423218,
+0.30858346819877625
+],
+"p1_onnx_int8_raw": [
+0.22486193478107452,
+0.1599930077791214,
+0.3067191541194916,
+0.3084258437156677
+],
+"p1_calibrated": [
+0.225069705318735,
+0.16051477132554193,
+0.30651570733559225,
+0.30789981602013083
+],
+"l2": null,
+"fused": [
+0.225069705318735,
+0.16051477132554193,
+0.30651570733559225,
+0.30789981602013083
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 12,
+"student_key": "s00a",
+"question_id": "q13",
+"p1_torch_raw": [
+0.23263736069202423,
+0.16938313841819763,
+0.3052746057510376,
+0.29270488023757935
+],
+"p1_onnx_int8_raw": [
+0.23301053047180176,
+0.16961607336997986,
+0.30595430731773376,
+0.2914190888404846
+],
+"p1_calibrated": [
+0.23291575421215419,
+0.17025648466591725,
+0.30460864888029077,
+0.29221911224163777
+],
+"l2": null,
+"fused": [
+0.23291575421215419,
+0.17025648466591725,
+0.30460864888029077,
+0.29221911224163777
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 13,
+"student_key": "s00a",
+"question_id": "q14",
+"p1_torch_raw": [
+0.2025967389345169,
+0.172941654920578,
+0.2924290597438812,
+0.3320325016975403
+],
+"p1_onnx_int8_raw": [
+0.20273557305335999,
+0.17351993918418884,
+0.29223212599754333,
+0.33151233196258545
+],
+"p1_calibrated": [
+0.20321145771709395,
+0.17380819820304858,
+0.29198047862230214,
+0.3309998654575553
+],
+"l2": null,
+"fused": [
+0.20321145771709395,
+0.17380819820304858,
+0.29198047862230214,
+0.3309998654575553
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 14,
+"student_key": "s00a",
+"question_id": "q15",
+"p1_torch_raw": [
+0.19156458973884583,
+0.16882216930389404,
+0.2740336060523987,
+0.36557963490486145
+],
+"p1_onnx_int8_raw": [
+0.1920873075723648,
+0.16942138969898224,
+0.2736937403678894,
+0.36479759216308594
+],
+"p1_calibrated": [
+0.1923105377324669,
+0.16974617595816976,
+0.2738783313186792,
+0.3640649549906842
+],
+"l2": null,
+"fused": [
+0.1923105377324669,
+0.16974617595816976,
+0.2738783313186792,
+0.3640649549906842
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 15,
+"student_key": "s01b",
+"question_id": "q01",
+"p1_torch_raw": [
+0.381665974855423,
+0.09805372357368469,
+0.3117140829563141,
+0.20856621861457825
+],
+"p1_onnx_int8_raw": [
+0.382570743560791,
+0.09800611436367035,
+0.31208544969558716,
+0.2073376625776291
+],
+"p1_calibrated": [
+0.3801336262390954,
+0.09932490472080364,
+0.31124540232548736,
+0.20929606671461348
+],
+"l2": null,
+"fused": [
+0.3801336262390954,
+0.09932490472080364,
+0.31124540232548736,
+0.20929606671461348
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": true
+},
+{
+"answer_index": 16,
+"student_key": "s01b",
+"question_id": "q02",
+"p1_torch_raw": [
+0.1767323762178421,
+0.2111220359802246,
+0.17226794362068176,
+0.4398776590824127
+],
+"p1_onnx_int8_raw": [
+0.1770378053188324,
+0.21100442111492157,
+0.17284849286079407,
+0.43910926580429077
+],
+"p1_calibrated": [
+0.17768698447855408,
+0.21179348065617912,
+0.1732535614025249,
+0.43726597346274204
+],
+"l2": {
+"cat3": [
+0.9362077011467665,
+7.664366562988218e-05,
+0.06371565518760385
+],
+"top_class": "True_Correct:NA",
+"prob": 0.9362077011467665
+},
+"fused": [
+0.4129450323964229,
+0.49220862173769914,
+0.026915546954456446,
+0.06793079891142152
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "LUCKY_GUESS",
+"defer": false
+},
+{
+"answer_index": 17,
+"student_key": "s01b",
+"question_id": "q03",
+"p1_torch_raw": [
+0.27929937839508057,
+0.20637360215187073,
+0.22519472241401672,
+0.289132297039032
+],
+"p1_onnx_int8_raw": [
+0.2788713276386261,
+0.20663031935691833,
+0.224784255027771,
+0.28971409797668457
+],
+"p1_calibrated": [
+0.2789485487727697,
+0.20689158327556023,
+0.22551501737095125,
+0.2886448505807188
+],
+"l2": {
+"cat3": [
+0.8315468535292008,
+0.0,
+0.16845314647079934
+],
+"top_class": "True_Correct:NA",
+"prob": 0.8315468535292008
+},
+"fused": [
+0.47438357540971304,
+0.3518425509945418,
+0.07621874161179303,
+0.09755513198395216
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": true
+},
+{
+"answer_index": 18,
+"student_key": "s01b",
+"question_id": "q04",
+"p1_torch_raw": [
+0.3630427420139313,
+0.18699994683265686,
+0.22638174891471863,
+0.22357554733753204
+],
+"p1_onnx_int8_raw": [
+0.3628842234611511,
+0.18705545365810394,
+0.22612813115119934,
+0.2239321917295456
+],
+"p1_calibrated": [
+0.3615115945411342,
+0.18775417420781587,
+0.22675516484142688,
+0.223979066409623
+],
+"l2": null,
+"fused": [
+0.3615115945411342,
+0.18775417420781587,
+0.22675516484142688,
+0.223979066409623
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": true
+},
+{
+"answer_index": 19,
+"student_key": "s01b",
+"question_id": "q05",
+"p1_torch_raw": [
+0.32569801807403564,
+0.17167332768440247,
+0.27637892961502075,
+0.22624973952770233
+],
+"p1_onnx_int8_raw": [
+0.325859934091568,
+0.17203043401241302,
+0.2761039435863495,
+0.2260057032108307
+],
+"p1_calibrated": [
+0.3247350175454266,
+0.17253453109344594,
+0.27612509748187913,
+0.22660535387924835
+],
+"l2": {
+"cat3": [
+0.011470013083442372,
+0.013858240323059058,
+0.9746717465934985
+],
+"top_class": "False_Neither:NA",
+"prob": 0.9746717465934985
+},
+"fused": [
+0.007551415773843078,
+0.004012132690461721,
+0.5428995017031117,
+0.4455369498325835
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 20,
+"student_key": "s01b",
+"question_id": "q06",
+"p1_torch_raw": [
+0.3440972566604614,
+0.13550101220607758,
+0.2982357144355774,
+0.2221660166978836
+],
+"p1_onnx_int8_raw": [
+0.34613656997680664,
+0.1348751038312912,
+0.2986820340156555,
+0.22030632197856903
+],
+"p1_calibrated": [
+0.3429575545617866,
+0.13662679777147185,
+0.29777723057646116,
+0.22263841709028054
+],
+"l2": null,
+"fused": [
+0.3429575545617866,
+0.13662679777147185,
+0.29777723057646116,
+0.22263841709028054
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": true
+},
+{
+"answer_index": 21,
+"student_key": "s01b",
+"question_id": "q07",
+"p1_torch_raw": [
+0.31727808713912964,
+0.16471752524375916,
+0.2811816334724426,
+0.23682276904582977
+],
+"p1_onnx_int8_raw": [
+0.3178289532661438,
+0.16464459896087646,
+0.28087496757507324,
+0.2366514652967453
+],
+"p1_calibrated": [
+0.31644444838410685,
+0.16562976748473743,
+0.28086445461450654,
+0.23706132951664924
+],
+"l2": null,
+"fused": [
+0.31644444838410685,
+0.16562976748473743,
+0.28086445461450654,
+0.23706132951664924
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": true
+},
+{
+"answer_index": 22,
+"student_key": "s01b",
+"question_id": "q08",
+"p1_torch_raw": [
+0.19724921882152557,
+0.12362040579319,
+0.34132763743400574,
+0.3378027081489563
+],
+"p1_onnx_int8_raw": [
+0.1977221965789795,
+0.12361246347427368,
+0.3411332964897156,
+0.3375319838523865
+],
+"p1_calibrated": [
+0.19801208345957125,
+0.12482183449228174,
+0.34031855898402014,
+0.33684752306412685
+],
+"l2": null,
+"fused": [
+0.19801208345957125,
+0.12482183449228174,
+0.34031855898402014,
+0.33684752306412685
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 23,
+"student_key": "s01b",
+"question_id": "q09",
+"p1_torch_raw": [
+0.19377779960632324,
+0.1735934168100357,
+0.28048163652420044,
+0.35214710235595703
+],
+"p1_onnx_int8_raw": [
+0.19393901526927948,
+0.17371812462806702,
+0.2809785008430481,
+0.3513643741607666
+],
+"p1_calibrated": [
+0.1944888839590626,
+0.17446896567521253,
+0.28021904846072393,
+0.350823101905001
+],
+"l2": {
+"cat3": [
+0.9999098264226705,
+6.585319117932085e-06,
+8.358825821174441e-05
+],
+"top_class": "True_Correct:NA",
+"prob": 0.9999098264226705
+},
+"fused": [
+0.5270506077619094,
+0.4727980978803271,
+6.71834059664838e-05,
+8.411095179708436e-05
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 24,
+"student_key": "s01b",
+"question_id": "q10",
+"p1_torch_raw": [
+0.22702474892139435,
+0.18092170357704163,
+0.2761850357055664,
+0.31586846709251404
+],
+"p1_onnx_int8_raw": [
+0.22670777142047882,
+0.18108436465263367,
+0.2757253646850586,
+0.3164825141429901
+],
+"p1_calibrated": [
+0.22735576225514256,
+0.1816977733271156,
+0.27591421587357734,
+0.3150322485441645
+],
+"l2": null,
+"fused": [
+0.22735576225514256,
+0.1816977733271156,
+0.27591421587357734,
+0.3150322485441645
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 25,
+"student_key": "s01b",
+"question_id": "q11",
+"p1_torch_raw": [
+0.1883675903081894,
+0.18240201473236084,
+0.26826056838035583,
+0.3609698712825775
+],
+"p1_onnx_int8_raw": [
+0.188064843416214,
+0.18248535692691803,
+0.2687710225582123,
+0.3606788218021393
+],
+"p1_calibrated": [
+0.18912644967249703,
+0.1832101627881902,
+0.26815940659433535,
+0.3595039809449773
+],
+"l2": {
+"cat3": [
+0.0931011044802639,
+0.4433630453228372,
+0.46353585019689886
+],
+"top_class": "False_Neither:NA",
+"prob": 0.46353585019689886
+},
+"fused": [
+0.029687791570672264,
+0.02875909284980189,
+0.4022639041297263,
+0.5392892114497997
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": false
+},
+{
+"answer_index": 26,
+"student_key": "s01b",
+"question_id": "q12",
+"p1_torch_raw": [
+0.24719807505607605,
+0.16437779366970062,
+0.2701444625854492,
+0.3182796537876129
+],
+"p1_onnx_int8_raw": [
+0.2481817752122879,
+0.16441850364208221,
+0.26966777443885803,
+0.31773197650909424
+],
+"p1_calibrated": [
+0.24731203824466458,
+0.16529029202287135,
+0.26997074226004264,
+0.31742692747242146
+],
+"l2": null,
+"fused": [
+0.24731203824466458,
+0.16529029202287135,
+0.26997074226004264,
+0.31742692747242146
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 27,
+"student_key": "s01b",
+"question_id": "q13",
+"p1_torch_raw": [
+0.2368813306093216,
+0.18982987105846405,
+0.25950443744659424,
+0.3137843608856201
+],
+"p1_onnx_int8_raw": [
+0.23714764416217804,
+0.1896592229604721,
+0.2600676417350769,
+0.31312552094459534
+],
+"p1_calibrated": [
+0.2370866727028197,
+0.19051843071426203,
+0.25943486441109403,
+0.3129600321718242
+],
+"l2": null,
+"fused": [
+0.2370866727028197,
+0.19051843071426203,
+0.25943486441109403,
+0.3129600321718242
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 28,
+"student_key": "s01b",
+"question_id": "q14",
+"p1_torch_raw": [
+0.21101363003253937,
+0.16612371802330017,
+0.2865491509437561,
+0.3363134562969208
+],
+"p1_onnx_int8_raw": [
+0.21148009598255157,
+0.16575559973716736,
+0.28731340169906616,
+0.3354509472846985
+],
+"p1_calibrated": [
+0.21155048842711552,
+0.16704260638398255,
+0.2861869235545116,
+0.33521998163439043
+],
+"l2": null,
+"fused": [
+0.21155048842711552,
+0.16704260638398255,
+0.2861869235545116,
+0.33521998163439043
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 29,
+"student_key": "s01b",
+"question_id": "q15",
+"p1_torch_raw": [
+0.23579367995262146,
+0.17203064262866974,
+0.25350648164749146,
+0.33866921067237854
+],
+"p1_onnx_int8_raw": [
+0.2367415428161621,
+0.1715770959854126,
+0.2545722424983978,
+0.33710917830467224
+],
+"p1_calibrated": [
+0.23604720672976243,
+0.17289228807188353,
+0.2535505398459203,
+0.3375099653524338
+],
+"l2": null,
+"fused": [
+0.23604720672976243,
+0.17289228807188353,
+0.2535505398459203,
+0.3375099653524338
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 30,
+"student_key": "s02c",
+"question_id": "q01",
+"p1_torch_raw": [
+0.6437646150588989,
+0.017864776775240898,
+0.3059927523136139,
+0.03237779811024666
+],
+"p1_onnx_int8_raw": [
+0.6434351205825806,
+0.01787368394434452,
+0.30631572008132935,
+0.03237546607851982
+],
+"p1_calibrated": [
+0.640635054018237,
+0.01858848213426957,
+0.30733529141900695,
+0.033441172428486356
+],
+"l2": null,
+"fused": [
+0.6406350540182371,
+0.018588482134269575,
+0.307335291419007,
+0.03344117242848636
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 31,
+"student_key": "s02c",
+"question_id": "q02",
+"p1_torch_raw": [
+0.5912995934486389,
+0.050036173313856125,
+0.3038828372955322,
+0.05478140711784363
+],
+"p1_onnx_int8_raw": [
+0.5918002128601074,
+0.050102997571229935,
+0.3032603859901428,
+0.05483638495206833
+],
+"p1_calibrated": [
+0.5879292755604111,
+0.05130287831600017,
+0.3046628667000198,
+0.05610497942356896
+],
+"l2": {
+"cat3": [
+0.5826266244854659,
+0.0028045206445723985,
+0.4145688548699616
+],
+"top_class": "True_Correct:NA",
+"prob": 0.5826266244854659
+},
+"fused": [
+0.6585417002149012,
+0.057464538876607525,
+0.23982833906340112,
+0.04416542184509014
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 32,
+"student_key": "s02c",
+"question_id": "q03",
+"p1_torch_raw": [
+0.4661800265312195,
+0.1144905835390091,
+0.281427800655365,
+0.13790163397789001
+],
+"p1_onnx_int8_raw": [
+0.46766695380210876,
+0.11457745730876923,
+0.280644029378891,
+0.1371116042137146
+],
+"p1_calibrated": [
+0.46344827416931533,
+0.11582489074902978,
+0.28154050499799027,
+0.13918633008366468
+],
+"l2": {
+"cat3": [
+0.12025146294638087,
+0.10361345830871704,
+0.7761350787449021
+],
+"top_class": "False_Neither:NA",
+"prob": 0.7761350787449021
+},
+"fused": [
+0.1287741118396349,
+0.03218319770822999,
+0.5614676390654281,
+0.277575051386707
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 33,
+"student_key": "s02c",
+"question_id": "q04",
+"p1_torch_raw": [
+0.3618200421333313,
+0.16177797317504883,
+0.27453547716140747,
+0.2018665373325348
+],
+"p1_onnx_int8_raw": [
+0.3624025285243988,
+0.16187447309494019,
+0.27445995807647705,
+0.20126304030418396
+],
+"p1_calibrated": [
+0.3603632321713174,
+0.16274784062890957,
+0.2743705903231944,
+0.20251833687657864
+],
+"l2": null,
+"fused": [
+0.3603632321713174,
+0.16274784062890957,
+0.2743705903231944,
+0.20251833687657864
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": true
+},
+{
+"answer_index": 34,
+"student_key": "s02c",
+"question_id": "q05",
+"p1_torch_raw": [
+0.33016273379325867,
+0.18890245258808136,
+0.26131635904312134,
+0.21961846947669983
+],
+"p1_onnx_int8_raw": [
+0.329839825630188,
+0.18904367089271545,
+0.2613896429538727,
+0.2197268307209015
+],
+"p1_calibrated": [
+0.32911148035767196,
+0.1896132634900068,
+0.26124310562678943,
+0.2200321505255318
+],
+"l2": {
+"cat3": [
+0.9981515112003897,
+7.5742240506092e-07,
+0.0018477313772051964
+],
+"top_class": "True_Correct:NA",
+"prob": 0.9981515112003897
+},
+"fused": [
+0.6333949821155496,
+0.36492221270008995,
+0.0009134507683646493,
+0.0007693544159959742
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 35,
+"student_key": "s02c",
+"question_id": "q06",
+"p1_torch_raw": [
+0.27118632197380066,
+0.20257887244224548,
+0.22645902633666992,
+0.2997756898403168
+],
+"p1_onnx_int8_raw": [
+0.27139636874198914,
+0.20280230045318604,
+0.22687406837940216,
+0.2989272475242615
+],
+"p1_calibrated": [
+0.27095033019455117,
+0.20313823211449258,
+0.2267697683829445,
+0.2991416693080117
+],
+"l2": null,
+"fused": [
+0.27095033019455117,
+0.20313823211449258,
+0.2267697683829445,
+0.2991416693080117
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 36,
+"student_key": "s02c",
+"question_id": "q07",
+"p1_torch_raw": [
+0.2814258635044098,
+0.15857960283756256,
+0.2763267457485199,
+0.28366780281066895
+],
+"p1_onnx_int8_raw": [
+0.28252139687538147,
+0.1586216539144516,
+0.2759222686290741,
+0.28293466567993164
+],
+"p1_calibrated": [
+0.28109689645742164,
+0.15952834414446476,
+0.2760665299994512,
+0.2833082293986624
+],
+"l2": null,
+"fused": [
+0.28109689645742164,
+0.15952834414446476,
+0.2760665299994512,
+0.2833082293986624
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 37,
+"student_key": "s02c",
+"question_id": "q08",
+"p1_torch_raw": [
+0.1748773455619812,
+0.1934732347726822,
+0.2532690167427063,
+0.3783804476261139
+],
+"p1_onnx_int8_raw": [
+0.17574860155582428,
+0.19316741824150085,
+0.2534373700618744,
+0.3776465952396393
+],
+"p1_calibrated": [
+0.17576002970525742,
+0.19420551682159892,
+0.25337745491547164,
+0.37665699855767193
+],
+"l2": null,
+"fused": [
+0.17576002970525742,
+0.19420551682159892,
+0.25337745491547164,
+0.37665699855767193
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 38,
+"student_key": "s02c",
+"question_id": "q09",
+"p1_torch_raw": [
+0.15492631494998932,
+0.15425808727741241,
+0.3083983063697815,
+0.3824172616004944
+],
+"p1_onnx_int8_raw": [
+0.1546812653541565,
+0.1544114053249359,
+0.3089635968208313,
+0.3819437325000763
+],
+"p1_calibrated": [
+0.15600195181719062,
+0.15533743457834048,
+0.30789170622156053,
+0.3807689073829083
+],
+"l2": {
+"cat3": [
+0.16389808467771533,
+0.017406569712808986,
+0.8186953456094755
+],
+"top_class": "False_Neither:NA",
+"prob": 0.8186953456094755
+},
+"fused": [
+0.041513677289831304,
+0.04133684261638131,
+0.4100462734586989,
+0.5071032066350886
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": false
+},
+{
+"answer_index": 39,
+"student_key": "s02c",
+"question_id": "q10",
+"p1_torch_raw": [
+0.17582353949546814,
+0.16489280760288239,
+0.26909756660461426,
+0.390186071395874
+],
+"p1_onnx_int8_raw": [
+0.17636235058307648,
+0.16490398347377777,
+0.2697458565235138,
+0.38898783922195435
+],
+"p1_calibrated": [
+0.17673169728308805,
+0.16587688173711623,
+0.2690594316519258,
+0.3883319893278699
+],
+"l2": null,
+"fused": [
+0.17673169728308805,
+0.16587688173711623,
+0.2690594316519258,
+0.3883319893278699
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 40,
+"student_key": "s02c",
+"question_id": "q11",
+"p1_torch_raw": [
+0.19450679421424866,
+0.15330712497234344,
+0.25908365845680237,
+0.3931024670600891
+],
+"p1_onnx_int8_raw": [
+0.19516992568969727,
+0.15297937393188477,
+0.2600855231285095,
+0.39176517724990845
+],
+"p1_calibrated": [
+0.19526694019809362,
+0.15436258993684365,
+0.25917036153303263,
+0.39120010833203017
+],
+"l2": {
+"cat3": [
+0.9996719279202864,
+2.4491770047808913e-06,
+0.0003256229027087886
+],
+"top_class": "True_Correct:NA",
+"prob": 0.9996719279202864
+},
+"fused": [
+0.5581624216434614,
+0.441239038840362,
+0.00023851590745118938,
+0.000360023608725511
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 41,
+"student_key": "s02c",
+"question_id": "q12",
+"p1_torch_raw": [
+0.25872573256492615,
+0.18719935417175293,
+0.25456809997558594,
+0.2995068430900574
+],
+"p1_onnx_int8_raw": [
+0.25964897871017456,
+0.18695808947086334,
+0.25467270612716675,
+0.29872021079063416
+],
+"p1_calibrated": [
+0.25865809220445335,
+0.18790518567661676,
+0.25455282782803895,
+0.29888389429089096
+],
+"l2": null,
+"fused": [
+0.25865809220445335,
+0.18790518567661676,
+0.25455282782803895,
+0.29888389429089096
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 42,
+"student_key": "s02c",
+"question_id": "q13",
+"p1_torch_raw": [
+0.23895278573036194,
+0.17110119760036469,
+0.2670876383781433,
+0.32285842299461365
+],
+"p1_onnx_int8_raw": [
+0.2393365204334259,
+0.1711656004190445,
+0.26766395568847656,
+0.32183390855789185
+],
+"p1_calibrated": [
+0.23915927902561754,
+0.17196198740573515,
+0.2669486068997197,
+0.3219301266689275
+],
+"l2": null,
+"fused": [
+0.23915927902561757,
+0.17196198740573518,
+0.2669486068997198,
+0.32193012666892756
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 43,
+"student_key": "s02c",
+"question_id": "q14",
+"p1_torch_raw": [
+0.25150376558303833,
+0.15113477408885956,
+0.3252338171005249,
+0.272127628326416
+],
+"p1_onnx_int8_raw": [
+0.25229769945144653,
+0.15112723410129547,
+0.32529956102371216,
+0.27127552032470703
+],
+"p1_calibrated": [
+0.2515904565491486,
+0.15214760555146775,
+0.32430723446761983,
+0.2719547034317639
+],
+"l2": null,
+"fused": [
+0.2515904565491485,
+0.15214760555146772,
+0.3243072344676198,
+0.27195470343176387
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 44,
+"student_key": "s02c",
+"question_id": "q15",
+"p1_torch_raw": [
+0.18922337889671326,
+0.1500203162431717,
+0.3292542099952698,
+0.33150213956832886
+],
+"p1_onnx_int8_raw": [
+0.18923315405845642,
+0.15031076967716217,
+0.3287721574306488,
+0.331683874130249
+],
+"p1_calibrated": [
+0.19000824596360139,
+0.15107818929592012,
+0.3283498842260723,
+0.33056368051440616
+],
+"l2": null,
+"fused": [
+0.19000824596360139,
+0.15107818929592012,
+0.3283498842260723,
+0.33056368051440616
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 45,
+"student_key": "s03d",
+"question_id": "q01",
+"p1_torch_raw": [
+0.5602152943611145,
+0.01390487514436245,
+0.38539931178092957,
+0.040480464696884155
+],
+"p1_onnx_int8_raw": [
+0.5603742599487305,
+0.013908160850405693,
+0.3853837847709656,
+0.04033377766609192
+],
+"p1_calibrated": [
+0.558096715519652,
+0.014503974757715215,
+0.3857322139282363,
+0.041667095794396425
+],
+"l2": null,
+"fused": [
+0.558096715519652,
+0.014503974757715215,
+0.3857322139282363,
+0.041667095794396425
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 46,
+"student_key": "s03d",
+"question_id": "q02",
+"p1_torch_raw": [
+0.28356871008872986,
+0.04548362269997597,
+0.49575820565223694,
+0.17518943548202515
+],
+"p1_onnx_int8_raw": [
+0.2844000458717346,
+0.04540660232305527,
+0.4961731433868408,
+0.17402023077011108
+],
+"p1_calibrated": [
+0.28394724416282824,
+0.04659294754416449,
+0.4929825737236006,
+0.17647723456940667
+],
+"l2": {
+"cat3": [
+0.012043869046916789,
+0.18730378339349643,
+0.8006523475595867
+],
+"top_class": "False_Neither:NA",
+"prob": 0.8006523475595867
+},
+"fused": [
+0.005238376827357544,
+0.0008595660699340165,
+0.7318981484325684,
+0.26200390867013995
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 47,
+"student_key": "s03d",
+"question_id": "q03",
+"p1_torch_raw": [
+0.24467957019805908,
+0.0634755939245224,
+0.4498765468597412,
+0.2419683188199997
+],
+"p1_onnx_int8_raw": [
+0.2460244596004486,
+0.06348125636577606,
+0.4500238299369812,
+0.24047033488750458
+],
+"p1_calibrated": [
+0.24524046678000003,
+0.0646978357142785,
+0.4475050887194492,
+0.24255660878627217
+],
+"l2": {
+"cat3": [
+0.4864130378542235,
+0.46426704235522287,
+0.049319919790553716
+],
+"top_class": "False_Correct:NA",
+"prob": 0.4864130378542235
+},
+"fused": [
+0.2393198911386037,
+0.06313590576360424,
+0.4523574944404546,
+0.2451867086573376
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 48,
+"student_key": "s03d",
+"question_id": "q04",
+"p1_torch_raw": [
+0.2680785059928894,
+0.11791162192821503,
+0.3423946797847748,
+0.2716151773929596
+],
+"p1_onnx_int8_raw": [
+0.2690737247467041,
+0.11836205422878265,
+0.3414474129676819,
+0.27111682295799255
+],
+"p1_calibrated": [
+0.2680447028777475,
+0.11910737690890938,
+0.34131123427129517,
+0.271536685942048
+],
+"l2": null,
+"fused": [
+0.2680447028777475,
+0.11910737690890938,
+0.34131123427129517,
+0.271536685942048
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 49,
+"student_key": "s03d",
+"question_id": "q05",
+"p1_torch_raw": [
+0.2695291042327881,
+0.1551431119441986,
+0.28474146127700806,
+0.29058635234832764
+],
+"p1_onnx_int8_raw": [
+0.27103978395462036,
+0.15478643774986267,
+0.28468844294548035,
+0.2894853353500366
+],
+"p1_calibrated": [
+0.26936658598202495,
+0.15611839241166373,
+0.2843754898289625,
+0.2901395317773488
+],
+"l2": {
+"cat3": [
+0.030118151201841054,
+0.03501392489507026,
+0.9348679239030887
+],
+"top_class": "False_Neither:NA",
+"prob": 0.9348679239030887
+},
+"fused": [
+0.014501068244927376,
+0.008404470266408465,
+0.483645693576679,
+0.493448767911985
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": false
+},
+{
+"answer_index": 50,
+"student_key": "s03d",
+"question_id": "q06",
+"p1_torch_raw": [
+0.20477747917175293,
+0.10376141220331192,
+0.3455595374107361,
+0.3459015488624573
+],
+"p1_onnx_int8_raw": [
+0.2052912712097168,
+0.10366217792034149,
+0.34602823853492737,
+0.34501832723617554
+],
+"p1_calibrated": [
+0.20551912662102675,
+0.1050214978607277,
+0.3445613184469556,
+0.34489805707128995
+],
+"l2": null,
+"fused": [
+0.20551912662102675,
+0.1050214978607277,
+0.3445613184469556,
+0.34489805707128995
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 51,
+"student_key": "s03d",
+"question_id": "q07",
+"p1_torch_raw": [
+0.21876981854438782,
+0.11997298896312714,
+0.34475260972976685,
+0.316504567861557
+],
+"p1_onnx_int8_raw": [
+0.21874621510505676,
+0.12005016952753067,
+0.3451370596885681,
+0.31606656312942505
+],
+"p1_calibrated": [
+0.21931712102952,
+0.12117521356379064,
+0.3436654802623208,
+0.31584218514436857
+],
+"l2": null,
+"fused": [
+0.21931712102952,
+0.12117521356379064,
+0.3436654802623208,
+0.31584218514436857
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 52,
+"student_key": "s03d",
+"question_id": "q08",
+"p1_torch_raw": [
+0.2361699640750885,
+0.10149750858545303,
+0.4024469256401062,
+0.25988560914993286
+],
+"p1_onnx_int8_raw": [
+0.2369484156370163,
+0.10152994096279144,
+0.40216341614723206,
+0.2593582570552826
+],
+"p1_calibrated": [
+0.23661873050173887,
+0.10276417279405559,
+0.40054738470944673,
+0.2600697119947589
+],
+"l2": null,
+"fused": [
+0.23661873050173887,
+0.10276417279405559,
+0.40054738470944673,
+0.2600697119947589
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 53,
+"student_key": "s03d",
+"question_id": "q09",
+"p1_torch_raw": [
+0.14518357813358307,
+0.09027671813964844,
+0.42000389099121094,
+0.34453582763671875
+],
+"p1_onnx_int8_raw": [
+0.14550556242465973,
+0.09034326672554016,
+0.42141756415367126,
+0.34273362159729004
+],
+"p1_calibrated": [
+0.14645204171453358,
+0.09160521314245347,
+0.4181124636850964,
+0.34383028145791644
+],
+"l2": {
+"cat3": [
+0.8068255556766708,
+0.041622142113184386,
+0.15155230221014496
+],
+"top_class": "False_Correct:NA",
+"prob": 0.8068255556766708
+},
+"fused": [
+0.3511808131696714,
+0.21966230627671338,
+0.23549780056243388,
+0.19365907999118118
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": true
+},
+{
+"answer_index": 54,
+"student_key": "s03d",
+"question_id": "q10",
+"p1_torch_raw": [
+0.2223176211118698,
+0.08397916704416275,
+0.45356327295303345,
+0.24013999104499817
+],
+"p1_onnx_int8_raw": [
+0.22315700352191925,
+0.0837169662117958,
+0.4544556736946106,
+0.23867034912109375
+],
+"p1_calibrated": [
+0.2230339731741124,
+0.08527614537575913,
+0.4510070877822039,
+0.24068279366792455
+],
+"l2": null,
+"fused": [
+0.2230339731741124,
+0.08527614537575913,
+0.4510070877822039,
+0.24068279366792455
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 55,
+"student_key": "s03d",
+"question_id": "q11",
+"p1_torch_raw": [
+0.22590208053588867,
+0.08026152104139328,
+0.4341312050819397,
+0.25970521569252014
+],
+"p1_onnx_int8_raw": [
+0.22643928229808807,
+0.08006918430328369,
+0.4346204400062561,
+0.2588711380958557
+],
+"p1_calibrated": [
+0.22656442413119465,
+0.08153962539892995,
+0.4318806749773693,
+0.2600152754925059
+],
+"l2": {
+"cat3": [
+0.998112381129952,
+1.269981887501923e-05,
+0.001874919051172796
+],
+"top_class": "True_Correct:NA",
+"prob": 0.998112381129952
+},
+"fused": [
+0.7322992698767861,
+0.26355156320167233,
+0.002589905331072137,
+0.001559261590469448
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 56,
+"student_key": "s03d",
+"question_id": "q12",
+"p1_torch_raw": [
+0.2591955065727234,
+0.0921597108244896,
+0.39754271507263184,
+0.2511020600795746
+],
+"p1_onnx_int8_raw": [
+0.25989875197410583,
+0.09247315675020218,
+0.39679017663002014,
+0.25083795189857483
+],
+"p1_calibrated": [
+0.25940751429562814,
+0.09342905240537423,
+0.39575682636442877,
+0.25140660693456895
+],
+"l2": null,
+"fused": [
+0.25940751429562814,
+0.09342905240537423,
+0.39575682636442877,
+0.25140660693456895
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 57,
+"student_key": "s03d",
+"question_id": "q13",
+"p1_torch_raw": [
+0.20666611194610596,
+0.08184096217155457,
+0.433447927236557,
+0.27804499864578247
+],
+"p1_onnx_int8_raw": [
+0.20636840164661407,
+0.08179906010627747,
+0.43371161818504333,
+0.27812090516090393
+],
+"p1_calibrated": [
+0.20750662488347227,
+0.08312607235764573,
+0.43121980880545774,
+0.2781474939534242
+],
+"l2": null,
+"fused": [
+0.2075066248834723,
+0.08312607235764574,
+0.4312198088054578,
+0.27814749395342425
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 58,
+"student_key": "s03d",
+"question_id": "q14",
+"p1_torch_raw": [
+0.26888948678970337,
+0.06012158468365669,
+0.4810144007205963,
+0.18997450172901154
+],
+"p1_onnx_int8_raw": [
+0.26860255002975464,
+0.059945426881313324,
+0.48175564408302307,
+0.18969638645648956
+],
+"p1_calibrated": [
+0.26929714388658893,
+0.06134509110142751,
+0.47827132540172945,
+0.19108643961025412
+],
+"l2": null,
+"fused": [
+0.26929714388658893,
+0.06134509110142751,
+0.47827132540172945,
+0.19108643961025412
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 59,
+"student_key": "s03d",
+"question_id": "q15",
+"p1_torch_raw": [
+0.2586929202079773,
+0.10369483381509781,
+0.37918493151664734,
+0.25842732191085815
+],
+"p1_onnx_int8_raw": [
+0.2595406174659729,
+0.10361310094594955,
+0.3795856833457947,
+0.25726059079170227
+],
+"p1_calibrated": [
+0.2588508122444044,
+0.1049446710603603,
+0.37761613449337583,
+0.25858838220185937
+],
+"l2": null,
+"fused": [
+0.2588508122444044,
+0.1049446710603603,
+0.37761613449337583,
+0.25858838220185937
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 60,
+"student_key": "s04e",
+"question_id": "q01",
+"p1_torch_raw": [
+0.5179949998855591,
+0.1474558711051941,
+0.2089691162109375,
+0.12557999789714813
+],
+"p1_onnx_int8_raw": [
+0.5177537202835083,
+0.1471608579158783,
+0.20919159054756165,
+0.12589384615421295
+],
+"p1_calibrated": [
+0.5144308720088608,
+0.14874779627539905,
+0.2098877897728777,
+0.12693354194286235
+],
+"l2": null,
+"fused": [
+0.514430872008861,
+0.14874779627539908,
+0.20988778977287773,
+0.12693354194286238
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 61,
+"student_key": "s04e",
+"question_id": "q02",
+"p1_torch_raw": [
+0.4788452088832855,
+0.10048753023147583,
+0.28456512093544006,
+0.136102095246315
+],
+"p1_onnx_int8_raw": [
+0.4792092442512512,
+0.10000891983509064,
+0.2848212420940399,
+0.13596060872077942
+],
+"p1_calibrated": [
+0.47600595739893475,
+0.10185056813164033,
+0.2847148112797241,
+0.13742866318970076
+],
+"l2": {
+"cat3": [
+0.09720098157939962,
+0.5515498099850453,
+0.3512492084355551
+],
+"top_class": "False_Misconception:Mult",
+"prob": 0.5252087914764048
+},
+"fused": [
+0.1075869372557632,
+0.023020280550520574,
+0.5863622604171423,
+0.28303052177657384
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 62,
+"student_key": "s04e",
+"question_id": "q03",
+"p1_torch_raw": [
+0.33683377504348755,
+0.1778816431760788,
+0.24186353385448456,
+0.24342098832130432
+],
+"p1_onnx_int8_raw": [
+0.33736303448677063,
+0.17816044390201569,
+0.24119719862937927,
+0.2432793378829956
+],
+"p1_calibrated": [
+0.33569175678058993,
+0.17869197351117802,
+0.2420385824482077,
+0.24357768726002438
+],
+"l2": {
+"cat3": [
+0.2980743707453168,
+0.08601767943984653,
+0.6159079498148368
+],
+"top_class": "False_Neither:NA",
+"prob": 0.6159079498148368
+},
+"fused": [
+0.20515695266889805,
+0.10920703297431833,
+0.3417314850057664,
+0.34390452935101734
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 63,
+"student_key": "s04e",
+"question_id": "q04",
+"p1_torch_raw": [
+0.25459179282188416,
+0.21270744502544403,
+0.21492727100849152,
+0.3177735209465027
+],
+"p1_onnx_int8_raw": [
+0.2545173466205597,
+0.21326474845409393,
+0.21429891884326935,
+0.3179190158843994
+],
+"p1_calibrated": [
+0.25457794835631714,
+0.21317193532525355,
+0.21536878416032706,
+0.31688133215810227
+],
+"l2": null,
+"fused": [
+0.25457794835631714,
+0.21317193532525355,
+0.21536878416032706,
+0.31688133215810227
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 64,
+"student_key": "s04e",
+"question_id": "q05",
+"p1_torch_raw": [
+0.24879145622253418,
+0.19719630479812622,
+0.22788381576538086,
+0.32612842321395874
+],
+"p1_onnx_int8_raw": [
+0.24879245460033417,
+0.1965821087360382,
+0.22803401947021484,
+0.326591432094574
+],
+"p1_calibrated": [
+0.24886021316983006,
+0.19782186062464158,
+0.228195803468506,
+0.3251221227370224
+],
+"l2": {
+"cat3": [
+0.08647297353012677,
+0.4561470546698573,
+0.45737997180001594
+],
+"top_class": "False_Neither:NA",
+"prob": 0.45737997180001594
+},
+"fused": [
+0.04026020610952433,
+0.03200330330137,
+0.3826110882198232,
+0.5451254023692825
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": false
+},
+{
+"answer_index": 65,
+"student_key": "s04e",
+"question_id": "q06",
+"p1_torch_raw": [
+0.18594077229499817,
+0.19503864645957947,
+0.21570606529712677,
+0.4033145010471344
+],
+"p1_onnx_int8_raw": [
+0.1861632913351059,
+0.19508510828018188,
+0.21606817841529846,
+0.40268340706825256
+],
+"p1_calibrated": [
+0.18675866466859214,
+0.19578020075514097,
+0.21625510629689962,
+0.4012060282793673
+],
+"l2": null,
+"fused": [
+0.18675866466859214,
+0.19578020075514097,
+0.21625510629689962,
+0.4012060282793673
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 66,
+"student_key": "s04e",
+"question_id": "q07",
+"p1_torch_raw": [
+0.16626286506652832,
+0.1969832479953766,
+0.19477932155132294,
+0.44197455048561096
+],
+"p1_onnx_int8_raw": [
+0.16713811457157135,
+0.19684912264347076,
+0.19542530179023743,
+0.44058746099472046
+],
+"p1_calibrated": [
+0.16729006032711077,
+0.19778270442894633,
+0.19559720169775913,
+0.43933003354618366
+],
+"l2": null,
+"fused": [
+0.1672900603271108,
+0.19778270442894638,
+0.19559720169775918,
+0.4393300335461838
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 67,
+"student_key": "s04e",
+"question_id": "q08",
+"p1_torch_raw": [
+0.11930525302886963,
+0.21988829970359802,
+0.12479555606842041,
+0.5360108613967896
+],
+"p1_onnx_int8_raw": [
+0.11934125423431396,
+0.21998333930969238,
+0.12465715408325195,
+0.5360182523727417
+],
+"p1_calibrated": [
+0.1207127255419718,
+0.22079678080585552,
+0.12619714297150003,
+0.5322933506806726
+],
+"l2": null,
+"fused": [
+0.1207127255419718,
+0.22079678080585552,
+0.12619714297150003,
+0.5322933506806726
+],
+"prediction_set": [
+"LUCKY_GUESS",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": false
+},
+{
+"answer_index": 68,
+"student_key": "s04e",
+"question_id": "q09",
+"p1_torch_raw": [
+0.1318035125732422,
+0.2274446189403534,
+0.19573646783828735,
+0.44501543045043945
+],
+"p1_onnx_int8_raw": [
+0.13200414180755615,
+0.22757700085639954,
+0.1964767873287201,
+0.4439420700073242
+],
+"p1_calibrated": [
+0.13302508469161478,
+0.22800012002707878,
+0.19658128551111725,
+0.4423935097701892
+],
+"l2": {
+"cat3": [
+0.437214381258183,
+0.12733645204133381,
+0.43544916670048306
+],
+"top_class": "False_Correct:NA",
+"prob": 0.437214381258183
+},
+"fused": [
+0.11389846475203784,
+0.19521779440747516,
+0.2125511286456307,
+0.47833261219485623
+],
+"prediction_set": [
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": false
+},
+{
+"answer_index": 69,
+"student_key": "s04e",
+"question_id": "q10",
+"p1_torch_raw": [
+0.06397630274295807,
+0.23767611384391785,
+0.07471785694360733,
+0.6236297488212585
+],
+"p1_onnx_int8_raw": [
+0.06451670080423355,
+0.2375812828540802,
+0.07543729245662689,
+0.6224647760391235
+],
+"p1_calibrated": [
+0.06537580998965468,
+0.23894292010814536,
+0.07620508130395945,
+0.6194761885982405
+],
+"l2": null,
+"fused": [
+0.06537580998965468,
+0.23894292010814536,
+0.07620508130395945,
+0.6194761885982405
+],
+"prediction_set": [
+"LUCKY_GUESS",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": false
+},
+{
+"answer_index": 70,
+"student_key": "s04e",
+"question_id": "q11",
+"p1_torch_raw": [
+0.20816290378570557,
+0.2215283364057541,
+0.18323123455047607,
+0.3870774805545807
+],
+"p1_onnx_int8_raw": [
+0.20864975452423096,
+0.2219647467136383,
+0.18340963125228882,
+0.38597583770751953
+],
+"p1_calibrated": [
+0.20875899900876677,
+0.22199081937049256,
+0.18404773965554955,
+0.38520244196519116
+],
+"l2": {
+"cat3": [
+0.8351638037229191,
+3.56883052249298e-05,
+0.16480050797185586
+],
+"top_class": "True_Correct:NA",
+"prob": 0.8351638037229191
+},
+"fused": [
+0.3858954991083431,
+0.41035480360225707,
+0.06587555428590172,
+0.13787414300349826
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "LUCKY_GUESS",
+"defer": true
+},
+{
+"answer_index": 71,
+"student_key": "s04e",
+"question_id": "q12",
+"p1_torch_raw": [
+0.24659931659698486,
+0.2054438292980194,
+0.23428301513195038,
+0.31367379426956177
+],
+"p1_onnx_int8_raw": [
+0.24602416157722473,
+0.2054745852947235,
+0.23429620265960693,
+0.3142050504684448
+],
+"p1_calibrated": [
+0.24667845177390849,
+0.20597702331814285,
+0.23450759378799643,
+0.3128369311199523
+],
+"l2": null,
+"fused": [
+0.24667845177390849,
+0.20597702331814285,
+0.23450759378799643,
+0.3128369311199523
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 72,
+"student_key": "s04e",
+"question_id": "q13",
+"p1_torch_raw": [
+0.22476811707019806,
+0.18393608927726746,
+0.2549707293510437,
+0.3363250494003296
+],
+"p1_onnx_int8_raw": [
+0.22419755160808563,
+0.18387925624847412,
+0.25477850437164307,
+0.337144672870636
+],
+"p1_calibrated": [
+0.2251332661743784,
+0.1846949085665769,
+0.25498479078113195,
+0.33518703447791276
+],
+"l2": null,
+"fused": [
+0.2251332661743784,
+0.1846949085665769,
+0.25498479078113195,
+0.33518703447791276
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 73,
+"student_key": "s04e",
+"question_id": "q14",
+"p1_torch_raw": [
+0.1744711697101593,
+0.20219746232032776,
+0.23266509175300598,
+0.39066630601882935
+],
+"p1_onnx_int8_raw": [
+0.17436231672763824,
+0.20237699151039124,
+0.2330782413482666,
+0.3901824355125427
+],
+"p1_calibrated": [
+0.17536542552102047,
+0.202861351402031,
+0.23302186731453,
+0.3887513557624184
+],
+"l2": null,
+"fused": [
+0.17536542552102047,
+0.202861351402031,
+0.23302186731453,
+0.3887513557624184
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 74,
+"student_key": "s04e",
+"question_id": "q15",
+"p1_torch_raw": [
+0.2430812418460846,
+0.18414369225502014,
+0.2694171071052551,
+0.3033579885959625
+],
+"p1_onnx_int8_raw": [
+0.24372558295726776,
+0.18472984433174133,
+0.268938809633255,
+0.3026057779788971
+],
+"p1_calibrated": [
+0.24321307688914728,
+0.184880999198551,
+0.26921854630079295,
+0.30268737761150877
+],
+"l2": null,
+"fused": [
+0.24321307688914728,
+0.184880999198551,
+0.26921854630079295,
+0.30268737761150877
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 75,
+"student_key": "s05f",
+"question_id": "q01",
+"p1_torch_raw": [
+0.2801040709018707,
+0.2776711583137512,
+0.12642505764961243,
+0.315799742937088
+],
+"p1_onnx_int8_raw": [
+0.27962297201156616,
+0.2781760096549988,
+0.12589743733406067,
+0.3163035213947296
+],
+"p1_calibrated": [
+0.27987554738354103,
+0.2774747197126803,
+0.12757803530662964,
+0.31507169759714904
+],
+"l2": null,
+"fused": [
+0.27987554738354103,
+0.2774747197126803,
+0.12757803530662964,
+0.31507169759714904
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 76,
+"student_key": "s05f",
+"question_id": "q02",
+"p1_torch_raw": [
+0.2260681837797165,
+0.20222683250904083,
+0.25938549637794495,
+0.31231945753097534
+],
+"p1_onnx_int8_raw": [
+0.22541625797748566,
+0.20215722918510437,
+0.2592770457267761,
+0.31314948201179504
+],
+"p1_calibrated": [
+0.22638867926972936,
+0.20279444818992573,
+0.2593094028582885,
+0.31150746968205645
+],
+"l2": {
+"cat3": [
+0.025238830137419947,
+0.5822300880281968,
+0.39253108183438323
+],
+"top_class": "False_Misconception:Mult",
+"prob": 0.5746350037492639
+},
+"fused": [
+0.010263767543830394,
+0.009194077557742372,
+0.44543848105351763,
+0.5351036738449098
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": false
+},
+{
+"answer_index": 77,
+"student_key": "s05f",
+"question_id": "q03",
+"p1_torch_raw": [
+0.25886520743370056,
+0.17530493438243866,
+0.27636653184890747,
+0.2894632816314697
+],
+"p1_onnx_int8_raw": [
+0.25933781266212463,
+0.17528723180294037,
+0.2758886516094208,
+0.2894863486289978
+],
+"p1_calibrated": [
+0.2588069266685999,
+0.1761172310040751,
+0.27607957732064087,
+0.2889962650066842
+],
+"l2": {
+"cat3": [
+0.22293003911815815,
+0.09157984763711383,
+0.685490113244728
+],
+"top_class": "False_Neither:NA",
+"prob": 0.685490113244728
+},
+"fused": [
+0.10932680319160464,
+0.07439651674117634,
+0.3988089808997951,
+0.4174676991674238
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 78,
+"student_key": "s05f",
+"question_id": "q04",
+"p1_torch_raw": [
+0.24966339766979218,
+0.17166320979595184,
+0.28609687089920044,
+0.29257652163505554
+],
+"p1_onnx_int8_raw": [
+0.2504056692123413,
+0.17142923176288605,
+0.2863004803657532,
+0.29186463356018066
+],
+"p1_calibrated": [
+0.24972814879033728,
+0.1725095950221101,
+0.28568663152395746,
+0.29207562466359516
+],
+"l2": null,
+"fused": [
+0.24972814879033728,
+0.1725095950221101,
+0.28568663152395746,
+0.29207562466359516
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 79,
+"student_key": "s05f",
+"question_id": "q05",
+"p1_torch_raw": [
+0.2230125218629837,
+0.15028217434883118,
+0.29032713174819946,
+0.33637818694114685
+],
+"p1_onnx_int8_raw": [
+0.22488360106945038,
+0.150571808218956,
+0.29012495279312134,
+0.3344196379184723
+],
+"p1_calibrated": [
+0.22344299185133237,
+0.1513133173604344,
+0.2899347382279104,
+0.33530895256032284
+],
+"l2": {
+"cat3": [
+0.22010912536184393,
+0.12476349650482235,
+0.6551273781333338
+],
+"top_class": "False_Neither:NA",
+"prob": 0.6551273781333338
+},
+"fused": [
+0.08768916821751696,
+0.05938221122816809,
+0.39551560450893875,
+0.4574130160453763
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 80,
+"student_key": "s05f",
+"question_id": "q06",
+"p1_torch_raw": [
+0.22017474472522736,
+0.13082608580589294,
+0.3249538838863373,
+0.3240453004837036
+],
+"p1_onnx_int8_raw": [
+0.21993860602378845,
+0.13069859147071838,
+0.3257150650024414,
+0.32364773750305176
+],
+"p1_calibrated": [
+0.22067646897485513,
+0.13197594870232482,
+0.3241213023496514,
+0.32322627997316866
+],
+"l2": null,
+"fused": [
+0.22067646897485513,
+0.13197594870232482,
+0.3241213023496514,
+0.32322627997316866
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 81,
+"student_key": "s05f",
+"question_id": "q07",
+"p1_torch_raw": [
+0.20987248420715332,
+0.15917488932609558,
+0.3003062307834625,
+0.3306463956832886
+],
+"p1_onnx_int8_raw": [
+0.20972175896167755,
+0.15905359387397766,
+0.3010251820087433,
+0.3301995098590851
+],
+"p1_calibrated": [
+0.2104303474216594,
+0.16014782342690326,
+0.29976557598174364,
+0.3296562531696937
+],
+"l2": null,
+"fused": [
+0.2104303474216594,
+0.16014782342690326,
+0.29976557598174364,
+0.3296562531696937
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 82,
+"student_key": "s05f",
+"question_id": "q08",
+"p1_torch_raw": [
+0.1313721388578415,
+0.17413339018821716,
+0.2503686547279358,
+0.44412580132484436
+],
+"p1_onnx_int8_raw": [
+0.13185429573059082,
+0.17419220507144928,
+0.2506963312625885,
+0.44325724244117737
+],
+"p1_calibrated": [
+0.132603699685776,
+0.1751508549906768,
+0.25069675343733866,
+0.44154869188620854
+],
+"l2": null,
+"fused": [
+0.132603699685776,
+0.1751508549906768,
+0.25069675343733866,
+0.44154869188620854
+],
+"prediction_set": [
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 83,
+"student_key": "s05f",
+"question_id": "q09",
+"p1_torch_raw": [
+0.13101552426815033,
+0.16639110445976257,
+0.27989819645881653,
+0.4226951003074646
+],
+"p1_onnx_int8_raw": [
+0.13130316138267517,
+0.1667991578578949,
+0.28031212091445923,
+0.4215855598449707
+],
+"p1_calibrated": [
+0.1322371277457423,
+0.1674440136483765,
+0.2798531553443925,
+0.42046570326148874
+],
+"l2": {
+"cat3": [
+0.3240511432239283,
+0.5161676602527763,
+0.1597811965232955
+],
+"top_class": "False_Misconception:Denominator-only_change",
+"prob": 0.45902315387496606
+},
+"fused": [
+0.0763138039454153,
+0.09663163324270763,
+0.3304977814043649,
+0.49655678140751225
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": false
+},
+{
+"answer_index": 84,
+"student_key": "s05f",
+"question_id": "q10",
+"p1_torch_raw": [
+0.1356401890516281,
+0.13667568564414978,
+0.2868773639202118,
+0.44080671668052673
+],
+"p1_onnx_int8_raw": [
+0.1362360268831253,
+0.1364143043756485,
+0.28866076469421387,
+0.43868884444236755
+],
+"p1_calibrated": [
+0.13688422561369445,
+0.13791616674680712,
+0.28682372539062484,
+0.4383758822488735
+],
+"l2": null,
+"fused": [
+0.13688422561369445,
+0.13791616674680712,
+0.28682372539062484,
+0.4383758822488735
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 85,
+"student_key": "s05f",
+"question_id": "q11",
+"p1_torch_raw": [
+0.26223841309547424,
+0.1482468545436859,
+0.29309216141700745,
+0.2964226305484772
+],
+"p1_onnx_int8_raw": [
+0.2629149854183197,
+0.14758029580116272,
+0.2939627468585968,
+0.2955419719219208
+],
+"p1_calibrated": [
+0.2621862654822719,
+0.1492726297772603,
+0.292628751766764,
+0.2959123529737038
+],
+"l2": {
+"cat3": [
+0.9966500320395819,
+6.213730105601271e-06,
+0.0033437542303125798
+],
+"top_class": "True_Correct:NA",
+"prob": 0.9966500320395819
+},
+"fused": [
+0.6342199051155725,
+0.361085554651555,
+0.0023341741764496392,
+0.002360366056422891
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 86,
+"student_key": "s05f",
+"question_id": "q12",
+"p1_torch_raw": [
+0.18633097410202026,
+0.16819797456264496,
+0.27177029848098755,
+0.3737007677555084
+],
+"p1_onnx_int8_raw": [
+0.1866903156042099,
+0.16847623884677887,
+0.27151593565940857,
+0.37331750988960266
+],
+"p1_calibrated": [
+0.1871317679492205,
+0.1691360880366928,
+0.27165998683922454,
+0.37207215717486214
+],
+"l2": null,
+"fused": [
+0.1871317679492205,
+0.1691360880366928,
+0.27165998683922454,
+0.37207215717486214
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 87,
+"student_key": "s05f",
+"question_id": "q13",
+"p1_torch_raw": [
+0.23807671666145325,
+0.12154247611761093,
+0.3629181981086731,
+0.2774626612663269
+],
+"p1_onnx_int8_raw": [
+0.23835542798042297,
+0.12154708057641983,
+0.3635237216949463,
+0.2765737771987915
+],
+"p1_calibrated": [
+0.23841172932323762,
+0.12273560553721818,
+0.36152817027932793,
+0.2773244948602162
+],
+"l2": null,
+"fused": [
+0.23841172932323762,
+0.12273560553721818,
+0.36152817027932793,
+0.2773244948602162
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 88,
+"student_key": "s05f",
+"question_id": "q14",
+"p1_torch_raw": [
+0.18108198046684265,
+0.13011106848716736,
+0.34373965859413147,
+0.3450673222541809
+],
+"p1_onnx_int8_raw": [
+0.18031278252601624,
+0.1299465000629425,
+0.3442774713039398,
+0.34546321630477905
+],
+"p1_calibrated": [
+0.1819827397230579,
+0.131297002494067,
+0.3427065295988538,
+0.3440137281840213
+],
+"l2": null,
+"fused": [
+0.1819827397230579,
+0.131297002494067,
+0.3427065295988538,
+0.3440137281840213
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 89,
+"student_key": "s05f",
+"question_id": "q15",
+"p1_torch_raw": [
+0.2689177095890045,
+0.15229801833629608,
+0.31004518270492554,
+0.26873910427093506
+],
+"p1_onnx_int8_raw": [
+0.2692907750606537,
+0.1517997533082962,
+0.3107396960258484,
+0.2681697905063629
+],
+"p1_calibrated": [
+0.268773960993718,
+0.15329688860251778,
+0.30933144731690865,
+0.2685977030868556
+],
+"l2": null,
+"fused": [
+0.268773960993718,
+0.15329688860251778,
+0.30933144731690865,
+0.2685977030868556
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 90,
+"student_key": "s06a",
+"question_id": "q01",
+"p1_torch_raw": [
+0.37343353033065796,
+0.2500322461128235,
+0.16820856928825378,
+0.20832565426826477
+],
+"p1_onnx_int8_raw": [
+0.37528321146965027,
+0.2504153847694397,
+0.1675131916999817,
+0.20678825676441193
+],
+"p1_calibrated": [
+0.3717808157346408,
+0.2501708160375239,
+0.169133616290321,
+0.20891475193751413
+],
+"l2": null,
+"fused": [
+0.37178081573464083,
+0.25017081603752395,
+0.16913361629032103,
+0.2089147519375142
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": true
+},
+{
+"answer_index": 91,
+"student_key": "s06a",
+"question_id": "q02",
+"p1_torch_raw": [
+0.396084725856781,
+0.3046504855155945,
+0.11481782048940659,
+0.18444699048995972
+],
+"p1_onnx_int8_raw": [
+0.3960627019405365,
+0.30521106719970703,
+0.11464492231607437,
+0.18408134579658508
+],
+"p1_calibrated": [
+0.39429462403943755,
+0.30426529574154687,
+0.11607294722945787,
+0.18536713298955781
+],
+"l2": {
+"cat3": [
+0.48807871003105624,
+8.883229035947697e-05,
+0.5118324576785843
+],
+"top_class": "True_Neither:NA",
+"prob": 0.5118324576785843
+},
+"fused": [
+0.3908814506954706,
+0.30163145258568536,
+0.11840142002766788,
+0.18908567669117604
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"TIDAK_PAHAM"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": true
+},
+{
+"answer_index": 92,
+"student_key": "s06a",
+"question_id": "q03",
+"p1_torch_raw": [
+0.3096844255924225,
+0.1788729429244995,
+0.27112963795661926,
+0.24031297862529755
+],
+"p1_onnx_int8_raw": [
+0.31064939498901367,
+0.17877958714962006,
+0.2708330452442169,
+0.23973801732063293
+],
+"p1_calibrated": [
+0.3089327044544952,
+0.1796611069028217,
+0.2709191324455901,
+0.240487056197093
+],
+"l2": {
+"cat3": [
+0.04842178595018841,
+0.04433340788073903,
+0.9072448061690727
+],
+"top_class": "False_Neither:NA",
+"prob": 0.9072448061690727
+},
+"fused": [
+0.029853863063698284,
+0.017361638978366355,
+0.5047407624836612,
+0.4480437354742741
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 93,
+"student_key": "s06a",
+"question_id": "q04",
+"p1_torch_raw": [
+0.27119579911231995,
+0.15054920315742493,
+0.2866947650909424,
+0.29156026244163513
+],
+"p1_onnx_int8_raw": [
+0.2710638642311096,
+0.1503823697566986,
+0.28694337606430054,
+0.29161033034324646
+],
+"p1_calibrated": [
+0.27102082328879673,
+0.15155748820600035,
+0.28631181377934917,
+0.29110987472585387
+],
+"l2": null,
+"fused": [
+0.27102082328879673,
+0.15155748820600035,
+0.28631181377934917,
+0.29110987472585387
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 94,
+"student_key": "s06a",
+"question_id": "q05",
+"p1_torch_raw": [
+0.20747852325439453,
+0.14905992150306702,
+0.30995675921440125,
+0.3335047960281372
+],
+"p1_onnx_int8_raw": [
+0.20746710896492004,
+0.14905989170074463,
+0.31047120690345764,
+0.3330017924308777
+],
+"p1_calibrated": [
+0.20808035244599785,
+0.1501084280466879,
+0.3093077338999617,
+0.3325034856073525
+],
+"l2": {
+"cat3": [
+0.9933998996916183,
+3.348295067449421e-06,
+0.006596752013314375
+],
+"top_class": "True_Correct:NA",
+"prob": 0.9933998996916183
+},
+"fused": [
+0.5742173489250307,
+0.41423835836034845,
+0.00556353474434158,
+0.005980757970279175
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 95,
+"student_key": "s06a",
+"question_id": "q06",
+"p1_torch_raw": [
+0.2851540446281433,
+0.16839230060577393,
+0.2612081468105316,
+0.28524550795555115
+],
+"p1_onnx_int8_raw": [
+0.2849913537502289,
+0.1677434742450714,
+0.26174256205558777,
+0.28552260994911194
+],
+"p1_calibrated": [
+0.28475797742315484,
+0.16926375118496909,
+0.26113008802495113,
+0.2848481833669249
+],
+"l2": null,
+"fused": [
+0.28475797742315484,
+0.16926375118496909,
+0.26113008802495113,
+0.2848481833669249
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 96,
+"student_key": "s06a",
+"question_id": "q07",
+"p1_torch_raw": [
+0.25217053294181824,
+0.18830017745494843,
+0.25389713048934937,
+0.3056321442127228
+],
+"p1_onnx_int8_raw": [
+0.25291672348976135,
+0.18846938014030457,
+0.2541995644569397,
+0.3044143319129944
+],
+"p1_calibrated": [
+0.25218726860511737,
+0.18899801554989548,
+0.25389243708819614,
+0.3049222787567911
+],
+"l2": null,
+"fused": [
+0.25218726860511737,
+0.18899801554989548,
+0.25389243708819614,
+0.3049222787567911
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 97,
+"student_key": "s06a",
+"question_id": "q08",
+"p1_torch_raw": [
+0.1956353485584259,
+0.1740686595439911,
+0.28666093945503235,
+0.34363502264022827
+],
+"p1_onnx_int8_raw": [
+0.19555164873600006,
+0.17405053973197937,
+0.28610581159591675,
+0.3442919850349426
+],
+"p1_calibrated": [
+0.19632351217340047,
+0.17493491306229159,
+0.2863055499166692,
+0.3424360248476388
+],
+"l2": null,
+"fused": [
+0.19632351217340047,
+0.17493491306229159,
+0.2863055499166692,
+0.3424360248476388
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 98,
+"student_key": "s06a",
+"question_id": "q09",
+"p1_torch_raw": [
+0.21387939155101776,
+0.16165819764137268,
+0.2884121537208557,
+0.33605027198791504
+],
+"p1_onnx_int8_raw": [
+0.213272362947464,
+0.1612372100353241,
+0.2892416715621948,
+0.3362487256526947
+],
+"p1_calibrated": [
+0.2143918019493545,
+0.1626106739745523,
+0.28803004140173705,
+0.3349674826743561
+],
+"l2": {
+"cat3": [
+0.9997024465994832,
+8.664049639056056e-06,
+0.00028888935087793827
+],
+"top_class": "True_Correct:NA",
+"prob": 0.9997024465994832
+},
+"fused": [
+0.568400514516234,
+0.4311171878428507,
+0.00022298035563916678,
+0.0002593172852761806
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 99,
+"student_key": "s06a",
+"question_id": "q10",
+"p1_torch_raw": [
+0.16313371062278748,
+0.13666965067386627,
+0.34026899933815,
+0.35992762446403503
+],
+"p1_onnx_int8_raw": [
+0.16305497288703918,
+0.13623370230197906,
+0.34090715646743774,
+0.3598041832447052
+],
+"p1_calibrated": [
+0.16417149913542367,
+0.1378422028292873,
+0.3393166595845775,
+0.35866963845071154
+],
+"l2": null,
+"fused": [
+0.16417149913542367,
+0.1378422028292873,
+0.3393166595845775,
+0.35866963845071154
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 100,
+"student_key": "s06a",
+"question_id": "q11",
+"p1_torch_raw": [
+0.21257802844047546,
+0.1426900178194046,
+0.3287915587425232,
+0.3159404397010803
+],
+"p1_onnx_int8_raw": [
+0.2132491171360016,
+0.14261901378631592,
+0.3299717903137207,
+0.3141601085662842
+],
+"p1_calibrated": [
+0.21313702238254084,
+0.14377634417918841,
+0.32787277094367434,
+0.3152138624945965
+],
+"l2": {
+"cat3": [
+0.9889344670129238,
+1.02364402917088e-05,
+0.011055296546784617
+],
+"top_class": "True_Correct:NA",
+"prob": 0.9889344670129238
+},
+"fused": [
+0.5855852159227353,
+0.39501960105101036,
+0.009888484803017121,
+0.009506698223237381
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 101,
+"student_key": "s06a",
+"question_id": "q12",
+"p1_torch_raw": [
+0.2250170260667801,
+0.14471502602100372,
+0.30530086159706116,
+0.32496705651283264
+],
+"p1_onnx_int8_raw": [
+0.225110724568367,
+0.14397341012954712,
+0.30624818801879883,
+0.32466763257980347
+],
+"p1_calibrated": [
+0.22543227247763659,
+0.14578026273085046,
+0.30470566628921775,
+0.3240817985022951
+],
+"l2": null,
+"fused": [
+0.2254322724776366,
+0.14578026273085049,
+0.3047056662892178,
+0.3240817985022952
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "TIDAK_PAHAM",
+"defer": true
+},
+{
+"answer_index": 102,
+"student_key": "s06a",
+"question_id": "q13",
+"p1_torch_raw": [
+0.23600201308727264,
+0.1252519190311432,
+0.333169162273407,
+0.305576890707016
+],
+"p1_onnx_int8_raw": [
+0.23717275261878967,
+0.12465733289718628,
+0.3337453305721283,
+0.30442458391189575
+],
+"p1_calibrated": [
+0.23633653107738,
+0.12642169562986674,
+0.33221355884635434,
+0.30502821444639894
+],
+"l2": null,
+"fused": [
+0.23633653107738,
+0.12642169562986674,
+0.33221355884635434,
+0.30502821444639894
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 103,
+"student_key": "s06a",
+"question_id": "q14",
+"p1_torch_raw": [
+0.2268945425748825,
+0.12172438204288483,
+0.35057199001312256,
+0.3008090853691101
+],
+"p1_onnx_int8_raw": [
+0.2263152152299881,
+0.12195408344268799,
+0.3508918285369873,
+0.3008389174938202
+],
+"p1_calibrated": [
+0.2273489543996137,
+0.12291653692238054,
+0.3493782932381183,
+0.3003562154398874
+],
+"l2": null,
+"fused": [
+0.2273489543996137,
+0.12291653692238054,
+0.3493782932381183,
+0.3003562154398874
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 104,
+"student_key": "s06a",
+"question_id": "q15",
+"p1_torch_raw": [
+0.17930328845977783,
+0.12527522444725037,
+0.3538684844970703,
+0.3415530323982239
+],
+"p1_onnx_int8_raw": [
+0.17937476933002472,
+0.1255030781030655,
+0.35412415862083435,
+0.34099799394607544
+],
+"p1_calibrated": [
+0.1802308382998662,
+0.12648613612210086,
+0.3527039698725392,
+0.3405790557054936
+],
+"l2": null,
+"fused": [
+0.18023083829986622,
+0.12648613612210088,
+0.35270396987253927,
+0.3405790557054937
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 105,
+"student_key": "s07b",
+"question_id": "q01",
+"p1_torch_raw": [
+0.32620441913604736,
+0.0905243307352066,
+0.3845484256744385,
+0.19872280955314636
+],
+"p1_onnx_int8_raw": [
+0.32712310552597046,
+0.09052886813879013,
+0.38417184352874756,
+0.19817617535591125
+],
+"p1_calibrated": [
+0.32558660940626466,
+0.09180506143353136,
+0.38303539827516103,
+0.19957293088504294
+],
+"l2": null,
+"fused": [
+0.32558660940626466,
+0.09180506143353136,
+0.38303539827516103,
+0.19957293088504294
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 106,
+"student_key": "s07b",
+"question_id": "q02",
+"p1_torch_raw": [
+0.25540488958358765,
+0.14146821200847626,
+0.33244115114212036,
+0.27068576216697693
+],
+"p1_onnx_int8_raw": [
+0.25660014152526855,
+0.14091280102729797,
+0.3325609862804413,
+0.2699260711669922
+],
+"p1_calibrated": [
+0.25546630426691225,
+0.14254584508696316,
+0.3314326127118369,
+0.27055523793428754
+],
+"l2": {
+"cat3": [
+0.051079194158978505,
+0.47708561716226133,
+0.47183518867876023
+],
+"top_class": "False_Misconception:Mult",
+"prob": 0.4728927521514522
+},
+"fused": [
+0.02246961538931712,
+0.012537662544735395,
+0.5312898902842391,
+0.4337028317817082
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 107,
+"student_key": "s07b",
+"question_id": "q03",
+"p1_torch_raw": [
+0.22195711731910706,
+0.11835086345672607,
+0.3724517822265625,
+0.28724026679992676
+],
+"p1_onnx_int8_raw": [
+0.22210510075092316,
+0.11804696172475815,
+0.3730805814266205,
+0.2867673337459564
+],
+"p1_calibrated": [
+0.2224867717872103,
+0.11956480624386924,
+0.37094459955093007,
+0.2870038224179904
+],
+"l2": {
+"cat3": [
+0.04949598203153959,
+0.08150082340950955,
+0.8690031945589508
+],
+"top_class": "False_Neither:NA",
+"prob": 0.8690031945589508
+},
+"fused": [
+0.01746698977078136,
+0.00938679289034106,
+0.5486498969250877,
+0.42449632041378993
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 108,
+"student_key": "s07b",
+"question_id": "q04",
+"p1_torch_raw": [
+0.24711203575134277,
+0.1376541703939438,
+0.3554539680480957,
+0.25977978110313416
+],
+"p1_onnx_int8_raw": [
+0.24750621616840363,
+0.13733164966106415,
+0.35577887296676636,
+0.2593832015991211
+],
+"p1_calibrated": [
+0.24729992674901904,
+0.13876503474600113,
+0.3541193292535757,
+0.259815709251404
+],
+"l2": null,
+"fused": [
+0.2472999267490191,
+0.13876503474600116,
+0.35411932925357575,
+0.25981570925140407
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 109,
+"student_key": "s07b",
+"question_id": "q05",
+"p1_torch_raw": [
+0.22020237147808075,
+0.12480232864618301,
+0.3628445863723755,
+0.29215073585510254
+],
+"p1_onnx_int8_raw": [
+0.22142180800437927,
+0.12476903200149536,
+0.3638893663883209,
+0.28991979360580444
+],
+"p1_calibrated": [
+0.2207294778223857,
+0.12598772112636122,
+0.3614607579826705,
+0.29182204306858256
+],
+"l2": {
+"cat3": [
+0.09954116893663778,
+0.5554729579498471,
+0.3449858731135151
+],
+"top_class": "False_Misconception:Adding_terms",
+"prob": 0.5459721418212622
+},
+"fused": [
+0.035923974495562276,
+0.020504645438156346,
+0.5220771551014006,
+0.4214942249648807
+],
+"prediction_set": [
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 110,
+"student_key": "s07b",
+"question_id": "q06",
+"p1_torch_raw": [
+0.298863023519516,
+0.06005945801734924,
+0.45525091886520386,
+0.18582651019096375
+],
+"p1_onnx_int8_raw": [
+0.29945915937423706,
+0.060514140874147415,
+0.45394331216812134,
+0.18608340620994568
+],
+"p1_calibrated": [
+0.29888235185577855,
+0.061274171802403965,
+0.45290334613172123,
+0.18694013021009628
+],
+"l2": null,
+"fused": [
+0.29888235185577855,
+0.061274171802403965,
+0.45290334613172123,
+0.18694013021009628
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 111,
+"student_key": "s07b",
+"question_id": "q07",
+"p1_torch_raw": [
+0.2066265046596527,
+0.08509165793657303,
+0.4386920928955078,
+0.26958972215652466
+],
+"p1_onnx_int8_raw": [
+0.20667946338653564,
+0.08441145718097687,
+0.4407444894313812,
+0.2681645452976227
+],
+"p1_calibrated": [
+0.2074636770180434,
+0.08638441004241697,
+0.43636399801170767,
+0.26978791492783194
+],
+"l2": null,
+"fused": [
+0.2074636770180434,
+0.08638441004241697,
+0.43636399801170767,
+0.26978791492783194
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 112,
+"student_key": "s07b",
+"question_id": "q08",
+"p1_torch_raw": [
+0.24941281974315643,
+0.05949380248785019,
+0.5101059079170227,
+0.18098750710487366
+],
+"p1_onnx_int8_raw": [
+0.2498106211423874,
+0.05928175523877144,
+0.5103601813316345,
+0.18054744601249695
+],
+"p1_calibrated": [
+0.25009463240479424,
+0.060729453978280105,
+0.5069683323019324,
+0.1822075813149932
+],
+"l2": null,
+"fused": [
+0.25009463240479424,
+0.060729453978280105,
+0.5069683323019324,
+0.1822075813149932
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 113,
+"student_key": "s07b",
+"question_id": "q09",
+"p1_torch_raw": [
+0.3417826294898987,
+0.08362407982349396,
+0.4096555709838867,
+0.16493771970272064
+],
+"p1_onnx_int8_raw": [
+0.3415089547634125,
+0.08349694311618805,
+0.41041040420532227,
+0.16458368301391602
+],
+"p1_calibrated": [
+0.3410810898928411,
+0.08492662232929403,
+0.4078946515689185,
+0.16609763620894644
+],
+"l2": {
+"cat3": [
+0.9998322833606664,
+1.0283304977989045e-05,
+0.00015743333435561588
+],
+"top_class": "True_Correct:NA",
+"prob": 0.9998322833606664
+},
+"fused": [
+0.8004678523494673,
+0.19931046603780406,
+0.00015753302981349782,
+6.414858291524926e-05
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"LUCKY_GUESS"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 114,
+"student_key": "s07b",
+"question_id": "q10",
+"p1_torch_raw": [
+0.2612873613834381,
+0.10793940722942352,
+0.3945327401161194,
+0.2362404763698578
+],
+"p1_onnx_int8_raw": [
+0.2620519995689392,
+0.10805170238018036,
+0.3944132626056671,
+0.2354830801486969
+],
+"p1_calibrated": [
+0.26142520072388725,
+0.10919042895541221,
+0.3927228093239528,
+0.2366615609967477
+],
+"l2": null,
+"fused": [
+0.26142520072388725,
+0.10919042895541221,
+0.3927228093239528,
+0.2366615609967477
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 115,
+"student_key": "s07b",
+"question_id": "q11",
+"p1_torch_raw": [
+0.37035512924194336,
+0.047991570085287094,
+0.4643514156341553,
+0.11730189621448517
+],
+"p1_onnx_int8_raw": [
+0.3704269528388977,
+0.04806583374738693,
+0.4643988609313965,
+0.11710833013057709
+],
+"p1_calibrated": [
+0.36975597555348877,
+0.04914734118659293,
+0.4622977990380022,
+0.11879888422191608
+],
+"l2": {
+"cat3": [
+0.9981415177530295,
+1.4048671431096387e-05,
+0.001844433575539284
+],
+"top_class": "True_Correct:NA",
+"prob": 0.9981415177530295
+},
+"fused": [
+0.8804452117582672,
+0.11702729388919901,
+0.002010775676265078,
+0.0005167186762687217
+],
+"prediction_set": [
+"PAHAM_KONSEP"
+],
+"quadrant": "PAHAM_KONSEP",
+"defer": false
+},
+{
+"answer_index": 116,
+"student_key": "s07b",
+"question_id": "q12",
+"p1_torch_raw": [
+0.2901313006877899,
+0.04665572568774223,
+0.5179571509361267,
+0.14525580406188965
+],
+"p1_onnx_int8_raw": [
+0.2897798717021942,
+0.04663584381341934,
+0.5195653438568115,
+0.14401891827583313
+],
+"p1_calibrated": [
+0.29053582015651513,
+0.047794952814278806,
+0.5149538005880798,
+0.14671542644112623
+],
+"l2": null,
+"fused": [
+0.29053582015651513,
+0.047794952814278806,
+0.5149538005880798,
+0.14671542644112623
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI"
+],
+"quadrant": "MISKONSEPSI",
+"defer": false
+},
+{
+"answer_index": 117,
+"student_key": "s07b",
+"question_id": "q13",
+"p1_torch_raw": [
+0.2835138142108917,
+0.10844318568706512,
+0.3812377154827118,
+0.22680525481700897
+],
+"p1_onnx_int8_raw": [
+0.28492459654808044,
+0.10826806724071503,
+0.381427526473999,
+0.2253798246383667
+],
+"p1_calibrated": [
+0.2833628580705855,
+0.10968880802963124,
+0.37963371257233947,
+0.22731462132744382
+],
+"l2": null,
+"fused": [
+0.2833628580705855,
+0.10968880802963124,
+0.37963371257233947,
+0.22731462132744382
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 118,
+"student_key": "s07b",
+"question_id": "q14",
+"p1_torch_raw": [
+0.34933170676231384,
+0.06195416301488876,
+0.4412742257118225,
+0.1474398970603943
+],
+"p1_onnx_int8_raw": [
+0.3481903374195099,
+0.06206819415092468,
+0.4419688284397125,
+0.1477726250886917
+],
+"p1_calibrated": [
+0.3487537902156484,
+0.06319671153315931,
+0.4392657509544966,
+0.1487837472966956
+],
+"l2": null,
+"fused": [
+0.34875379021564845,
+0.06319671153315932,
+0.43926575095449666,
+0.14878374729669563
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+},
+{
+"answer_index": 119,
+"student_key": "s07b",
+"question_id": "q15",
+"p1_torch_raw": [
+0.23265691101551056,
+0.12211664766073227,
+0.34849971532821655,
+0.29672670364379883
+],
+"p1_onnx_int8_raw": [
+0.2330920696258545,
+0.12226800620555878,
+0.34854620695114136,
+0.2960936725139618
+],
+"p1_calibrated": [
+0.23304390099059613,
+0.12330440017330743,
+0.347329341942011,
+0.2963223568940854
+],
+"l2": null,
+"fused": [
+0.23304390099059613,
+0.12330440017330743,
+0.347329341942011,
+0.2963223568940854
+],
+"prediction_set": [
+"PAHAM_KONSEP",
+"MISKONSEPSI",
+"TIDAK_PAHAM"
+],
+"quadrant": "MISKONSEPSI",
+"defer": true
+}
+]
+}

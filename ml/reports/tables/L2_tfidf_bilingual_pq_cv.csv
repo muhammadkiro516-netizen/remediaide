@@ -1,0 +1,5 @@
+model,input,macro_f1_cat3_mean_folds,min_fold,max_fold,n_folds,label
+bilingual,EN,0.42153982751184965,0.38181148447386826,0.4552790703912933,5,"pasca-segel, CV (D-29b); fold_question"
+bilingual,ID,0.43373425689052675,0.40929696046449954,0.4725335582241866,5,"pasca-segel, CV (D-29b); fold_question"
+en_only,EN,0.44377448842086764,0.42366665338304726,0.4557750173015946,5,"pasca-segel, CV (D-29b); fold_question"
+en_only,ID,0.3518248371048708,0.2898557365168125,0.42272582800395453,5,"pasca-segel, CV (D-29b); fold_question"

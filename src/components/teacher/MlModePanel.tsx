@@ -190,12 +190,13 @@ async function downloadLkpd(sessionId: string, misconception: string) {
 export default function MlModePanel({ sessionId }: { sessionId: string }) {
   const [view, setView] = useState<MlView | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [priority, setPriority] = useState(false);
   useEffect(() => {
-    fetch(`/api/sessions/${sessionId}/ml`)
+    fetch(`/api/sessions/${sessionId}/ml${priority ? '?priority=1' : ''}`)
       .then((r) => r.json())
       .then((j) => (j.success ? setView(j.data as MlView) : setError(j.error?.message ?? 'Gagal memuat Mode AI.')))
       .catch(() => setError('Gagal memuat Mode AI.'));
-  }, [sessionId]);
+  }, [sessionId, priority]);
 
   if (error) {
     return (
@@ -218,7 +219,32 @@ export default function MlModePanel({ sessionId }: { sessionId: string }) {
   }
   return (
     <div className="space-y-6">
-      <p className="text-xs text-gray-500">Model {view.modelVersion}. Keputusan akhir tetap di tangan guru.</p>
+      <div className="space-y-1 text-xs text-gray-500">
+        <p>Model <span data-testid="ml-model-version">{view.modelVersion}</span>. Keputusan akhir tetap di tangan guru.</p>
+        {view.edge ? (
+          <p data-testid="ml-edge-note">
+            Dihitung langsung oleh aplikasi tanpa server GPU (jalur edge): Lapis 1 CO-KT (ONNX), Lapis 2 pembaca alasan
+            TF-IDF dwibahasa, Lapis 3 himpunan conformal dan antrean guru. Alasan SHAP hanya ada di model server penuh.
+          </p>
+        ) : (
+          <p data-testid="ml-server-note">
+            Hasil ini dihitung sekali oleh model server penuh (CO-KT + mDeBERTa) lalu disimpan. Sesi baru memakai model edge
+            yang berjalan langsung di aplikasi.
+          </p>
+        )}
+      </div>
+      <label className="flex items-start gap-2 rounded-md border border-violet-200 bg-violet-50 px-3 py-2 text-sm text-violet-900">
+        <input type="checkbox" className="mt-1" checked={priority} onChange={(e) => setPriority(e.target.checked)}
+               aria-label="Utamakan menangkap miskonsepsi" />
+        <span>
+          <strong>Utamakan menangkap miskonsepsi</strong>{' '}
+          <span className="text-xs">(opsi pasca-segel, divalidasi di CV, belum diuji di test)</span>
+          <span className="block text-xs">
+            Di validasi silang, lebih banyak miskonsepsi tertangkap (61,2% vs 44,3%), dengan harga sedikit lebih banyak salah
+            kelompok (36,2% vs 35,1%).
+          </span>
+        </span>
+      </label>
       <section aria-label="Perlu dicek guru">
         <h2 className="mb-2 text-lg font-semibold text-gray-900">Perlu dicek guru ({view.queue.length})</h2>
         {view.queue.length === 0 ? (

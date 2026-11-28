@@ -1,0 +1,8 @@
+{
+  "l1_temperature": 1.0125947523113925,
+  "l1_lac_qhat": 0.8371441506753501,
+  "l1_doubt_threshold": 0.525368172682699,
+  "mastery_prior": 0.4952155850105684,
+  "priority_w_m": 1.5,
+  "_source": "ml/models/l3_conformal_v1.json (D-21, no refit); priority_w_m = owner-chosen point on the D-26 CV trade-off curve (ml/reports/tables/E8_misconception_priority_grid_cv.csv), D-32/D-32b"
+}

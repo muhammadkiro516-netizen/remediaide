@@ -56,9 +56,9 @@ const serwist = new Serwist({
         ],
       }),
     },
-    // RemediAide 2.0 on-device Mode AI (T68): ONNX models + WASM runtime, CacheFirst so they work offline
+    // RemediAide 2.0 on-device Mode AI (T68): ONNX models (teacher-only route, D-29) + WASM runtime, CacheFirst so they work offline
     {
-      matcher: /^\/(models\/.*\.(onnx|json)|ort\/.*)$/,
+      matcher: /^\/(api\/ml\/models\/.*\.onnx|ort\/.*)$/,
       handler: new CacheFirst({
         cacheName: "ml-models",
         plugins: [new ExpirationPlugin({ maxAgeSeconds: 30 * 24 * 60 * 60, maxEntries: 10 })],
