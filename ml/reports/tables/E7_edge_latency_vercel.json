@@ -30,5 +30,24 @@
  ],
  "hangat_p50_s": 0.72,
  "hangat_p95_s": 0.8,
- "dingin_s": 3.2
+ "dingin_s": 3.2,
+ "produksi": {
+  "kelas": "2 siswa x 15 soal, sesi baru akun guru tes, https://remediaide.vercel.app",
+  "dingin_ms": 3409,
+  "hangat_n": 9,
+  "hangat_p50_ms": 511,
+  "hangat_p95_ms": 570,
+  "semua_ms": [
+   3409,
+   470,
+   610,
+   511,
+   512,
+   511,
+   429,
+   489,
+   511,
+   424
+  ]
+ }
 }

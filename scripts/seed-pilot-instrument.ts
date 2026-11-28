@@ -10,6 +10,7 @@
  * Every question gets mapQuestionId; the 5 key questions get requireExplanation = true (D-25). tauMin = ceil(words/2.5) s
  * on the Indonesian text (same rule as v1).
  */
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PrismaClient } from '@prisma/client';
@@ -32,7 +33,8 @@ async function main() {
   });
   const nDummy = Number(process.env.PILOT_DUMMY_STUDENTS ?? 0);
   for (let i = 1; i <= nDummy; i++) {
-    const label = `UJI-${slug.slice(0, 6)}-${String(i).padStart(2, '0')}`;
+    // unique per class (was per teacher: a second class of the same teacher reused the first class's students)
+    const label = `UJI-${createHash('sha1').update(cls.id).digest('hex').slice(0, 6)}-${String(i).padStart(2, '0')}`;
     await prisma.student.upsert({ where: { anonymousLabel: label }, update: {},
       create: { schoolId: teacher.schoolId, classId: cls.id, anonymousLabel: label } });
   }
