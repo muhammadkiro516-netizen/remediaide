@@ -1,0 +1,54 @@
+{
+ "session": "demo-session-hasil",
+ "model": "rmd2-cokt5+l2-mdeberta",
+ "responses": 480,
+ "letterOnlyAnswerTexts": 0,
+ "mlRows": 512,
+ "deferredStudents": 10,
+ "reasonsWithIntendedMisconception": 170,
+ "namedAsIntended": 31,
+ "namedTotal": 49,
+ "precisionNamed": 0.633,
+ "topNamed": [
+  [
+   "Langkah belum tuntas: hanya menghitung pecahan satuan",
+   11
+  ],
+  [
+   "Menganggap y sebagai angka yang hilang, bukan variabel",
+   8
+  ],
+  [
+   "Menganggap bilangan bulat lebih besar daripada bilangan desimal",
+   8
+  ],
+  [
+   "Menghitung suku ke-(n+1), bukan suku ke-(n+2)",
+   6
+  ],
+  [
+   "Membalik penalaran proporsi: mengalikan, padahal seharusnya membagi (berbanding terbalik)",
+   4
+  ],
+  [
+   "Membalik bilangan bulat pengali (5 menjadi 1/5)",
+   3
+  ],
+  [
+   "Mengabaikan tanda negatif lalu menambahkannya kembali di akhir",
+   3
+  ],
+  [
+   "Menganggap informasinya tidak cukup untuk menyelesaikan soal",
+   1
+  ]
+ ],
+ "label": "Hitung ulang hasil ML kelas demo juri (D-34), 28 Nov 2026, layanan ML penuh lokal; bukan evaluasi (alasan demo berasal dari MAP-ID)",
+ "sebelum_perbaikan_namedAsIntended": 19,
+ "skrip": "scripts/recompute-demo-class.ts",
+ "probe_top1_sesuai_asal_226_alasan": {
+  "teks_demo_disunting": 0.239,
+  "teks_MAP_ID_mesin": 0.442,
+  "bug_huruf_opsi": 0.155
+ }
+}

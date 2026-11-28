@@ -21,8 +21,8 @@ dengan formulir. **Jangan menempel password di dokumen ini.**
 
 **Repositori (source code):** https://github.com/muhammadkiro516-netizen/remediaide
 
-**Rilis penyisihan (zip kode):** https://github.com/muhammadkiro516-netizen/remediaide/releases/tag/v1.1-cac-penyisihan
-(versi sebelumnya v1.0-cac-penyisihan tetap ada)
+**Rilis penyisihan (zip kode):** https://github.com/muhammadkiro516-netizen/remediaide/releases/tag/v1.1.1-cac-penyisihan
+(versi sebelumnya v1.0 dan v1.1 tetap ada)
 
 **Dataset:**
 - Eedi NeurIPS 2020 (CC BY-NC-ND 4.0): tidak dibagikan ulang sesuai lisensi; skrip unduh + sha256 di `ml/data/`.

@@ -234,12 +234,13 @@ Test Eedi **tidak** dibuka lagi. Semua keputusan baru dikunci di `docs/cac/DECIS
 | E2 Colab | bagian 1 menit: L2 dwibahasa + L3 pada satu alasan Indonesia | `ml/notebooks/00_demo_cepat.ipynb` |
 
 **Bug yang ditemukan dan diperbaiki:** (1) `buildMlPayload` hanya membaca opsi berformat array, sehingga untuk soal pilot
-dan kelas demo teks jawaban yang dikirim ke L2 berupa huruf opsi; kini kedua format terbaca (kelas demo lama tidak dihitung
-ulang). (2) Temperature L2 dwibahasa sempat menabrak batas karena baris dev dengan label di luar kandidat; diperbaiki
-sebelum ekspor. (3) Penghapusan `public/models` sempat membuat CI notebook merah; notebook kini mengambil berkas L1 dari
-riwayat git yang dipatok (keputusan pemilik untuk membiarkan riwayat).
+dan kelas demo teks jawaban yang dikirim ke L2 berupa huruf opsi; kini kedua format terbaca (kelas demo dihitung ulang, D-34). (2) Temperature L2 dwibahasa sempat menabrak batas karena baris dev dengan label di luar kandidat; diperbaiki
+sebelum ekspor. (3) Penghapusan `public/models` sempat membuat CI notebook merah; notebook kini membaca keluaran Lapis 1 tersimpan (D-34).
 
-**Risiko yang tersisa (v6):** bobot LightGBM lama tetap ada di riwayat git dan dipakai notebook Colab; penanda "benar tapi
+**Perbaikan v6.1 (D-34):** kelas demo juri dihitung ulang setelah perbaikan teks opsi (nama miskonsepsi yang sesuai asal
+alasannya 19 → 31 dari 170); notebook Colab kini memakai keluaran Lapis 1 tersimpan, bukan bobot.
+
+**Risiko yang tersisa (v6):** bobot LightGBM lama tetap ada di riwayat git (tidak lagi dipakai notebook); penanda "benar tapi
 nalar keliru" dan alasan SHAP tidak ada di jalur edge; ID soal web tidak dikenali CO-KT (salah kelompok 0,416 vs 0,369 di
 jendela kalibrasi); password juri harus dirotasi pemilik (berkas password hilang dari laptop).
 
