@@ -16,7 +16,7 @@ vi.mock('@/lib/db/client', () => ({
 
 import type { MlPayload, MlResult } from '../client';
 import { edgeConfigured } from '../edge-models';
-import { runMlDiagnosis, selectMlPath } from '../pipeline';
+import { optionList, runMlDiagnosis, selectMlPath } from '../pipeline';
 
 const probs = { PAHAM_KONSEP: 0.2, LUCKY_GUESS: 0.1, MISKONSEPSI: 0.4, TIDAK_PAHAM: 0.3 };
 
@@ -110,5 +110,13 @@ describe('private model store (D-29c)', () => {
     const bad = { ...env, EDGE_MODEL_KEY: randomBytes(32).toString('hex') } as unknown as NodeJS.ProcessEnv;
     await expect(privateModelBytes('unit_test_model2.onnx', bad, f as unknown as typeof fetch)).rejects.toThrow();
     for (const n of ['unit_test_model', 'unit_test_model2']) rmSync(`/tmp/rmd2-${n}.onnx`, { force: true });
+  });
+});
+
+describe('optionList', () => {
+  it('reads both stored option formats', () => {
+    expect(optionList([{ key: 'A', text: '6,2' }])).toEqual([{ key: 'A', text: '6,2' }]);
+    expect(optionList({ A: '1/3', B: '3/6' })).toEqual([{ key: 'A', text: '1/3' }, { key: 'B', text: '3/6' }]);
+    expect(optionList(null)).toEqual([]);
   });
 });

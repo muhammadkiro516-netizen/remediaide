@@ -28,6 +28,13 @@ async function runEdge(payload: MlPayload): Promise<MlResult | null> {
   return edgeDiagnose(payload, await loadEdgeModels());
 }
 
+/** renderedOptions is stored either as [{ key, text }] or as { A: text, B: text } (pilot instrument, demo seed). */
+export function optionList(raw: unknown): { key?: string; text?: string }[] {
+  if (Array.isArray(raw)) return raw as { key?: string; text?: string }[];
+  if (raw && typeof raw === 'object') return Object.entries(raw as Record<string, unknown>).map(([key, text]) => ({ key, text: String(text) }));
+  return [];
+}
+
 export async function buildMlPayload(sessionId: string, salt: string): Promise<{ payload: MlPayload; keyToStudent: Map<string, string> } | null> {
   const responses = await prisma.response.findMany({
     where: { sessionPinId: sessionId },
@@ -66,7 +73,7 @@ export async function buildMlPayload(sessionId: string, salt: string): Promise<{
     }
     const key = studentKey(r.studentId, salt);
     keyToStudent.set(key, r.studentId);
-    const opts = Array.isArray(v.renderedOptions) ? (v.renderedOptions as { key?: string; text?: string }[]) : [];
+    const opts = optionList(v.renderedOptions);
     out.push({
       student_key: key,
       question_id: v.questionId,

@@ -6,13 +6,21 @@
  *   PLAYWRIGHT_BASE_URL=... E2E_PIN=... E2E_SESSION_ID=... E2E_TEACHER_EMAIL=... E2E_TEACHER_PASSWORD=... \
  *   E2E_STUDENTS=3 npx playwright test -c playwright.ml.config.ts edge-ml
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+
+// Functional check only: realistic Indonesian reasons per key question from MAP-ID (these texts are in the training data,
+// so this proves the wiring end to end, not accuracy).
+const KEY: Record<string, { option: string; reason: string; expected_misconception: string }> =
+  JSON.parse(readFileSync(join(__dirname, 'fixtures/edge_reasons.json'), 'utf8')).items;
 
 const PIN = process.env.E2E_PIN ?? '';
 const SESSION = process.env.E2E_SESSION_ID ?? '';
 const EMAIL = process.env.E2E_TEACHER_EMAIL ?? '';
 const PASSWORD = process.env.E2E_TEACHER_PASSWORD ?? '';
 const N_STUDENTS = Number(process.env.E2E_STUDENTS ?? 3);
+const OFFSET = Number(process.env.E2E_STUDENT_OFFSET ?? 0); // skip students who already answered
 const WAIT_MS = Number(process.env.E2E_READ_MS ?? 7000); // stay above tau_min so answers are not "rapid guesses"
 const REASONS = [
   'karena penyebutnya lebih besar jadi pecahannya juga lebih besar',
@@ -30,10 +38,12 @@ async function answerAll(page: Page, s: number) {
     await page.getByRole('group', { name: 'Pilihan jawaban' }).or(page.locator('fieldset[aria-label="Pilihan jawaban"]')).waitFor({ timeout: 30_000 });
     const opts = page.locator('input[name="quizAnswer"]');
     const n = await opts.count();
-    await opts.nth((s + q) % n).check({ force: true });
+    const key = KEY[String(q + 1)];
+    const pick = key && s % 2 === 0 ? opts.and(page.locator(`[value="${key.option}"]`)) : opts.nth((s + q) % n);
+    await pick.locator('xpath=..').click();
     await page.getByRole('button', { name: new RegExp(`^Nilai ${(s * 2 + q) % 6}:`) }).click();
     const box = page.locator('textarea#explanation');
-    if (await box.isVisible()) await box.fill(REASONS[(s + q) % REASONS.length]);
+    if (await box.isVisible()) await box.fill(key && s % 2 === 0 ? key.reason : REASONS[(s + q) % REASONS.length]);
     await page.waitForTimeout(WAIT_MS);
     const before = page.url();
     await page.locator('div.fixed.bottom-0 button').click();
@@ -47,7 +57,7 @@ async function answerAll(page: Page, s: number) {
 test('students answer the pilot items with Indonesian reasons', async ({ browser }) => {
   test.skip(!PIN, 'E2E_PIN not set');
   test.setTimeout(N_STUDENTS * 240_000);
-  for (let s = 0; s < N_STUDENTS; s++) {
+  for (let s = OFFSET; s < OFFSET + N_STUDENTS; s++) {
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
     await page.goto('/student/join');
@@ -84,6 +94,9 @@ test('teacher sees three live layers from the edge pipeline', async ({ page }) =
   expect(ml.data.available).toBe(true);
   expect(ml.data.modelVersion).toBe('rmd2-edge-cokt5onnx+l2-tfidf-bi');
   console.log(`[edge-e2e] students ${ml.data.students.length}, queue ${ml.data.queue.length}, groups ${JSON.stringify(ml.data.groups)}`);
+  const named = ml.data.students.flatMap((s: { perQuestion: { misconceptionLabel: string | null }[] }) =>
+    s.perQuestion.map((q) => q.misconceptionLabel).filter(Boolean));
+  console.log(`[edge-e2e] named misconceptions: ${JSON.stringify(named)}`);
   const sets = ml.data.students.flatMap((s: { perQuestion: { predictionSet: string[] }[] }) => s.perQuestion.map((q) => q.predictionSet.length));
   console.log(`[edge-e2e] conformal set sizes: ${JSON.stringify(sets)}`);
   await page.goto(`/dashboard/sessions/${SESSION}/results`);
