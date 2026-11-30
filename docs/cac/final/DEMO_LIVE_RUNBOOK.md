@@ -1,4 +1,9 @@
-# Runbook demo live 3 menit (babak final, 30 Nov 2026)
+# Runbook demo live 3 menit (babak final, 2–3 Des 2026)
+
+## Pagi hari tampil
+- Buat sesi baru di akun guru tes, catat PIN-nya, lalu klik "Generate Kelompok Remedial" sekali supaya model sudah dimuat.
+- Cek login akun juri dan PIN `826730` dari HP.
+- Hotspot HP sebagai cadangan Wi-Fi; video dan PDF deck tersimpan offline di desktop dan flashdisk.
 
 ## Sebelum masuk ruangan (H-30 menit)
 - Laptop dicas penuh, mode pesawat untuk notifikasi pribadi (Wi-Fi tetap nyala), Do Not Disturb aktif, semua tab lain ditutup.
@@ -9,7 +14,7 @@
   4. HP kedua: https://remediaide.vercel.app/student/join dengan PIN sesi baru (buat sesi baru di akun guru tes pagi itu)
 - Panaskan server: klik "Generate Kelompok Remedial" sekali di tab 3 (panggilan pertama ±3 detik karena model dimuat;
   berikutnya ±0,5 detik).
-- Siapkan cadangan offline di desktop: `RemediAide_CAC2026_FINAL.mp4`, screenshot `_screenshots_deck/`, dan notebook
+- Siapkan cadangan offline di desktop: `Unpunch_RemediAide-2.0_VideoDemo.mp4`, screenshot `_screenshots_deck/`, dan notebook
   Colab yang sudah dijalankan (simpan output sebagai PDF).
 
 ## Urutan 3 menit
@@ -24,7 +29,7 @@
 ## Kalau ada yang gagal
 | Masalah | Tindakan |
 | --- | --- |
-| Internet mati | Putar `RemediAide_CAC2026_FINAL.mp4` dari desktop (2:55), lalu tunjukkan screenshot untuk tanya jawab |
+| Internet mati | Pindah ke hotspot HP; kalau tetap gagal, putar `Unpunch_RemediAide-2.0_VideoDemo.mp4` dari desktop (3:13), lalu tunjukkan screenshot untuk tanya jawab |
 | Vercel lambat (> 5 detik) | Pakai tab kelas demo yang hasilnya sudah tersimpan; jelaskan bahwa panggilan pertama memuat model |
 | Jalur edge gagal | Aplikasi otomatis kembali ke aturan v1 (dirancang begitu); tunjukkan kelas demo dan video |
 | Login juri gagal | Pakai akun guru tes; password ada di `~/Desktop/RAHASIA_password_*.txt` (jangan ditampilkan di layar) |

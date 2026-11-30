@@ -1,4 +1,4 @@
-# Tanya jawab final: 15 pertanyaan tersulit
+# Tanya jawab final: 27 pertanyaan tersulit
 
 Setiap jawaban 2–3 kalimat dengan berkas sumbernya. Angka test berasal dari data uji yang dibuka satu kali
 (`ml/reports/TEST_OPENED.json`); angka berlabel CV dihitung setelah segel.
@@ -68,11 +68,64 @@ Lapis 1. Aturan waktu baca minimum dari v1 tetap menandai jawaban yang terlalu c
 cepat yang lebih canggih baru diuji dengan simulasi dan menunggu data pilot.
 
 **14. Kalau internet sekolah lemah, apakah aplikasi tetap jalan?**
-Siswa hanya mengirim jawaban singkat; perhitungan dilakukan di server saat guru membuat kelompok. Jawaban siswa disimpan
-lokal di HP lalu dikirim ulang saat koneksi kembali (service worker). Kalau model gagal dimuat, aplikasi kembali ke aturan
-v1, jadi guru selalu mendapat hasil.
+Siswa hanya mengirim jawaban singkat. Progres kuis disimpan di browser (sessionStorage), dan kalau pengiriman gagal
+aplikasi mencoba ulang otomatis dengan jeda yang makin panjang (`src/app/student/quiz/[sessionId]/page.tsx`). Perhitungan
+dilakukan di server saat guru membuat kelompok; kalau model gagal dimuat, aplikasi kembali ke aturan v1, jadi guru
+selalu mendapat hasil. Mode offline penuh belum ada.
 
 **15. Apa yang akan kalian kerjakan berikutnya?**
 Pilot dengan dua guru di SMA mitra untuk mendapatkan label guru, lalu menguji kesepakatan model–guru (E9). Setelah itu
 melatih ulang pembaca alasan pada tulisan asli siswa Indonesia. Kode, data MAP-ID, dan notebook sudah terbuka untuk
 dicoba siapa saja.
+
+## Tambahan untuk final (30 Nov)
+
+**16. Kenapa tidak pakai ChatGPT atau LLM saja?**
+Data jawaban siswa tidak perlu keluar dari sekolah, biayanya Rp0 per diagnosis, hasilnya keluar dalam setengah detik, dan
+himpunan conformal kami mencapai cakupan 0,900 di data uji, sesuai target 90%. LLM tidak memberi angka ragu yang
+terkalibrasi, dan biayanya naik per siswa.
+
+**17. Apa barunya dibanding knowledge tracing yang sudah ada (DKT, SAKT)?**
+Model-model itu memprediksi benar atau salah berikutnya. CO-KT memakai keyakinan siswa dan opsi yang dipilih sebagai
+input, memprediksi kondisi remedial, dan dipasangkan dengan pembaca alasan serta lapis ragu. Kebaruannya ada di
+gabungan ketiganya untuk keputusan guru.
+
+**18. Ini proyek lomba lain yang didaur ulang?**
+Aplikasi v1 dengan aturan CRI kami buat sebelumnya, dan panitia sudah mengizinkan konsepnya dipakai. Semua komponen ML
+dibuat baru untuk lomba ini, dan riwayat git mencatat tanggalnya. Aturan v1 justru menjadi pembanding yang kami kalahkan.
+
+**19. Bagaimana kalau siswa asal mengisi keyakinan?**
+Kalau keyakinan dihapus dari input, macro-F1 turun 0,158, jadi keyakinan tetap informatif walaupun tidak sempurna. Model
+membaca pola keyakinan sepanjang riwayat, bukan satu angka.
+
+**20. Ada kebocoran data antara latih dan uji?**
+Pembagian per siswa: 773 siswa uji tidak pernah muncul di data latih. Validasi silang juga dikelompokkan per siswa
+(GroupKFold), dan label diambil dari percobaan sesudahnya, bukan sebelumnya.
+
+**21. Kenapa transformer, kalau LightGBM hampir sama (36,2% vs 34,7%)?**
+Selisihnya 1,5 poin, dan CO-KT dipilih dari validasi silang sebelum test dibuka (D-18). LightGBM tetap dipakai untuk
+alasan SHAP dan sebagai cadangan. Kami tidak mengklaim transformer jauh lebih unggul.
+
+**22. Apakah selisihnya signifikan?**
+Selang kepercayaan 95% (bootstrap per siswa) untuk selisih dengan aturan v1 adalah −10,9 sampai −9,7 poin, tidak menyentuh
+nol. Terhadap regresi logistik terkuat, 4,8 sampai 5,9 poin.
+
+**23. Kenapa ukurannya "salah kelompok", bukan akurasi?**
+Keputusan guru adalah memasukkan siswa ke kelompok remedial yang mana. Salah kelompok langsung menghitung berapa siswa
+yang masuk kelompok keliru.
+
+**24. Bisa dipakai untuk mata pelajaran lain?**
+Lapis 1 dan 3 hanya butuh soal pilihan ganda, keyakinan, dan riwayat. Lapis 2 butuh contoh alasan berlabel per mata
+pelajaran. Bukti kami saat ini baru dari matematika.
+
+**25. Soal buatan guru belum pernah dilihat model. Apa yang terjadi?**
+Salah kelompok di jendela kalibrasi naik dari 0,369 ke 0,416, masih lebih baik dari aturan v1. Rencananya kalibrasi ulang
+per sekolah dari koreksi guru.
+
+**26. Bagaimana guru bisa percaya keputusan model?**
+Guru melihat keputusan aturan v1 di samping keputusan AI, ada alasan per siswa, kasus ragu tidak diputuskan model, dan
+guru selalu bisa mengubah label. Studi penilaian guru (D-35) mengukur seberapa sering guru setuju dengan model.
+
+**27. Siapa yang membayar kalau dipakai banyak sekolah?**
+Tidak ada server ML; yang dibayar hanya hosting aplikasi web dan database. Angka per bulan diambil dari tagihan Vercel dan
+Neon (isi sebelum final: Rp…/bulan).
