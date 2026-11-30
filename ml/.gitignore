@@ -28,6 +28,7 @@ models/l2_*/
 models/l2_tfidf_v1.joblib
 models/l1_onnx_v1/
 models/l1_cokt_onnx_v1/
+models/coldstart_v1/
 models/*.onnx
 models/l2_tfidf_bi_v1.json.gz
 models/l2_tfidf_bi_parity.json
