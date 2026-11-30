@@ -302,6 +302,30 @@ kesalahan −0,241 (p = 0,016); flag `low_quality` (persentil ke-10) menangkap 1
 Sinyalnya lemah: berguna sebagai penyaring kasar, tidak menggantikan QA manual. Kolom ini ada di MAP-ID versi 2 (HF tag
 `v2`, Kaggle versi baru).
 
+### Putaran 30 Nov — pasca-segel, CV (D-36, D-37; test tidak dibuka lagi)
+
+**Koreksi guru (D-36).** Aturan dan skrip siap (`scripts/teacher_correction_recal.py`); belum ada data guru asli, jadi
+belum ada angka. Uji kode hanya memakai data sintetis di `runs/` dan tidak dilaporkan.
+
+**Cold-start soal buatan guru (D-37): gagal ambang, tidak dipasang di web** (`tables/E12_coldstart.csv`,
+`tables/E12_coldstart.json`, `figures/E12_coldstart.png`). 787 siswa kalibrasi, 1.540 jendela, 60.442 posisi berlabel;
+GroupKFold(5) per soal (948 soal, 57 subjek). Varian S dan E mereproduksi angka `onnx_parity_cokt.csv`.
+
+| Varian (salah kelompok, makin kecil makin baik) | Salah kelompok [CI 95%] | Selisih vs web sekarang [CI 95%] | Macro-F1 |
+| --- | --- | --- | --- |
+| Web sekarang (q = kc = 0) | 0,416 [0,393; 0,436] | — | 0,427 |
+| Subjek benar + soal tetangga (**varian utama D-37**) | 0,412 [0,391; 0,430] | −0,0044 [−0,0086; +0,0005] | 0,430 |
+| Subjek salah + soal tetangga (uji bahaya) | 0,434 [0,411; 0,453] | +0,018 [+0,013; +0,022] | 0,411 |
+| Subjek benar saja (ablasi) | 0,393 [0,372; 0,411] | −0,023 [−0,027; −0,019] | 0,444 |
+| ID soal Eedi (acuan atas) | 0,369 [0,350; 0,386] | −0,047 [−0,053; −0,042] | 0,467 |
+
+Kedua syarat D-37 gagal: varian utama turun kurang dari 1 poin dan CI-nya melewati 0; subjek yang salah menaikkan salah
+kelompok, sehingga manfaatnya bergantung pada pemetaan teks → subjek yang belum bisa diukur (Eedi tidak punya teks soal).
+Ablasi "subjek benar saja" justru lebih baik daripada varian utama, tetapi bukan varian yang dikunci, dan uji bahayanya
+tetap gagal; kami tidak menggantinya setelah melihat hasil. Langkah berikutnya: kunci ulang varian "subjek saja" dan ukur
+ketepatan pemetaan subjek pada soal guru berlabel (pilot) sebelum dipasang. Batasan: bobot jaringan lain pernah melihat
+soal-soal ini saat dilatih; yang disimulasikan hanya hilangnya identitas soal.
+
 ### Pembingkaian Lapis 2: kenapa TF-IDF menang di bahasa Inggris (CV MAP)
 `scripts/story_evidence.py --only l2gap`; sumber `tables/L2_split_gap_cv.csv`, `tables/L2_overlap_cv.csv`.
 

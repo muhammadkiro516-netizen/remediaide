@@ -119,8 +119,12 @@ Lapis 1 dan 3 hanya butuh soal pilihan ganda, keyakinan, dan riwayat. Lapis 2 bu
 pelajaran. Bukti kami saat ini baru dari matematika.
 
 **25. Soal buatan guru belum pernah dilihat model. Apa yang terjadi?**
-Salah kelompok di jendela kalibrasi naik dari 0,369 ke 0,416, masih lebih baik dari aturan v1. Rencananya kalibrasi ulang
-per sekolah dari koreksi guru.
+Salah kelompok di jendela kalibrasi naik dari 0,369 ke 0,416, masih lebih baik dari aturan v1. Kami sudah mencoba
+menebak subjek soal baru lalu memakai soal tetangga dari subjek itu (D-37, dikunci sebelum dihitung). Hasilnya 0,412,
+belum lolos ambang turun 1 poin, dan kalau subjeknya salah tebak justru 0,434. Jadi fitur itu tidak kami pasang dan kami
+laporkan sebagai hasil negatif (`E12_coldstart.json`). Yang menjanjikan adalah memberi subjek saja (0,393), tetapi itu
+harus dikunci ulang dan diuji dengan soal guru yang subjeknya diberi label. Sementara itu, koreksi guru (D-36) yang
+menyesuaikan ambang tunda.
 
 **26. Bagaimana guru bisa percaya keputusan model?**
 Guru melihat keputusan aturan v1 di samping keputusan AI, ada alasan per siswa, kasus ragu tidak diputuskan model, dan
