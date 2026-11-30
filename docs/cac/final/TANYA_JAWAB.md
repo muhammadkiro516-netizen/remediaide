@@ -1,4 +1,4 @@
-# Tanya jawab final: 27 pertanyaan tersulit
+# Tanya jawab final: 28 pertanyaan tersulit
 
 Setiap jawaban 2–3 kalimat dengan berkas sumbernya. Angka test berasal dari data uji yang dibuka satu kali
 (`ml/reports/TEST_OPENED.json`); angka berlabel CV dihitung setelah segel.
@@ -129,3 +129,10 @@ guru selalu bisa mengubah label. Studi penilaian guru (D-35) mengukur seberapa s
 **27. Siapa yang membayar kalau dipakai banyak sekolah?**
 Tidak ada server ML; yang dibayar hanya hosting aplikasi web dan database. Angka per bulan diambil dari tagihan Vercel dan
 Neon (isi sebelum final: Rp…/bulan).
+
+**28. Bagaimana kalau model salah?**
+Guru bisa mengoreksi labelnya langsung di Mode AI ("Koreksi label" per siswa per soal, dengan catatan singkat). Koreksi
+dicatat bersama keluaran model saat itu, tanpa data pribadi tambahan. Koreksi itu dipakai ulang dengan aturan D-36 yang
+kami kunci sebelum ada data: setelah minimal 30 koreksi, ambang tunda dan bobot Miskonsepsi digeser ke arah penilaian guru,
+lalu efeknya dicek di validasi silang. Di bawah 30 koreksi kami hanya melaporkan seberapa sering guru setuju, tanpa
+mengubah model. Model inti tidak dilatih ulang diam-diam; setiap perubahan parameter lewat entri DECISIONS baru.

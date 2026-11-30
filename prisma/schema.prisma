@@ -34,17 +34,18 @@ model School {
 }
 
 model Teacher {
-  id           String        @id @default(uuid())
-  schoolId     String        @map("school_id")
-  email        String        @unique
+  id           String              @id @default(uuid())
+  schoolId     String              @map("school_id")
+  email        String              @unique
   name         String
-  passwordHash String        @map("password_hash")
-  role         TeacherRole   @default(TEACHER)
-  createdAt    DateTime      @default(now()) @map("created_at")
-  school       School        @relation(fields: [schoolId], references: [id])
+  passwordHash String              @map("password_hash")
+  role         TeacherRole         @default(TEACHER)
+  createdAt    DateTime            @default(now()) @map("created_at")
+  school       School              @relation(fields: [schoolId], references: [id])
   classes      Class[]
   tests        Test[]
   autoWipeLogs AutoWipeLog[]
+  corrections  TeacherCorrection[]
 
   @@map("teachers")
 }
@@ -66,16 +67,17 @@ model Class {
 }
 
 model Student {
-  id             String             @id @default(uuid())
-  classId        String             @map("class_id")
-  schoolId       String             @map("school_id")
-  anonymousLabel String             @unique @map("anonymous_label")
-  createdAt      DateTime           @default(now()) @map("created_at")
-  class          Class              @relation(fields: [classId], references: [id])
-  school         School             @relation(fields: [schoolId], references: [id])
+  id             String              @id @default(uuid())
+  classId        String              @map("class_id")
+  schoolId       String              @map("school_id")
+  anonymousLabel String              @unique @map("anonymous_label")
+  createdAt      DateTime            @default(now()) @map("created_at")
+  class          Class               @relation(fields: [classId], references: [id])
+  school         School              @relation(fields: [schoolId], references: [id])
   responses      Response[]
   diagnoses      ConceptDiagnosis[]
   mlDiagnoses    MlDiagnosis[]
+  corrections    TeacherCorrection[]
 
   @@map("students")
 }
@@ -137,24 +139,25 @@ model ItemVariant {
 }
 
 model SessionPin {
-  id                 String             @id @default(uuid())
-  testId             String             @map("test_id")
-  schoolId           String             @map("school_id")
-  pinCode            String             @unique @map("pin_code")
-  state              SessionState       @default(LOCKED)
-  startedAt          DateTime?          @map("started_at")
-  closedAt           DateTime?          @map("closed_at")
-  pinFallbackEnabled Boolean            @default(false) @map("pin_fallback_enabled")
+  id                 String              @id @default(uuid())
+  testId             String              @map("test_id")
+  schoolId           String              @map("school_id")
+  pinCode            String              @unique @map("pin_code")
+  state              SessionState        @default(LOCKED)
+  startedAt          DateTime?           @map("started_at")
+  closedAt           DateTime?           @map("closed_at")
+  pinFallbackEnabled Boolean             @default(false) @map("pin_fallback_enabled")
   // research export allowed only when true (parent consent collected; UU PDP Pasal 25)
-  researchConsent    Boolean            @default(false) @map("research_consent")
-  createdAt          DateTime           @default(now()) @map("created_at")
-  test               Test               @relation(fields: [testId], references: [id])
+  researchConsent    Boolean             @default(false) @map("research_consent")
+  createdAt          DateTime            @default(now()) @map("created_at")
+  test               Test                @relation(fields: [testId], references: [id])
   responses          Response[]
   diagnoses          ConceptDiagnosis[]
   remedialGroups     RemedialGroup[]
   autoWipeLog        AutoWipeLog?
   exitTicketTokens   ExitTicketToken[]
   mlDiagnoses        MlDiagnosis[]
+  corrections        TeacherCorrection[]
 
   @@map("session_pins")
 }
@@ -369,4 +372,29 @@ model MlFeedback {
   diagnosis     MlDiagnosis @relation(fields: [mlDiagnosisId], references: [id])
 
   @@map("ml_feedback")
+}
+
+// D-36: teacher corrections of the AI label per student per question (human-in-the-loop feedback for Layer 3).
+// No extra personal data: ids only, the model output at correction time, and an optional short note.
+model TeacherCorrection {
+  id           String     @id @default(uuid())
+  schoolId     String     @map("school_id")
+  sessionPinId String     @map("session_pin_id")
+  teacherId    String     @map("teacher_id")
+  studentId    String     @map("student_id")
+  kcId         String     @map("kc_id") // app question id (the KC unit shown in Mode AI)
+  modelLabel   String     @map("model_label")
+  teacherLabel String     @map("teacher_label")
+  modelConf    Float      @map("model_conf") // max calibrated class probability at correction time
+  modelProbs   Json?      @map("model_probs") // class probabilities, so w_M can be re-estimated (D-36)
+  deferred     Boolean    @default(false)
+  note         String?
+  createdAt    DateTime   @default(now()) @map("created_at")
+  session      SessionPin @relation(fields: [sessionPinId], references: [id], onDelete: Cascade)
+  teacher      Teacher    @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  student      Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionPinId, studentId, kcId, teacherId])
+  @@index([schoolId])
+  @@map("teacher_corrections")
 }
