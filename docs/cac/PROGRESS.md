@@ -4,13 +4,16 @@ Perbarui setelah setiap task. Entri terbaru di paling atas. Format:
 `### YYYY-MM-DD HH:MM — Txx <judul> — [selesai|berjalan|terblokir]`, lalu isi: yang dikerjakan, file output,
 angka kunci (dengan path sumbernya), masalah, dan langkah berikutnya.
 
-## Final (30 Nov, branch final-v2; freeze Selasa 1 Des 21:00)
-- D-36 koreksi guru: selesai (web di balik flag, preview saja; skrip recal + tes). Belum ada data guru asli.
-  Menunggu izin pemilik untuk migrasi `teacher_corrections` di DB Neon (kemungkinan dipakai juga oleh produksi).
-- D-37 cold-start: GAGAL ambang → tidak dipasang (E12_coldstart.json). Hasil negatif di RESULTS/README/Q&A no. 25.
-- Screenshot (scripts/screenshots/capture.ts): 01 dan 03 dari produksi, 09/09b dari server lokal. 02, 04–08 terblokir:
-  DEMO_TEACHER_EMAIL/PASSWORD tidak terbaca dari .env.local; sesi coba siswa di produksi "waktu habis".
-- Selasa 18:00: jalankan guru_study_analyze.py + teacher_correction_recal.py --d35-responses setelah CSV diterima.
+## Final (selesai 1 Des 2026; main + tag v2.0-final)
+- D-36 koreksi guru: web di balik flag `NEXT_PUBLIC_FF_TEACHER_CORRECTION` (hanya Preview final-v2; mati di produksi);
+  tabel `teacher_corrections` dibuat di DB produksi dan cabang preview (scripts/ops/final-db-ops.mjs, sekali jalan;
+  rollback: prisma/migrations/20261130000000_teacher_corrections/down.sql). Belum ada data guru asli.
+- D-37 cold-start: GAGAL ambang → tidak dipasang (E12_coldstart.json); hasil negatif di RESULTS/README/Q&A no. 25.
+- Bug produksi diperbaiki: sesi coba siswa (PIN 826730) kedaluwarsa sejak 20 Nov → ACTIVE tanpa batas waktu.
+- Screenshot deck: ~/Desktop/FINAL_CAC/screenshots (01, 03 produksi; 02, 04–09 lokal dengan data demo yang sama).
+- Catatan: DB Preview Vercel = cabang Neon per deployment (bukan DB produksi).
+- Sisa: CSV jawaban guru (D-35) belum diterima. Setelah diterima: `python scripts/guru_study_analyze.py --responses <csv>`
+  dan `python scripts/teacher_correction_recal.py --d35-responses <csv>`, lalu commit hasil E10/E11 ke main.
 
 ## Status ringkas
 - Fase aktif: P0
