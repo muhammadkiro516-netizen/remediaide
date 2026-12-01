@@ -1,7 +1,7 @@
 # Run from ml/. Targets marked (Txx) are implemented by Claude Code in that task.
 PY ?= .venv/bin/python
 
-.PHONY: setup env test lint all fix-libomp data-raw kaggle-outputs data l1 l2 l3 final evidence check-repro
+.PHONY: setup env test lint all fix-libomp data-raw kaggle-outputs data l1 l2 l3 final evidence check-repro guru-final
 
 setup:            ## create venv + install (T01)
 	python3.12 -m venv .venv || python3.11 -m venv .venv || python3 -m venv .venv
@@ -106,6 +106,9 @@ evidence:         ## judge-facing evidence (CV + copies of existing test numbers
 	$(PY) scripts/export_kaggle_evidence.py
 
 all: data l1 l2 l3 final evidence  ## full pipeline from raw data -> reports; then `make check-repro`
+
+guru-final:       ## D-35/D-36 teacher data, one command: make guru-final CSV=<form.csv> [DRY=--dry-run]
+	bash scripts/guru_final.sh $(CSV) $(DRY)
 
 check-repro:      ## compare regenerated reports/tables with the committed versions (07 §6: +-0.005)
 	$(PY) scripts/check_repro.py

@@ -238,6 +238,7 @@ def main():
     g.add_argument("--synthetic", type=int, metavar="N")
     ap.add_argument("--d35-key", type=Path, default=PROCESSED / "guru_study" / "key.csv")
     ap.add_argument("--n-boot", type=int, default=1000)
+    ap.add_argument("--out", type=Path, help="write tables+figure here instead of reports/ (dry run)")
     a = ap.parse_args()
     set_seed()
     cv = cv_frame()
@@ -249,7 +250,8 @@ def main():
     else:
         c = from_csv(a.corrections) if a.corrections else from_d35(a.d35_responses, a.d35_key, cv)
         src = f"koreksi guru: {a.corrections or a.d35_responses.name}"
-        out_t, out_f = TABLES, FIGURES
+        out_t, out_f = (a.out, a.out) if a.out else (TABLES, FIGURES)
+        out_t.mkdir(parents=True, exist_ok=True)
     c = c[c.teacher_label.isin(QUAD) & c.model_label.isin(QUAD)].reset_index(drop=True)
     desc = describe(c)
     rule = derive(c, cv["tau0"])

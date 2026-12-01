@@ -2,7 +2,8 @@
 
 ## Pagi hari tampil
 - Buat sesi baru di akun guru tes, catat PIN-nya, lalu klik "Generate Kelompok Remedial" sekali supaya model sudah dimuat.
-- Cek login akun juri dan PIN `826730` dari HP.
+- Cek login akun juri dan PIN `826730` dari HP. Sesi coba PIN ini sejak 1 Des tidak punya batas waktu (sebelumnya kedaluwarsa
+  20 Nov); kalau muncul "Waktu sesi telah habis", pakai PIN sesi baru dari akun guru tes.
 - Hotspot HP sebagai cadangan Wi-Fi; video dan PDF deck tersimpan offline di desktop dan flashdisk.
 
 ## Sebelum masuk ruangan (H-30 menit)
@@ -14,7 +15,7 @@
   4. HP kedua: https://remediaide.vercel.app/student/join dengan PIN sesi baru (buat sesi baru di akun guru tes pagi itu)
 - Panaskan server: klik "Generate Kelompok Remedial" sekali di tab 3 (panggilan pertama ±3 detik karena model dimuat;
   berikutnya ±0,5 detik).
-- Siapkan cadangan offline di desktop: `Unpunch_RemediAide-2.0_VideoDemo.mp4`, screenshot `_screenshots_deck/`, dan notebook
+- Siapkan cadangan offline di desktop: `Unpunch_RemediAide-2.0_VideoDemo.mp4`, screenshot `~/Desktop/FINAL_CAC/screenshots/` (01–09), dan notebook
   Colab yang sudah dijalankan (simpan output sebagai PDF).
 
 ## Urutan 3 menit
@@ -34,6 +35,8 @@
 | Jalur edge gagal | Aplikasi otomatis kembali ke aturan v1 (dirancang begitu); tunjukkan kelas demo dan video |
 | Login juri gagal | Pakai akun guru tes; password ada di `~/Desktop/RAHASIA_password_*.txt` (jangan ditampilkan di layar) |
 | HP tidak bisa membuka web | Jalankan alur siswa di jendela Chrome dengan ukuran HP (DevTools → 390×844) |
+| Juri bertanya "kalau model salah?" | Tunjukkan screenshot `09_koreksi_guru` / `09b` (fitur koreksi guru, D-36; hanya di preview, mati di produksi) dan Q&A no. 28 |
+| Mode AI menampilkan error layanan | Tunjukkan screenshot `08_fallback_v1_kalau_model_gagal`: hasil aturan v1 tetap dipakai, L1 bisa dihitung di perangkat |
 
 ## Akun
 - Juri (hanya-baca): `juri@remediaide.id`, password di formulir submisi.
