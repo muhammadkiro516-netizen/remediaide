@@ -66,7 +66,13 @@ async function login(page: Page, base: string) {
   await page.locator('#email').fill(EMAIL);
   await page.locator('#password').fill(PASSWORD);
   await page.locator('form button[type="submit"]').click();
-  await page.waitForURL('**/dashboard**', { timeout: 30_000 });
+  try {
+    await page.waitForURL('**/dashboard**', { timeout: 30_000 });
+  } catch {
+    const msg = await page.locator('[role="alert"], .text-red-600, .text-red-700').allInnerTexts().catch(() => []);
+    if (process.env.SHOT_DEBUG) { await blur(page); await page.screenshot({ path: process.env.SHOT_DEBUG }); }
+    throw new Error(`login gagal: ${scrub(msg.join(' | ').slice(0, 200)) || 'tanpa pesan'} (url ${new URL(page.url()).pathname})`);
+  }
 }
 
 async function openModeAi(page: Page, base: string) {
