@@ -1,7 +1,8 @@
 /**
  * One-off DB operations for the final (1 Dec 2026), run INSIDE a Vercel Preview build because DATABASE_URL is a
- * Vercel secret that cannot be pulled locally (Preview and Production share the same Neon DB).
- * No-op unless FINAL_DB_OPS=1 and VERCEL_ENV=preview. Prints counts only, never connection strings.
+ * Vercel secret that cannot be pulled locally. Note: the Neon integration gives every Preview deployment its own Neon
+ * branch, so a Preview run only changes that branch; the production DB needs one Production run (done at the v2.0 merge).
+ * No-op unless FINAL_DB_OPS=1 and VERCEL_ENV is preview or production. Prints counts only, never connection strings.
  *   1. D-36 migration 20261130000000_teacher_corrections, idempotent (IF NOT EXISTS), recorded in _prisma_migrations
  *      when that table exists. Rollback: prisma/migrations/20261130000000_teacher_corrections/down.sql.
  *   2. Student try-out session demo-session-coba: ACTIVE with started_at = NULL, so the deadline check
@@ -11,7 +12,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { PrismaClient } from '@prisma/client';
 
-if (process.env.FINAL_DB_OPS !== '1' || process.env.VERCEL_ENV !== 'preview') process.exit(0);
+if (process.env.FINAL_DB_OPS !== '1' || !['preview', 'production'].includes(process.env.VERCEL_ENV ?? '')) process.exit(0);
+console.log(`[final-db-ops] lingkungan: ${process.env.VERCEL_ENV}`);
 
 const NAME = '20261130000000_teacher_corrections';
 const sqlFile = readFileSync(new URL(`../../prisma/migrations/${NAME}/migration.sql`, import.meta.url), 'utf8');
