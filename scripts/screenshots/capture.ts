@@ -106,9 +106,14 @@ async function teacherShots(browser: Browser) {
     }
     if (want('06')) {
       const per = page.getByRole('region', { name: 'Diagnosis AI per siswa' });
-      const reason = per.locator('li').first();
-      await reason.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-      await reason.evaluate((el) => { (el as HTMLElement).style.outline = '3px solid #f59e0b'; (el as HTMLElement).style.outlineOffset = '2px'; });
+      // a student the model labels Miskonsepsi, with the named misconception next to the question
+      const badge = per.getByText(/^AI: Miskonsepsi/).first();
+      await badge.evaluate((el) => {
+        el.scrollIntoView({ block: 'start' });
+        window.scrollBy(0, -110);
+        const card = el.closest('li, article, section, div.rounded-lg, div.rounded-xl, div.rounded-md, div.border') as HTMLElement | null;
+        if (card) { card.style.outline = '3px solid #f59e0b'; card.style.outlineOffset = '4px'; }
+      });
       await snap(page, '06_guru_detail_siswa_dan_alasan_model');
     }
   }
@@ -141,7 +146,10 @@ async function studentShots(browser: Browser, pin: string) {
   await page.getByRole('button', { name: /gabung|join|masuk|lanjut/i }).first().click();
   const radios = page.locator('input[name="studentId"]');
   await radios.first().waitFor({ timeout: 20_000 });
-  await page.locator('label:has(input[name="studentId"])').first().click();
+  // --student N (0-based; default last) so repeated runs do not reuse a student who already answered
+  const labels = page.locator('label:has(input[name="studentId"])');
+  const k = arg('--student');
+  await (k !== undefined ? labels.nth(Number(k)) : labels.last()).click();
   await page.locator('form button[type="submit"]').last().click();
   await page.waitForURL('**/student/quiz/**', { timeout: 30_000 });
   let first = true;
@@ -153,7 +161,7 @@ async function studentShots(browser: Browser, pin: string) {
       if (!(await opt.first().isVisible().catch(() => false))) break;
     }
     await opt.nth(i % 2).click();
-    await page.locator('[aria-label^="Nilai 4"]').first().click();
+    await page.locator(`[aria-label^="Nilai ${i % 2 ? 3 : 4}"]`).first().click();
     if (first && want('03')) {
       await page.locator('textarea').first().fill('Bagian yang diarsir ada 3 dari 8 bagian yang sama besar.').catch(() => {});
       await page.waitForTimeout(1200);
@@ -164,6 +172,7 @@ async function studentShots(browser: Browser, pin: string) {
     }
     if (!want('04')) return;
     const next = page.getByRole('button', { name: /Lanjut|Selesai/ }).last();
+    for (let t = 0; t < 40 && !(await next.isEnabled()); t++) await page.waitForTimeout(500);
     const done = /Selesai/.test((await next.textContent()) ?? '');
     await next.click();
     if (done) {
