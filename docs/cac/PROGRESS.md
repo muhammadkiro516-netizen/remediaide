@@ -4,6 +4,14 @@ Perbarui setelah setiap task. Entri terbaru di paling atas. Format:
 `### YYYY-MM-DD HH:MM — Txx <judul> — [selesai|berjalan|terblokir]`, lalu isi: yang dikerjakan, file output,
 angka kunci (dengan path sumbernya), masalah, dan langkah berikutnya.
 
+## Final (30 Nov, branch final-v2; freeze Selasa 1 Des 21:00)
+- D-36 koreksi guru: selesai (web di balik flag, preview saja; skrip recal + tes). Belum ada data guru asli.
+  Menunggu izin pemilik untuk migrasi `teacher_corrections` di DB Neon (kemungkinan dipakai juga oleh produksi).
+- D-37 cold-start: GAGAL ambang → tidak dipasang (E12_coldstart.json). Hasil negatif di RESULTS/README/Q&A no. 25.
+- Screenshot (scripts/screenshots/capture.ts): 01 dan 03 dari produksi, 09/09b dari server lokal. 02, 04–08 terblokir:
+  DEMO_TEACHER_EMAIL/PASSWORD tidak terbaca dari .env.local; sesi coba siswa di produksi "waktu habis".
+- Selasa 18:00: jalankan guru_study_analyze.py + teacher_correction_recal.py --d35-responses setelah CSV diterima.
+
 ## Status ringkas
 - Fase aktif: P0
 - Task berikutnya: T10→T12→T14→T15(Eedi)→T20→T21→T22 begitu unduhan Eedi selesai

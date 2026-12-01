@@ -172,6 +172,19 @@ kami kunci dulu di [DECISIONS](docs/cac/DECISIONS.md) (D-29 s.d. D-32). Angka ut
   [2,3; 5,1]). Arahnya sesuai, tetapi bedanya kecil. Validasi sebenarnya tetap menunggu label guru dari pilot.
   Sumber: [`D31_proxy_validity_cv.csv`](ml/reports/tables/D31_proxy_validity_cv.csv).
 
+- **Kalau model salah, guru bisa mengoreksinya, dan koreksi itu dipakai ulang (pasca-segel, D-36).** Di Mode AI ada
+  tombol "Koreksi label" per siswa per soal (saat ini hanya di versi preview, belum di produksi). Setiap koreksi disimpan
+  bersama keluaran model saat itu, lalu `teacher_correction_recal.py` memakainya untuk menggeser ambang tunda dan bobot
+  Miskonsepsi dengan aturan yang kami kunci sebelum ada data. Di bawah 30 koreksi, aturan itu hanya melaporkan seberapa
+  sering guru setuju, tanpa mengubah model. Efeknya dinilai di validasi silang, bukan di test. Data guru asli belum masuk,
+  jadi belum ada angka hasil.
+
+- **Soal buatan guru: cara menebak subjek yang kami coba belum lolos (pasca-segel, D-37).** Di web, soal baru tidak dikenal
+  model, sehingga salah kelompok di jendela kalibrasi 0,416, dibanding 0,369 dengan ID soal Eedi. Kami mencoba memberi soal
+  baru subjek dan "soal tetangga" dari subjek yang sama. Hasilnya hanya 0,412, dan kalau subjeknya salah tebak justru naik
+  ke 0,434. Ambang yang kami kunci tidak tercapai, jadi fitur ini tidak dipasang di web.
+  Sumber: `ml/reports/tables/E12_coldstart.json`.
+
 ## Kenapa angkanya bisa dipercaya
 
 Semua keputusan penting (cara membagi data, metrik, ambang) kami kunci di [`DECISIONS.md`](docs/cac/DECISIONS.md)

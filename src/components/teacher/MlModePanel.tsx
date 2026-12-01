@@ -8,6 +8,10 @@
 import React, { useEffect, useState } from 'react';
 import type { MlStudentView, MlView } from '@/lib/ml/view';
 import type { OfflineRow } from '@/lib/ml/offline';
+import { teacherCorrectionEnabled } from '@/lib/flags';
+import { CorrectionCell, CorrectionSummary } from '@/components/teacher/TeacherCorrection';
+
+type Corrections = { enabled: boolean; sessionId: string; byKey: Record<string, string>; onSaved: (studentId: string, kcId: string, label: string) => void };
 
 const QLABEL: Record<string, string> = {
   PAHAM_KONSEP: 'Paham Konsep',
@@ -73,7 +77,7 @@ function FeedbackButtons({ diagnosisId }: { diagnosisId: string | null }) {
   );
 }
 
-function StudentCard({ s }: { s: MlStudentView }) {
+function StudentCard({ s, corr }: { s: MlStudentView; corr?: Corrections }) {
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -105,6 +109,13 @@ function StudentCard({ s }: { s: MlStudentView }) {
               <td className="py-1 pr-2 text-gray-400" data-testid="rule-per-question">{q.ruleStatus ? `v1: ${QLABEL[q.ruleStatus] ?? q.ruleStatus}` : ''}</td>
               <td className="py-1 pr-2 text-gray-700">{q.misconceptionLabel ?? ''}</td>
               <td className="py-1 text-gray-400">{q.predictionSet.length > 1 ? `ragu: ${q.predictionSet.map((x) => QLABEL[x] ?? x).join(' / ')}` : ''}</td>
+              {corr?.enabled && q.questionId && (
+                <td className="py-1 pl-2">
+                  <CorrectionCell sessionId={corr.sessionId} studentId={s.studentId} kcId={q.questionId}
+                    current={corr.byKey[`${s.studentId}:${q.questionId}`]}
+                    onSaved={(label) => corr.onSaved(s.studentId, q.questionId as string, label)} />
+                </td>
+              )}
             </tr>
           ))}
         </tbody>
@@ -192,6 +203,24 @@ export default function MlModePanel({ sessionId }: { sessionId: string }) {
   const [view, setView] = useState<MlView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [priority, setPriority] = useState(false);
+  const correctionsOn = teacherCorrectionEnabled();
+  const [corrSummary, setCorrSummary] = useState<{ n: number; agreePct: number | null } | null>(null);
+  const [corrByKey, setCorrByKey] = useState<Record<string, string>>({});
+  const loadCorrections = React.useCallback(() => {
+    if (!correctionsOn) return;
+    fetch(`/api/teacher-corrections?sessionId=${encodeURIComponent(sessionId)}`)
+      .then((r) => r.json())
+      .then((j) => {
+        if (!j.success) return;
+        setCorrSummary(j.data.summary);
+        setCorrByKey(Object.fromEntries((j.data.items as { studentId: string; kcId: string; teacherLabel: string }[])
+          .map((it) => [`${it.studentId}:${it.kcId}`, it.teacherLabel])));
+      })
+      .catch(() => undefined);
+  }, [correctionsOn, sessionId]);
+  useEffect(() => { loadCorrections(); }, [loadCorrections]);
+  const corr: Corrections = { enabled: correctionsOn, sessionId, byKey: corrByKey,
+    onSaved: (studentId, kcId, label) => { setCorrByKey((m) => ({ ...m, [`${studentId}:${kcId}`]: label })); loadCorrections(); } };
   useEffect(() => {
     fetch(`/api/sessions/${sessionId}/ml${priority ? '?priority=1' : ''}`)
       .then((r) => r.json())
@@ -246,12 +275,13 @@ export default function MlModePanel({ sessionId }: { sessionId: string }) {
           </span>
         </span>
       </label>
+      {correctionsOn && corrSummary && <CorrectionSummary n={corrSummary.n} agreePct={corrSummary.agreePct} />}
       <section aria-label="Perlu dicek guru">
         <h2 className="mb-2 text-lg font-semibold text-gray-900">Perlu dicek guru ({view.queue.length})</h2>
         {view.queue.length === 0 ? (
           <p className="text-sm text-gray-500">Tidak ada kasus yang meragukan.</p>
         ) : (
-          <div className="space-y-3">{view.queue.map((s) => <StudentCard key={s.studentId} s={s} />)}</div>
+          <div className="space-y-3">{view.queue.map((s) => <StudentCard key={s.studentId} s={s} corr={corr} />)}</div>
         )}
       </section>
       {view.groups.length > 0 && (
@@ -276,7 +306,7 @@ export default function MlModePanel({ sessionId }: { sessionId: string }) {
       )}
       <section aria-label="Diagnosis AI per siswa">
         <h2 className="mb-2 text-lg font-semibold text-gray-900">Diagnosis AI per siswa</h2>
-        <div className="space-y-3">{view.students.map((s) => <StudentCard key={s.studentId} s={s} />)}</div>
+        <div className="space-y-3">{view.students.map((s) => <StudentCard key={s.studentId} s={s} corr={corr} />)}</div>
       </section>
     </div>
   );
